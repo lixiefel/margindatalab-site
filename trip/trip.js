@@ -76,9 +76,31 @@
     var set = big ? ' srcset="' + s + " 480w, img/" + pid + '.jpg 1100w" sizes="(min-width:980px) 50vw, 100vw"' : "";
     return '<img class="' + cls + '" src="' + s + '"' + set + ' alt="' + esc(alt || "") + '" loading="lazy" decoding="async">';
   }
-  function credit(pid) {
-    var ph = D.photos[pid]; if (!ph) return "";
-    return "Photo: " + (ph.credit || "Wikimedia Commons") + (ph.license ? " · " + ph.license : "");
+  // flight and train codes (SQ 839, G262) are the only monospace text; takes escaped text
+  function codes(h) { return h.replace(/\b([A-Z]{2} \d{3,4}|[GD]\d{1,4})\b/g, '<span class="code">$1</span>'); }
+  // a place with no photo: its first character as a tile, in the day's colour
+  function phTile(id, color, name) {
+    var p = P[id] || { name: name }, zh = p.zh && /[\u4e00-\u9fff]/.test(p.zh) ? p.zh.match(/[\u4e00-\u9fff]/)[0] : "";
+    var ch = zh || (p.name || "?").replace(/^the\s+/i, "").charAt(0).toUpperCase();
+    return '<span class="ph-tile' + (zh ? "" : " lat") + '"' + (color ? ' style="--c:' + esc(color) + '"' : "") +
+      ' aria-hidden="true"><b' + (zh ? ' lang="zh-CN"' : "") + ">" + esc(ch) + "</b></span>";
+  }
+  // flying days: the flight drawn as a dotted arc between the two airport codes
+  function flightOf(i) {
+    var key = fmtDay(D.days[i].date);
+    for (var k = 0; k < D.flights.length; k++) if (D.flights[k].depart.indexOf(key) === 0) return D.flights[k];
+    return null;
+  }
+  function flyArt(i) {
+    var f = flightOf(i), e = f ? ends(f.route) : null;
+    var a = e ? e.from.code || e.from.city : "", b = e ? e.to.code || e.to.city : "";
+    return '<span class="fly-art" aria-hidden="true"><svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid meet">' +
+      '<path class="arc" d="M40 86 Q160 -6 280 86"/><circle class="end" cx="40" cy="86" r="5"/><circle class="end" cx="280" cy="86" r="5"/>' +
+      '<g transform="translate(160 40) rotate(90) scale(1.25) translate(-12 -12)"><path class="pl" d="' +
+      "M10.5 21 12 15l7 2.5V16l-7-4.5V5a1.5 1.5 0 0 0-3 0v6.5L2 16v1.5L9 15l1.5 6z" + '"/></g>' +
+      (a ? '<text x="40" y="112" text-anchor="middle">' + esc(a) + '</text><text x="280" y="112" text-anchor="middle">' + esc(b) + "</text>" : "") +
+      (e && e.via.length ? '<text class="via" x="160" y="74" text-anchor="middle">via ' + esc(e.via.join(", ")) + "</text>" : "") +
+      "</svg></span>";
   }
 
   // ---------- icons ----------
@@ -95,6 +117,8 @@
     bed: '<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/>',
     left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M9 5l7 7-7 7"/>'
   };
+  // one colour per city (the day colours in data.json follow it)
+  var CITY = { Hangzhou: "#2f7d55", Shanghai: "#c8433a", Suzhou: "#2b6cb0", Flying: "#7a8580" };
   var TYPE_LABEL = { area: "Visit", food: "Eat", shop: "Shop", hotel: "Hotel", station: "Station", airport: "Airport" };
   function svg(type) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -233,7 +257,9 @@
         .bindPopup(popupHTML(id), POP).addTo(allLayer);
     });
 
-    $("legend").innerHTML = ["area", "food", "shop", "hotel", "station"].map(function (t) {
+    $("legend").innerHTML = ["Hangzhou", "Shanghai", "Suzhou"].map(function (c) {
+      return '<span><i style="background:' + CITY[c] + '"></i>' + c + "</span>";
+    }).join("") + '<span class="sep"></span>' + ["area", "food", "shop", "hotel", "station"].map(function (t) {
       return "<span>" + svg(t) + TYPE_LABEL[t] + "</span>";
     }).join("") + '<span><svg viewBox="0 0 24 24"><path d="M2 12h20" stroke="currentColor" stroke-width="2.5" stroke-dasharray="2 4"/></svg>Train</span>';
 
@@ -316,11 +342,26 @@
   // ---------- map pane: inline / full screen on phones, side column on wide screens ----------
   // On a phone the map in the page is a preview (the page scrolls over it); tapping it
   // opens it full screen, where it pans and zooms.
+  // On a wide screen the scroll wheel scrolls the page until you click the map (zoom with
+  // the + / - buttons meanwhile); leaving the map hands the wheel back to the page.
+  var wheelOn = false;
   function setInteractive() {
-    var on = WIDE.matches || document.body.classList.contains("map-open");
+    var full = document.body.classList.contains("map-open"), on = WIDE.matches || full;
     ["dragging", "touchZoom", "doubleClickZoom", "scrollWheelZoom", "boxZoom", "keyboard"].forEach(function (h) {
-      if (map[h]) { if (on) map[h].enable(); else map[h].disable(); }
+      var yes = h === "scrollWheelZoom" ? full || (WIDE.matches && wheelOn) : on;
+      if (map[h]) { if (yes) map[h].enable(); else map[h].disable(); }
     });
+  }
+  function wheelGuard() {
+    var box = map.getContainer(), hint = document.createElement("div"), t;
+    hint.className = "map-hint"; hint.textContent = "Click the map to zoom with the scroll wheel";
+    box.parentNode.appendChild(hint);
+    map.on("click", function () { if (!wheelOn) { wheelOn = true; setInteractive(); hint.classList.remove("on"); } });
+    box.addEventListener("mouseleave", function () { if (wheelOn) { wheelOn = false; setInteractive(); } });
+    box.addEventListener("wheel", function () {
+      if (!WIDE.matches || wheelOn) return;
+      hint.classList.add("on"); clearTimeout(t); t = setTimeout(function () { hint.classList.remove("on"); }, 1400);
+    }, { passive: true });
   }
   function openMap() {
     if (WIDE.matches || document.body.classList.contains("map-open")) return;
@@ -368,7 +409,6 @@
     $("tripTitle").textContent = t.title;
     if (pid) {
       $("coverImg").innerHTML = img(pid, "", "", true).replace(' loading="lazy"', ' fetchpriority="high"');
-      $("coverCredit").textContent = credit(pid);
     }
     var cities = {}, hotels = (D.hotels || []).filter(function (h) { return h.place; }).length;
     D.days.forEach(function (d) { if (d.city !== "Flying") cities[d.city] = 1; });
@@ -379,7 +419,7 @@
     $("glanceRow").innerHTML = D.days.map(function (d, i) {
       var pid = coverOf(i);
       return '<button class="gl" type="button" data-goto="' + i + '" style="--c:' + esc(d.color) + '">' +
-        '<span class="gl-img">' + (pid ? img(pid, "", "") : '<span class="gl-ph">' + svg("airport") + "</span>") +
+        '<span class="gl-img">' + (pid ? img(pid, "", "") : d.city === "Flying" ? flyArt(i) : phTile(d.route.length ? d.route[0].p : "", d.color)) +
         '<span class="gl-n">' + (i + 1) + "</span>" + (i === todayIdx ? '<span class="gl-today">Today</span>' : "") + "</span>" +
         '<span class="gl-d">' + esc(fmtDay(d.date)) + " · " + esc(d.city) + "</span>" +
         '<span class="gl-t">' + esc(d.title) + "</span></button>";
@@ -399,23 +439,22 @@
   function eatCard(id, i, inFood) {
     var p = P[id]; if (!p) return "";
     var pid = photoOf(id), d = D.days[i];
+    var name = ll(id) ? '<button class="eat-link" type="button" data-place="' + esc(id) + '" data-day="' + i + '">' + esc(p.name) + "</button>" : esc(p.name);
     return '<article class="eat" style="--c:' + esc(d.color) + '">' +
-      '<button class="eat-img" type="button" data-place="' + esc(id) + '" data-day="' + i + '" aria-label="' + esc(p.name) + ' on the map">' +
-      (pid ? img(pid, "", p.dish || p.name) : '<span class="eat-ph">' + svg(p.type) + (p.zh ? '<b lang="zh-CN">' + esc(p.zh) + "</b>" : "") + "</span>") +
+      '<div class="eat-img">' + (pid ? img(pid, "", p.dish || p.name) : phTile(id, d.color)) +
       (p.dish ? '<span class="dish">' + esc(p.dish) + "</span>" : "") +
-      (inFood ? '<span class="when">Day ' + (i + 1) + " · " + esc(fmtDay(d.date)) + "</span>" : "") + "</button>" +
+      (inFood ? '<span class="when">Day ' + (i + 1) + " · " + esc(chip(d.date)) + "</span>" : "") + "</div>" +
+      '<button class="drv" type="button" data-driver="' + esc(id) + '" aria-label="Show ' + esc(p.name) + ' to a driver" title="Show to driver">' + svg("car") + "</button>" +
       '<div class="eat-tx"><span class="kind">' + (p.type === "shop" ? "Shop" : "Eat") + " · " + esc(p.city) + "</span>" +
-      "<h4>" + esc(p.name) + "</h4>" + (p.zh ? '<span class="zh" lang="zh-CN">' + esc(p.zh) + "</span>" : "") +
-      (p.desc ? "<p>" + esc(p.desc) + "</p>" : "") +
-      '<div class="acts">' + (ll(id) ? '<button type="button" data-place="' + esc(id) + '" data-day="' + i + '">' + svg("map") + "Map</button>" : "") +
-      '<button type="button" data-driver="' + esc(id) + '">' + svg("car") + "Driver</button></div></div></article>";
+      "<h4>" + name + "</h4>" + (p.zh ? '<span class="zh" lang="zh-CN">' + esc(p.zh) + "</span>" : "") +
+      (p.desc ? "<p>" + esc(p.desc) + "</p>" : "") + "</div></article>";
   }
 
   function shopRow(id, i) {
     var p = P[id]; if (!p) return "";
     var pid = photoOf(id);
     return '<button class="shop" type="button" data-place="' + esc(id) + '" data-day="' + i + '">' +
-      (pid ? img(pid, "shop-img", p.name) : '<span class="shop-img ph">' + svg("shop") + "</span>") +
+      (pid ? img(pid, "shop-img", p.name) : '<span class="shop-img">' + phTile(id, D.days[i].color) + "</span>") +
       '<span class="shop-tx"><b>' + esc(p.name) + "</b>" + (p.zh ? ' <span class="zh" lang="zh-CN">' + esc(p.zh) + "</span>" : "") +
       (p.desc ? "<span>" + esc(p.desc) + "</span>" : "") + "</span>" + svg("right") + "</button>";
   }
@@ -424,9 +463,8 @@
     var d = D.days[i], r = d.route, pid = coverOf(i), hotel = nightHotel(d.date), km = dayKm(d);
     var h = '<section class="dsec' + (i === cur ? " is-on" : "") + '" id="day-' + d.date + '" data-day="' + i + '" style="--c:' + esc(d.color) + '">';
     h += '<header class="dhead">' +
-      (pid ? '<figure class="dcover">' + img(pid, "", D.photos[pid].label || "", true) +
-        '<figcaption class="credit">' + esc(credit(pid)) + "</figcaption></figure>" :
-        '<div class="dcover ph">' + svg(d.city === "Flying" ? "airport" : "area") + "</div>") +
+      (pid ? '<figure class="dcover">' + img(pid, "", D.photos[pid].label || "", true) + "</figure>" :
+        '<div class="dcover fly">' + (d.city === "Flying" ? flyArt(i) : phTile(r.length ? r[0].p : "", d.color)) + "</div>") +
       '<div class="dtitle"><div class="dnum"><span>Day</span><b>' + (i + 1) + "</b></div>" +
       '<div class="dtx"><p class="ddate">' + esc(fmtLong(d.date)) + " · " + esc(d.city) + (i === todayIdx ? ' <span class="pill">Today</span>' : "") + "</p>" +
       "<h2>" + esc(d.title) + "</h2></div></div></header>";
@@ -437,25 +475,25 @@
     if (km) facts.push(svg("car") + "~" + km + " km by road");
     var trains = r.filter(function (s) { return s.by === "train"; });
     if (trains.length) facts.push(svg("station") + (trains.some(function (s) { return s.train; }) ?
-      "Train " + trains.map(function (s) { return esc(s.train || ""); }).filter(Boolean).join(", ") :
+      "Train " + trains.map(function (s) { return codes(esc(s.train || "")); }).filter(Boolean).join(", ") :
       trains.length > 1 ? "Train both ways" : "Train"));
     if (hotel) facts.push(svg("bed") + (hotel.place ? "Sleep: " + esc(P[hotel.place].name) : "No hotel tonight"));
     if (facts.length) h += '<ul class="facts">' + facts.map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul>";
 
-    if (d.transport && !r.length) h += '<p class="lead">' + esc(d.transport) + "</p>";
+    if (d.transport && !r.length) h += '<p class="lead">' + codes(esc(d.transport)) + "</p>";
 
     // timeline
     if (r.length) {
       h += '<ol class="tl">';
       r.forEach(function (s, k) {
         var p = P[s.p], leg = legOf(d, k), sp = photoOf(s.p);
-        if (leg) h += '<li class="tl-leg' + (leg.train ? " train" : "") + '"><span>' + svg(leg.train ? "station" : leg.walk ? "walk" : "car") + esc(leg.text) + "</span></li>";
+        if (leg) h += '<li class="tl-leg' + (leg.train ? " train" : "") + '"><span>' + svg(leg.train ? "station" : leg.walk ? "walk" : "car") + codes(esc(leg.text)) + "</span></li>";
         h += '<li class="tl-stop"><span class="tl-dot">' + (k + 1) + "</span>" +
           '<button class="tl-card" type="button" data-place="' + esc(s.p) + '" data-day="' + i + '">' +
-          (sp ? img(sp, "tl-img", p.name) : '<span class="tl-img ph">' + svg(p.type) + "</span>") +
+          (sp ? img(sp, "tl-img", p.name) : '<span class="tl-img">' + phTile(s.p, d.color) + "</span>") +
           '<span class="tl-tx"><span class="kind">' + (s.time ? '<b class="time">' + esc(s.time) + "</b>" : "") + esc(TYPE_LABEL[p.type] || "") + "</span>" +
           '<span class="nm">' + esc(p.name) + "</span>" + (p.zh ? '<span class="zh" lang="zh-CN">' + esc(p.zh) + "</span>" : "") +
-          (s.note ? '<span class="nt">' + esc(s.note) + "</span>" : (p.desc ? '<span class="ds">' + esc(p.desc) + "</span>" : "")) +
+          (s.note ? '<span class="nt">' + codes(esc(s.note)) + "</span>" : (p.desc ? '<span class="ds">' + esc(p.desc) + "</span>" : "")) +
           "</span></button></li>";
       });
       h += "</ol>";
@@ -465,8 +503,8 @@
     if (d.eat.length) h += '<div class="dsub"><h3>Where to eat</h3><div class="eats">' + d.eat.map(function (id) { return eatCard(id, i); }).join("") + "</div></div>";
     if (d.shop.length) h += '<div class="dsub"><h3>Shopping</h3><div class="shops">' + d.shop.map(function (id) { return shopRow(id, i); }).join("") + "</div></div>";
     if ((d.transport && r.length) || d.notes) {
-      h += '<aside class="tips">' + (d.transport && r.length ? "<p><b>Getting around</b>" + esc(d.transport) + "</p>" : "") +
-        (d.notes ? "<p><b>Good to know</b>" + esc(d.notes) + "</p>" : "") + "</aside>";
+      h += '<aside class="tips">' + (d.transport && r.length ? "<p><b>Getting around</b>" + codes(esc(d.transport)) + "</p>" : "") +
+        (d.notes ? "<p><b>Good to know</b>" + codes(esc(d.notes)) + "</p>" : "") + "</aside>";
     }
     return h + "</section>";
   }
@@ -507,16 +545,16 @@
   function renderTravel() {
     $("flights").innerHTML = D.flights.map(function (f) {
       var e = ends(f.route);
-      return '<div class="ticket"><div class="tk-top"><span>' + esc(f.who) + '</span><span class="pill">' + esc(f.flights) + "</span></div>" +
+      return '<div class="ticket"><div class="tk-top"><span>' + esc(f.who) + '</span><span class="pill">' + codes(esc(f.flights)) + "</span></div>" +
         '<div class="tk-route"><div><b>' + esc(e.from.code || e.from.city) + "</b><span>" + esc(e.from.city) + "</span></div>" +
         '<div class="tk-mid">' + svg("airport") + (e.via.length ? "<span>via " + esc(e.via.join(", ")) + "</span>" : "") + "</div>" +
         '<div class="r"><b>' + esc(e.to.code || e.to.city) + "</b><span>" + esc(e.to.city) + "</span></div></div>" +
         '<div class="tk-times"><div><span>Depart</span>' + esc(f.depart) + '</div><div class="r"><span>Arrive</span>' + esc(f.arrive) + "</div></div>" +
-        (f.note ? '<p class="tk-note">' + esc(f.note) + "</p>" : "") + "</div>";
+        (f.note ? '<p class="tk-note">' + codes(esc(f.note)) + "</p>" : "") + "</div>";
     }).join("");
     $("trains").innerHTML = D.trains.map(function (t) {
       var booked = t.status === "booked";
-      return '<div class="ticket train"><div class="tk-top"><span>' + esc(fmtDay(t.date)) + (t.train ? " · " + esc(t.train) : "") + "</span>" +
+      return '<div class="ticket train"><div class="tk-top"><span>' + esc(fmtDay(t.date)) + (t.train ? " · " + codes(esc(t.train)) : "") + "</span>" +
         '<span class="pill' + (booked ? "" : " warn") + '">' + (booked ? "Booked" : "Planned") + "</span></div>" +
         '<div class="tk-route"><div><b>' + esc(t.dep || "—") + "</b><span>" + esc(t.from) + "</span></div>" +
         '<div class="tk-mid">' + svg("station") + "</div>" +
@@ -525,7 +563,7 @@
     }).join("");
     $("hotels").innerHTML = D.hotels.map(function (h) {
       var p = h.place ? P[h.place] : null, pid = p ? photoOf(h.place) : null;
-      return '<div class="hotel">' + (pid ? img(pid, "hotel-img", p.name) : '<span class="hotel-img ph">' + svg("hotel") + "</span>") +
+      return '<div class="hotel">' + (pid ? img(pid, "hotel-img", p.name) : '<span class="hotel-img">' + phTile(h.place || "", p && CITY[p.city], h.name) + "</span>") +
         '<div class="hotel-tx"><span class="kind">' + esc(h.stays.join(" · ")) + "</span>" +
         "<h4>" + esc(p ? p.name : h.name) + "</h4>" +
         (p && p.zh ? '<div class="zh" lang="zh-CN">' + esc(p.zh) + "</div>" : "") +
@@ -572,7 +610,7 @@
         if (s === 0) { renderStatus(); return; }
         el.innerHTML = '<div class="count-box"><div><b>' + Math.floor(s / 86400) + "</b><span>days</span></div><div><b>" +
           Math.floor(s % 86400 / 3600) + "</b><span>hours</span></div><div><b>" + Math.floor(s % 3600 / 60) +
-          '</b><span>min</span></div></div><span class="count-lbl">until ' + esc(D.trip.departure_label) + "</span>";
+          '</b><span>min</span></div></div><span class="count-lbl">until ' + codes(esc(D.trip.departure_label)) + "</span>";
       };
       tick(); clearInterval(renderStatus.t); renderStatus.t = setInterval(tick, 20000);
     } else if (today >= first && today <= last) {
@@ -587,8 +625,23 @@
   }
 
   // ---------- weather (Open-Meteo, no key); hidden if it fails ----------
-  var WX = [[0, "☀️", "Clear"], [2, "⛅", "Partly cloudy"], [3, "☁️", "Cloudy"], [48, "🌫️", "Fog"], [57, "🌦️", "Drizzle"],
-    [67, "🌧️", "Rain"], [77, "🌨️", "Snow"], [82, "🌧️", "Showers"], [86, "🌨️", "Snow showers"], [99, "⛈️", "Thunderstorm"]];
+  var CL = '<path d="M7 15h10a4 4 0 0 0 .4-8A6 6 0 0 0 5.2 8.4 3.4 3.4 0 0 0 7 15z"/>';
+  var WXI = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    part: '<path d="M8 2.5V4M3.4 6.4l1 1M2 11h1.5M12.6 6.4l-1 1"/><path d="M5 13a4 4 0 1 1 7-4.2"/><path d="M10 21h8a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 8.7 14.4 3.3 3.3 0 0 0 10 21z"/>',
+    cloud: '<path d="M7 18h10a4.5 4.5 0 0 0 .4-9A6.5 6.5 0 0 0 5 10.6 3.8 3.8 0 0 0 7 18z"/>',
+    fog: '<path d="M4 8h16M3 12h18M5 16h14M8 20h8"/>',
+    drizzle: CL + '<path d="M8 19v.5M12 19v.5M16 19v.5"/>',
+    rain: CL + '<path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+    snow: CL + '<path d="M8 19h.01M12 20h.01M16 19h.01M10 22h.01M14 22h.01"/>',
+    storm: CL + '<path d="M13 15l-2.5 4h3.5l-2 4"/>'
+  };
+  var WX = [[0, "sun", "Clear"], [2, "part", "Partly cloudy"], [3, "cloud", "Cloudy"], [48, "fog", "Fog"], [57, "drizzle", "Drizzle"],
+    [67, "rain", "Rain"], [77, "snow", "Snow"], [82, "rain", "Showers"], [86, "snow", "Snow showers"], [99, "storm", "Thunderstorm"]];
+  function wxIcon(k, title) {
+    return '<svg class="wx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' +
+      esc(title) + '"><title>' + esc(title) + "</title>" + WXI[k] + "</svg>";
+  }
   function wx(code) { for (var k = 0; k < WX.length; k++) if (code <= WX[k][0]) return WX[k]; return WX[WX.length - 1]; }
   function loadWeather() {
     var c = D.weather || []; if (!c.length || !window.fetch) return;
@@ -601,13 +654,14 @@
       clearTimeout(timer);
       var list = Array.isArray(j) ? j : [j];
       $("weatherGrid").innerHTML = list.map(function (w, k) {
-        var dd = w.daily, head = "", ic = "", hi = "", rain = "";
+        var dd = w.daily, head = '<th scope="col"><span class="sr">Day</span></th>', ic = '<th scope="row"><span class="sr">Sky</span></th>',
+          hi = '<th scope="row">High / low</th>', rain = '<th scope="row">Chance of rain, %</th>';
         dd.time.forEach(function (t, n) {
           var e = wx(dd.weather_code[n]);
           head += "<th>" + esc(WD[parts(t).getUTCDay()]) + "<br>" + parts(t).getUTCDate() + "</th>";
-          ic += '<td class="e" title="' + esc(e[2]) + '">' + e[1] + "</td>";
+          ic += "<td>" + wxIcon(e[1], e[2]) + "</td>";
           hi += '<td><span class="hi">' + Math.round(dd.temperature_2m_max[n]) + '°</span><br><span class="lo">' + Math.round(dd.temperature_2m_min[n]) + "°</span></td>";
-          rain += '<td class="lo">' + (dd.precipitation_probability_max[n] == null ? "–" : dd.precipitation_probability_max[n] + "%") + "</td>";
+          rain += '<td class="lo">' + (dd.precipitation_probability_max[n] == null ? "–" : dd.precipitation_probability_max[n]) + "</td>";
         });
         return '<div class="card wx"><h4>' + esc(c[k].name) + "</h4><table><tr>" + head +
           "</tr><tr>" + ic + "</tr><tr>" + hi + "</tr><tr>" + rain + "</tr></table></div>";
@@ -708,6 +762,7 @@
     renderCredits();
     buildMap();
     selectDay(todayIdx, { instant: true });
+    wheelGuard();
     setInteractive();
     if (WIDE.addEventListener) WIDE.addEventListener("change", function () { closeMap(); setInteractive(); map.invalidateSize(); });
     followScroll();

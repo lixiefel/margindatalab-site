@@ -1,6 +1,6 @@
-/* Offline support for /trip/: the page, its data, the photos and the map tiles seen recently.
+/* Offline support for /trip/: the page, its data, the photos, the fonts and the map tiles seen recently.
    Bump VERSION when the file list changes. */
-var VERSION = "trip-v2";
+var VERSION = "trip-v3";
 var SHELL = VERSION + "-shell", TILES = "trip-tiles", WEATHER = "trip-weather", PHOTOS = "trip-photos";
 var FILES = ["./", "trip.css", "trip.js", "leaflet.js", "leaflet.css", "data.json"];
 var MAX_TILES = 800;
@@ -49,7 +49,7 @@ function trimTiles(cache) {
   });
 }
 
-// Tiles and photos: cache first; fetch and keep the ones not seen yet.
+// Tiles, photos and fonts: cache first; fetch and keep the ones not seen yet.
 function cacheFirst(req, name) {
   return caches.open(name).then(function (cache) {
     return cache.match(req).then(function (hit) {
@@ -66,7 +66,7 @@ self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
-  if (url.origin === self.location.origin && url.pathname.indexOf("/trip/img/") === 0) {
+  if (url.origin === self.location.origin && (url.pathname.indexOf("/trip/img/") === 0 || url.pathname.indexOf("/trip/fonts/") === 0)) {
     e.respondWith(cacheFirst(req, PHOTOS));
   } else if (url.origin === self.location.origin && url.pathname.indexOf("/trip/") === 0) {
     e.respondWith(networkFirst(req, SHELL, 3500));
