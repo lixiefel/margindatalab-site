@@ -29,81 +29,97 @@
     <span>Trip</span>
   </a>
   <div class="top-title" id="tripTitle">Hangzhou · Shanghai · Suzhou</div>
+  <a class="top-link" href="#plan">Itinerary</a>
+  <a class="top-link" href="#food">Food</a>
+  <a class="top-link" href="#travel">Travel</a>
+  <a class="top-link" href="#check">To-do</a>
   <button class="theme-btn" type="button" data-theme-toggle aria-label="Light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
 </header>
 
-<div class="layout">
-  <div class="mapcol" id="mapSection">
-    <nav class="chips" id="dayChips" aria-label="Pick a day"></nav>
-    <div class="mapwrap"><div id="map" role="region" aria-label="Map"></div>
-      <div class="map-legend" id="legend" aria-hidden="true"></div>
-    </div>
-  </div>
-
-  <main class="content">
-    <section class="hero" id="hero">
-      <p class="eyebrow" id="heroDates">20 Dec 2026 – 2 Jan 2027</p>
+<main class="content">
+  <section class="cover" id="cover">
+    <div class="cover-img" id="coverImg"></div>
+    <div class="cover-in">
+      <p class="cover-eyebrow">Family trip · <span id="heroDates">20 Dec 2026 – 2 Jan 2027</span></p>
       <h1 id="heroTitle">Hangzhou · Shanghai · Suzhou</h1>
+      <p class="cover-sub" id="coverSub"></p>
       <div class="status" id="status"></div>
-    </section>
+    </div>
+    <span class="credit" id="coverCredit"></span>
+  </section>
 
-    <section id="selected" class="selected" aria-live="polite"></section>
+  <section class="glance" id="glance">
+    <div class="sec-head"><p class="eyebrow">At a glance</p><h2>Day by day</h2><p class="small">Tap a day to jump to it.</p></div>
+    <div class="glance-row" id="glanceRow"></div>
+  </section>
 
-    <section id="days" class="block">
-      <p class="eyebrow">Day by day</p>
-      <h2>The plan</h2>
-      <div id="dayCards"></div>
-      <div class="card toplace" id="toPlace"></div>
-    </section>
+  <aside class="mappane" id="mapPane" aria-label="Map">
+    <div class="map-top">
+      <nav class="chips" id="dayChips" aria-label="Pick a day"></nav>
+      <button class="map-close" type="button" id="mapClose" aria-label="Close the map">×</button>
+    </div>
+    <div class="mapwrap"><div id="map" role="region" aria-label="Interactive map"></div>
+      <div class="map-legend" id="legend" aria-hidden="true"></div>
+      <button class="map-tap" type="button" data-open-map><span>Tap to explore the map</span></button>
+    </div>
+    <div class="map-day" id="mapDay"></div>
+  </aside>
 
-    <section id="food" class="block">
-      <p class="eyebrow">Food &amp; shops</p>
-      <h2>Where to eat and shop</h2>
-      <div class="filters">
-        <label class="sel"><span class="sr">Day</span><select id="foodDay"></select></label>
-        <div class="seg" id="foodType" role="group" aria-label="Type">
-          <button type="button" data-type="all" aria-pressed="true">All</button>
-          <button type="button" data-type="eat" aria-pressed="false">Eat</button>
-          <button type="button" data-type="shop" aria-pressed="false">Shop</button>
-        </div>
+  <div class="sec-head plan-head"><p class="eyebrow">The itinerary</p><h2>Our plan</h2></div>
+  <div id="plan"></div>
+
+  <section id="food" class="block">
+    <div class="sec-head"><p class="eyebrow">Food &amp; shops</p><h2>Everything to eat and buy</h2></div>
+    <div class="filters">
+      <label class="sel"><span class="sr">Day</span><select id="foodDay"></select></label>
+      <div class="seg" id="foodType" role="group" aria-label="Type">
+        <button type="button" data-type="all" aria-pressed="true">All</button>
+        <button type="button" data-type="eat" aria-pressed="false">Eat</button>
+        <button type="button" data-type="shop" aria-pressed="false">Shop</button>
       </div>
-      <ul class="foodlist" id="foodList"></ul>
-    </section>
+    </div>
+    <div class="foodgrid" id="foodList"></div>
+    <p class="small">Food photos show the dish, not that restaurant&rsquo;s own plate.</p>
+  </section>
 
-    <section id="travel" class="block">
-      <p class="eyebrow">Getting around</p>
-      <h2>Flights, trains &amp; hotels</h2>
-      <h3>Flights</h3><div class="grid" id="flights"></div>
-      <h3>Trains</h3><div class="grid" id="trains"></div>
-      <h3>Hotels</h3><div class="grid" id="hotels"></div>
-    </section>
+  <section id="travel" class="block">
+    <div class="sec-head"><p class="eyebrow">Getting there</p><h2>Flights, trains &amp; hotels</h2></div>
+    <h3>Flights</h3><div class="grid" id="flights"></div>
+    <h3>Trains</h3><div class="grid" id="trains"></div>
+    <h3>Hotels</h3><div class="grid" id="hotels"></div>
+  </section>
 
-    <section id="weather" class="block" hidden>
-      <p class="eyebrow">Weather</p>
-      <h2>Next 7 days</h2>
-      <div class="grid" id="weatherGrid"></div>
-      <p class="small">Forecast from Open-Meteo.</p>
-    </section>
+  <section id="weather" class="block" hidden>
+    <div class="sec-head"><p class="eyebrow">Weather</p><h2>Next 7 days</h2></div>
+    <div class="grid" id="weatherGrid"></div>
+    <p class="small">Forecast from Open-Meteo.</p>
+  </section>
 
-    <section id="check" class="block">
-      <p class="eyebrow">Before we go</p>
-      <h2>Checklist <span class="count" id="checkCount"></span></h2>
-      <ul class="checklist" id="checklist"></ul>
-      <p class="small">Ticks are saved on this phone only.</p>
-    </section>
+  <section id="check" class="block">
+    <div class="sec-head"><p class="eyebrow">Before we go</p><h2>Checklist <span class="count" id="checkCount"></span></h2></div>
+    <div class="bar"><span id="checkBar"></span></div>
+    <ul class="checklist" id="checklist"></ul>
+    <p class="small">Ticks are saved on this phone only.</p>
+  </section>
 
-    <footer class="foot">
-      <p class="small">All times are China time (UTC+8) unless marked. Pins marked “approx.” are roughly right: check the address in Amap.</p>
-      <button class="btn btn-ghost" type="button" onclick="window.print()">Print / save as PDF</button>
-    </footer>
-  </main>
-</div>
+  <section id="credits" class="block">
+    <details class="credits"><summary>Photo credits</summary>
+      <p class="small">Photos from Wikimedia Commons under free licences; tap a name for the original.</p>
+      <ul id="creditList"></ul>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <p class="small">All times are China time (UTC+8) unless marked. Pins marked “approx.” are roughly right: check the address in Amap.</p>
+    <button class="btn btn-ghost" type="button" onclick="window.print()">Print / save as PDF</button>
+  </footer>
+</main>
 
 <nav class="bottomnav" aria-label="Sections">
-  <a href="#mapSection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
-  <a href="#days"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Days</span></a>
+  <a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Plan</span></a>
+  <a href="#map" data-open-map><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
   <a href="#food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M16 21V3c-2 1-3 4-3 8h3"/></svg><span>Food</span></a>
-  <a href="#travel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 11h12M9 16l-2 5M15 16l2 5"/></svg><span>Travel</span></a>
+  <a href="#travel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 21 12 15l7 2.5V16l-7-4.5V5a1.5 1.5 0 0 0-3 0v6.5L2 16v1.5L9 15l1.5 6z"/></svg><span>Travel</span></a>
   <a href="#check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>To-do</span></a>
 </nav>
 

@@ -1,7 +1,7 @@
-/* Offline support for /trip/: the page, its data and the map tiles seen recently.
+/* Offline support for /trip/: the page, its data, the photos and the map tiles seen recently.
    Bump VERSION when the file list changes. */
-var VERSION = "trip-v1";
-var SHELL = VERSION + "-shell", TILES = "trip-tiles", WEATHER = "trip-weather";
+var VERSION = "trip-v2";
+var SHELL = VERSION + "-shell", TILES = "trip-tiles", WEATHER = "trip-weather", PHOTOS = "trip-photos";
 var FILES = ["./", "trip.css", "trip.js", "leaflet.js", "leaflet.css", "data.json"];
 var MAX_TILES = 800;
 
@@ -49,13 +49,13 @@ function trimTiles(cache) {
   });
 }
 
-// Tiles: cache first; fetch and keep the ones not seen yet.
-function tile(req) {
-  return caches.open(TILES).then(function (cache) {
+// Tiles and photos: cache first; fetch and keep the ones not seen yet.
+function cacheFirst(req, name) {
+  return caches.open(name).then(function (cache) {
     return cache.match(req).then(function (hit) {
       if (hit) return hit;
       return fetch(req).then(function (res) {
-        if (res && (res.ok || res.type === "opaque")) { cache.put(req, res.clone()); trimTiles(cache); }
+        if (res && (res.ok || res.type === "opaque")) { cache.put(req, res.clone()); if (name === TILES) trimTiles(cache); }
         return res;
       });
     });
@@ -66,10 +66,12 @@ self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
-  if (url.origin === self.location.origin && url.pathname.indexOf("/trip/") === 0) {
+  if (url.origin === self.location.origin && url.pathname.indexOf("/trip/img/") === 0) {
+    e.respondWith(cacheFirst(req, PHOTOS));
+  } else if (url.origin === self.location.origin && url.pathname.indexOf("/trip/") === 0) {
     e.respondWith(networkFirst(req, SHELL, 3500));
-  } else if (/(^|\.)basemaps\.cartocdn\.com$|^tile\.openstreetmap\.org$/.test(url.hostname)) {
-    e.respondWith(tile(req));
+  } else if (/^tile\.openstreetmap\.org$/.test(url.hostname)) {
+    e.respondWith(cacheFirst(req, TILES));
   } else if (url.hostname === "api.open-meteo.com") {
     e.respondWith(networkFirst(req, WEATHER, 6000));
   }
