@@ -713,7 +713,12 @@
     followScroll();
     navSpy();
     loadWeather();
-    if (todayIdx >= 0 && !location.hash) setTimeout(function () { goToDay(todayIdx); }, 400);
+    // a link to a day (#day-2026-12-26) or section: the days exist only now, so jump again
+    var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) setTimeout(function () {
+      if (target.hasAttribute("data-day")) goToDay(+target.getAttribute("data-day")); else target.scrollIntoView();
+    }, 300);
+    else if (todayIdx >= 0) setTimeout(function () { goToDay(todayIdx); }, 400);
   }
 
   async function sha256(s) {
