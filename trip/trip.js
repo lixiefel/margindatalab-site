@@ -1,10 +1,12 @@
-/* Family trip itinerary. Everything it shows comes from data.json (same folder);
-   photos live in img/ (from Wikimedia Commons, see tools/trip_photos.py). */
+/* Family trip itinerary: a small phone app with four tabs (Days, Map, Food, Info) and a
+   page per day. Everything comes from data.json (same folder); photos live in img/
+   (Wikimedia Commons, see tools/trip_photos.py); the PDF is made by tools/trip_pdf.py.
+   Views follow the address: #days, #day-2026-12-21, #map, #food, #info. */
 (function () {
   "use strict";
 
-  var D, P, map, allLayer, dayMarkers = [], dayLines = [], cur = -2, todayIdx = -1, lockUntil = 0;
-  var WIDE = window.matchMedia("(min-width: 980px)");
+  var D, P, map, allLayer, dayMarkers = [], dayLines = [], cur = -2, todayIdx = -1, pending = null;
+  var foodCity = "all", view = "", scrollMem = {}, inApp = false, weatherLoaded = false;
   var $ = function (id) { return document.getElementById(id); };
 
   // ---------- small helpers ----------
@@ -26,7 +28,18 @@
   function fmtDay(iso) { var d = parts(iso); return WD[d.getUTCDay()] + " " + d.getUTCDate() + " " + MO[d.getUTCMonth()]; }
   function fmtLong(iso) { var d = parts(iso); return WDL[d.getUTCDay()] + ", " + d.getUTCDate() + " " + MO[d.getUTCMonth()]; }
   function chip(iso) { var d = parts(iso); return WD[d.getUTCDay()] + " " + d.getUTCDate(); }
+  function span(a, b) { // "20–22 Dec", "30 Dec – 1 Jan"
+    var x = parts(a), y = parts(b);
+    if (a === b) return x.getUTCDate() + " " + MO[x.getUTCMonth()];
+    if (x.getUTCMonth() === y.getUTCMonth()) return x.getUTCDate() + "–" + y.getUTCDate() + " " + MO[y.getUTCMonth()];
+    return x.getUTCDate() + " " + MO[x.getUTCMonth()] + " – " + y.getUTCDate() + " " + MO[y.getUTCMonth()];
+  }
   function chinaToday() { return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10); }
+  // flight and train codes (SQ 839, G262) are the only monospace text; takes escaped text
+  function codes(h) { return h.replace(/\b([A-Z]{2} \d{3,4}|[GD]\d{1,4})\b/g, '<span class="code">$1</span>'); }
+
+  // one colour per city (the day colours in data.json follow it)
+  var CITY = { Hangzhou: "#2f7d55", Shanghai: "#c8433a", Suzhou: "#2b6cb0", Flying: "#7a8580" };
 
   // ---------- coordinates ----------
   // WGS-84 (OpenStreetMap, Apple) -> GCJ-02 (Amap). Used only for Amap links.
@@ -67,40 +80,25 @@
     return p.at ? ll(p.at) : null;
   }
 
-  // ---------- photos ----------
+  // ---------- photos and placeholders ----------
   // photo id -> img/<id>.jpg (1100 px wide) and img/<id>-s.jpg (480 px)
   function photoOf(id) { var p = P[id]; return p && p.photo && D.photos[p.photo] ? p.photo : null; }
   function img(pid, cls, alt, big) {
     if (!pid || !D.photos[pid]) return "";
     var s = "img/" + pid + "-s.jpg";
-    var set = big ? ' srcset="' + s + " 480w, img/" + pid + '.jpg 1100w" sizes="(min-width:980px) 50vw, 100vw"' : "";
-    return '<img class="' + cls + '" src="' + s + '"' + set + ' alt="' + esc(alt || "") + '" loading="lazy" decoding="async">';
+    var set = big ? ' srcset="' + s + " 480w, img/" + pid + '.jpg 1100w" sizes="(min-width:640px) 600px, 100vw"' : "";
+    return '<img class="' + (cls || "") + '" src="' + s + '"' + set + ' alt="' + esc(alt || "") + '" loading="lazy" decoding="async">';
   }
-  // flight and train codes (SQ 839, G262) are the only monospace text; takes escaped text
-  function codes(h) { return h.replace(/\b([A-Z]{2} \d{3,4}|[GD]\d{1,4})\b/g, '<span class="code">$1</span>'); }
-  // a place with no photo: its first character as a tile, in the day's colour
+  // a place with no photo: its first character on a soft tile in the city colour
   function phTile(id, color, name) {
-    var p = P[id] || { name: name }, zh = p.zh && /[\u4e00-\u9fff]/.test(p.zh) ? p.zh.match(/[\u4e00-\u9fff]/)[0] : "";
+    var p = P[id] || { name: name }, zh = p.zh && /[一-鿿]/.test(p.zh) ? p.zh.match(/[一-鿿]/)[0] : "";
     var ch = zh || (p.name || "?").replace(/^the\s+/i, "").charAt(0).toUpperCase();
-    return '<span class="ph-tile' + (zh ? "" : " lat") + '"' + (color ? ' style="--c:' + esc(color) + '"' : "") +
+    return '<span class="ph' + (zh ? "" : " lat") + '"' + (color ? ' style="--c:' + esc(color) + '"' : "") +
       ' aria-hidden="true"><b' + (zh ? ' lang="zh-CN"' : "") + ">" + esc(ch) + "</b></span>";
   }
-  // flying days: the flight drawn as a dotted arc between the two airport codes
-  function flightOf(i) {
-    var key = fmtDay(D.days[i].date);
-    for (var k = 0; k < D.flights.length; k++) if (D.flights[k].depart.indexOf(key) === 0) return D.flights[k];
-    return null;
-  }
-  function flyArt(i) {
-    var f = flightOf(i), e = f ? ends(f.route) : null;
-    var a = e ? e.from.code || e.from.city : "", b = e ? e.to.code || e.to.city : "";
-    return '<span class="fly-art" aria-hidden="true"><svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid meet">' +
-      '<path class="arc" d="M40 86 Q160 -6 280 86"/><circle class="end" cx="40" cy="86" r="5"/><circle class="end" cx="280" cy="86" r="5"/>' +
-      '<g transform="translate(160 40) rotate(90) scale(1.25) translate(-12 -12)"><path class="pl" d="' +
-      "M10.5 21 12 15l7 2.5V16l-7-4.5V5a1.5 1.5 0 0 0-3 0v6.5L2 16v1.5L9 15l1.5 6z" + '"/></g>' +
-      (a ? '<text x="40" y="112" text-anchor="middle">' + esc(a) + '</text><text x="280" y="112" text-anchor="middle">' + esc(b) + "</text>" : "") +
-      (e && e.via.length ? '<text class="via" x="160" y="74" text-anchor="middle">via ' + esc(e.via.join(", ")) + "</text>" : "") +
-      "</svg></span>";
+  function thumb(id, color) {
+    var pid = photoOf(id);
+    return '<span class="thumb">' + (pid ? img(pid, "", "") : phTile(id, color)) + "</span>";
   }
 
   // ---------- icons ----------
@@ -117,8 +115,6 @@
     bed: '<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/>',
     left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M9 5l7 7-7 7"/>'
   };
-  // one colour per city (the day colours in data.json follow it)
-  var CITY = { Hangzhou: "#2f7d55", Shanghai: "#c8433a", Suzhou: "#2b6cb0", Flying: "#7a8580" };
   var TYPE_LABEL = { area: "Visit", food: "Eat", shop: "Shop", hotel: "Hotel", station: "Station", airport: "Airport" };
   function svg(type) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -156,15 +152,15 @@
 
   function popupHTML(id) {
     var p = P[id], pid = photoOf(id);
-    var h = '<div class="pp">' + (pid ? '<div class="pp-img">' + img(pid, "", p.name) + (p.dish ? '<span class="dish">' + esc(p.dish) + "</span>" : "") + "</div>" : "") +
-      '<div class="pp-in"><div class="t">' + esc(TYPE_LABEL[p.type] || "") + " · " + esc(p.city) + "</div>" +
+    var h = '<div class="pp">' + (pid ? '<div class="pp-img">' + img(pid, "", p.name) + "</div>" : "") +
+      '<div class="pp-in"><div class="pp-t">' + esc(TYPE_LABEL[p.type] || "") + " · " + esc(p.city) + "</div>" +
       "<h4>" + esc(p.name) + "</h4>";
     if (p.zh) h += '<div class="zh" lang="zh-CN">' + esc(p.zh) + "</div>";
     if (p.addr_zh) h += '<div class="addr" lang="zh-CN">' + esc(p.addr_zh) + "</div>";
     if (p.desc) h += '<div class="d">' + esc(p.desc) + "</div>";
     if (p.lat == null && p.at) h += '<div class="d">No exact pin: shown at ' + esc(P[p.at].name) + ". Amap searches nearby.</div>";
     if (p.approx) h += '<div class="ap">Pin is approximate: check the address in Amap.</div>';
-    h += '<div class="acts"><button type="button" class="main" data-driver="' + esc(id) + '">Show to driver</button>' +
+    h += '<div class="acts"><button type="button" class="main" data-driver="' + esc(id) + '">' + svg("car") + "Show driver</button>" +
       '<a href="' + esc(amap(id)) + '" target="_blank" rel="noopener">Amap</a>' +
       '<a href="' + esc(apple(id)) + '" target="_blank" rel="noopener">Apple Maps</a></div></div></div>';
     return h;
@@ -177,7 +173,7 @@
     if (s.by === "train") return { train: true, text: "High-speed train" + (s.train ? " " + s.train : "") };
     var rt = D.routes && D.routes[r[k - 1].p + ">" + s.p];
     if (!rt) return null;
-    return rt.km < 1.2 ? { walk: true, km: rt.km, text: "Short walk · " + rt.km + " km" } : { km: rt.km, text: rt.km + " km by car" };
+    return rt.km < 1.2 ? { walk: true, km: rt.km, text: "Short walk, " + rt.km + " km" } : { km: rt.km, text: rt.km + " km by car" };
   }
   function dayKm(day) {
     var km = 0;
@@ -200,10 +196,35 @@
     }
     return null;
   }
+  function ends(route) { // "Jakarta CGK → Singapore → Hangzhou HGH"
+    var bits = route.split("→").map(function (s) { return s.trim(); });
+    var city = function (s) { var m = s.match(/^(.*?)\s+([A-Z]{3})$/); return m ? { city: m[1], code: m[2] } : { city: s, code: "" }; };
+    return { from: city(bits[0]), to: city(bits[bits.length - 1]), via: bits.slice(1, -1).map(function (s) { return city(s).city; }) };
+  }
+  function flightOf(i) {
+    var key = fmtDay(D.days[i].date);
+    for (var k = 0; k < D.flights.length; k++) if (D.flights[k].depart.indexOf(key) === 0) return D.flights[k];
+    return null;
+  }
+  // flying days: the flight drawn as a dotted arc between the two airport codes
+  function flyArt(i) {
+    var f = flightOf(i), e = f ? ends(f.route) : null;
+    var a = e ? e.from.code || e.from.city : "", b = e ? e.to.code || e.to.city : "";
+    return '<span class="fly-art" aria-hidden="true"><svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid meet">' +
+      '<path class="arc" d="M40 86 Q160 -6 280 86"/><circle class="end" cx="40" cy="86" r="5"/><circle class="end" cx="280" cy="86" r="5"/>' +
+      '<g transform="translate(160 40) rotate(90) scale(1.25) translate(-12 -12)"><path class="pl" d="' + ICON.airport.match(/d="([^"]+)"/)[1] + '"/></g>' +
+      (a ? '<text x="40" y="112" text-anchor="middle">' + esc(a) + '</text><text x="280" y="112" text-anchor="middle">' + esc(b) + "</text>" : "") +
+      (e && e.via.length ? '<text class="via" x="160" y="74" text-anchor="middle">via ' + esc(e.via.join(", ")) + "</text>" : "") +
+      "</svg></span>";
+  }
+  function stayOf(i) { // the city we sleep in (a Suzhou day trip still sleeps in Shanghai)
+    var d = D.days[i], h = nightHotel(d.date);
+    if (h && h.place) return { city: P[h.place].city, hotel: P[h.place].name };
+    return { city: d.city === "Flying" ? "Flying" : d.city, hotel: h ? h.name : "" };
+  }
 
   // ---------- map ----------
-  // OpenStreetMap's own tiles (WGS-84, no key; CARTO now wants one). Dark mode darkens
-  // them with a CSS filter (trip.css) instead of loading a second set.
+  // OpenStreetMap's own tiles (WGS-84, no key). Dark mode darkens them with a CSS filter.
   var TILE = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
   var ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
   var POP = { autoPanPadding: [16, 16], maxWidth: 280, minWidth: 240 };
@@ -259,10 +280,13 @@
 
     $("legend").innerHTML = ["Hangzhou", "Shanghai", "Suzhou"].map(function (c) {
       return '<span><i style="background:' + CITY[c] + '"></i>' + c + "</span>";
-    }).join("") + '<span class="sep"></span>' + ["area", "food", "shop", "hotel", "station"].map(function (t) {
-      return "<span>" + svg(t) + TYPE_LABEL[t] + "</span>";
     }).join("") + '<span><svg viewBox="0 0 24 24"><path d="M2 12h20" stroke="currentColor" stroke-width="2.5" stroke-dasharray="2 4"/></svg>Train</span>';
 
+    var h = '<button class="chip" type="button" data-day="-1">All</button>';
+    D.days.forEach(function (d, i) {
+      h += '<button class="chip" type="button" data-day="' + i + '"><i style="background:' + esc(d.color) + '"></i>' + esc(chip(d.date)) + "</button>";
+    });
+    $("dayChips").innerHTML = h;
     window.addEventListener("resize", function () { map.invalidateSize(); });
   }
 
@@ -274,8 +298,7 @@
     return pts;
   }
 
-  // the chosen day's route draws itself in
-  function drawIn(lines) {
+  function drawIn(lines) { // the chosen day's route draws itself in
     lines.forEach(function (l) {
       if (l.train) return;
       var el = l.line.getElement && l.line.getElement();
@@ -291,7 +314,6 @@
     });
   }
 
-  // ---------- picking a day ----------
   function selectDay(i, opts) {
     opts = opts || {};
     if (i === cur && !opts.force) return;
@@ -300,7 +322,7 @@
     D.days.forEach(function (day, k) {
       var on = whole || k === i;
       dayLines[k].forEach(function (l) {
-        l.line.setStyle({ opacity: on ? .95 : .14, weight: (l.train ? 3.5 : 4.5) + (i === k ? 1 : 0) });
+        l.line.setStyle({ opacity: on ? .95 : .12, weight: (l.train ? 3.5 : 4.5) + (i === k ? 1 : 0) });
         l.casing.setStyle({ opacity: l.train ? 0 : (on ? .8 : 0) });
         if (i === k) { l.casing.bringToFront(); l.line.bringToFront(); }
       });
@@ -310,7 +332,7 @@
     map.closePopup();
     if (opts.fit !== false) {
       var pts = boundsFor(whole ? -1 : i);
-      if (pts.length > 1) map.fitBounds(pts, { padding: [40, 40], maxZoom: 15, animate: !opts.instant });
+      if (pts.length > 1) map.fitBounds(pts, { padding: [36, 36], maxZoom: 15, animate: !opts.instant });
       else if (pts.length === 1) map.setView(pts[0], 12);
       if (!whole) setTimeout(function () { drawIn(dayLines[i]); }, opts.instant ? 0 : 300);
     }
@@ -319,281 +341,194 @@
     });
     var active = document.querySelector('.chip[aria-pressed="true"]'), row = $("dayChips");
     if (active && row.scrollTo) row.scrollTo({ left: active.offsetLeft - row.clientWidth / 2 + active.clientWidth / 2, behavior: "smooth" });
-    document.querySelectorAll(".dsec").forEach(function (c) { c.classList.toggle("is-on", +c.getAttribute("data-day") === i); });
     renderMapDay();
   }
 
   function renderMapDay() {
     var el = $("mapDay");
     if (cur < 0) {
-      el.innerHTML = '<span class="md-dot" style="background:var(--ml-accent)"></span><div class="md-tx"><b>Whole trip</b><span>' +
-        D.days.length + " days · pick a day above, or tap a pin</span></div>" +
+      el.innerHTML = '<div class="md-tx"><b>Whole trip</b><span>Pick a day above, or tap a pin.</span></div>' +
         '<button class="md-btn" type="button" data-step="1" aria-label="Day 1">' + svg("right") + "</button>";
       return;
     }
     var d = D.days[cur], n = d.route.length, km = dayKm(d);
     el.innerHTML = '<button class="md-btn" type="button" data-step="-1" aria-label="Previous day"' + (cur === 0 ? " disabled" : "") + ">" + svg("left") + "</button>" +
-      '<span class="md-dot" style="background:' + esc(d.color) + '"></span>' +
-      '<div class="md-tx"><b>Day ' + (cur + 1) + " · " + esc(fmtDay(d.date)) + " · " + esc(d.city) + "</b><span>" + esc(d.title) + "</span>" +
-      (n ? '<span class="md-meta">' + n + " stop" + (n > 1 ? "s" : "") + (km ? " · ~" + km + " km by road" : "") + "</span>" : "") + "</div>" +
+      '<a class="md-tx" href="#day-' + d.date + '"><b><i style="background:' + esc(d.color) + '"></i>Day ' + (cur + 1) + " · " + esc(fmtDay(d.date)) + "</b>" +
+      "<span>" + esc(d.title) + "</span>" +
+      (n ? "<small>" + n + " stop" + (n > 1 ? "s" : "") + (km ? " · ~" + km + " km" : "") + " · Open the day ›</small>" : "") + "</a>" +
       '<button class="md-btn" type="button" data-step="1" aria-label="Next day"' + (cur === D.days.length - 1 ? " disabled" : "") + ">" + svg("right") + "</button>";
   }
 
-  // ---------- map pane: inline / full screen on phones, side column on wide screens ----------
-  // On a phone the map in the page is a preview (the page scrolls over it); tapping it
-  // opens it full screen, where it pans and zooms.
-  // On a wide screen the scroll wheel scrolls the page until you click the map (zoom with
-  // the + / - buttons meanwhile); leaving the map hands the wheel back to the page.
-  var wheelOn = false;
-  function setInteractive() {
-    var full = document.body.classList.contains("map-open"), on = WIDE.matches || full;
-    ["dragging", "touchZoom", "doubleClickZoom", "scrollWheelZoom", "boxZoom", "keyboard"].forEach(function (h) {
-      var yes = h === "scrollWheelZoom" ? full || (WIDE.matches && wheelOn) : on;
-      if (map[h]) { if (yes) map[h].enable(); else map[h].disable(); }
-    });
-  }
-  function wheelGuard() {
-    var box = map.getContainer(), hint = document.createElement("div"), t;
-    hint.className = "map-hint"; hint.textContent = "Click the map to zoom with the scroll wheel";
-    box.parentNode.appendChild(hint);
-    map.on("click", function () { if (!wheelOn) { wheelOn = true; setInteractive(); hint.classList.remove("on"); } });
-    box.addEventListener("mouseleave", function () { if (wheelOn) { wheelOn = false; setInteractive(); } });
-    box.addEventListener("wheel", function () {
-      if (!WIDE.matches || wheelOn) return;
-      hint.classList.add("on"); clearTimeout(t); t = setTimeout(function () { hint.classList.remove("on"); }, 1400);
-    }, { passive: true });
-  }
-  function openMap() {
-    if (WIDE.matches || document.body.classList.contains("map-open")) return;
-    document.body.classList.add("map-open");
-    try { history.pushState({ map: 1 }, ""); } catch (e) {}
-    map.invalidateSize(); setInteractive();
-  }
-  function closeMap() {
-    if (!document.body.classList.contains("map-open")) return;
-    document.body.classList.remove("map-open");
-    map.invalidateSize(); setInteractive();
-  }
-
-  function openPlace(id, dayIdx) {
-    openMap();
-    if (dayIdx != null && dayIdx !== cur) selectDay(dayIdx, { fit: false });
-    var c = ll(id); if (!c) return;
+  function showMap() {
+    if (!map) buildMap();
     map.invalidateSize();
-    map.setView(c, Math.max(map.getZoom(), 15), { animate: false }); // the popup then pans itself fully into view
+    var p = pending; pending = null;
+    if (p) {
+      selectDay(p.day == null ? -1 : p.day, { force: true, instant: true, fit: !p.place });
+      if (p.place) openPlace(p.place);
+    } else if (cur === -2) selectDay(todayIdx, { instant: true });
+  }
+  function openPlace(id) {
+    var c = ll(id); if (!c) return;
+    map.setView(c, Math.max(map.getZoom(), 15), { animate: false }); // the popup then pans itself into view
     var layer = cur < 0 || !D.days[cur].route.length ? allLayer : dayMarkers[cur], found = null;
-    if (P[id].lat != null) layer.eachLayer(function (m) { var p = m.getLatLng(); if (!found && p.lat === c[0] && p.lng === c[1]) found = m; });
+    if (P[id].lat != null) layer.eachLayer(function (m) { var q = m.getLatLng(); if (!found && q.lat === c[0] && q.lng === c[1]) found = m; });
     if (found) { found.setPopupContent(popupHTML(id)); found.openPopup(); }
     else L.popup(POP).setLatLng(c).setContent(popupHTML(id)).openOn(map);
   }
 
-  function showDayOnMap(i) {
-    if (WIDE.matches) { goToDay(i); return; }
-    openMap();
-    selectDay(i, { force: true, instant: true });
-  }
-
-  function goToDay(i) { // scroll the itinerary to a day (the map follows on wide screens)
-    var sec = document.querySelector('.dsec[data-day="' + i + '"]');
-    if (!sec) return;
-    lockUntil = Date.now() + 1200;
-    selectDay(i);
-    sec.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  // ---------- rendering: cover, at a glance ----------
-  function renderCover() {
+  // ---------- Days: cover and the list ----------
+  function renderHero() {
     var t = D.trip, pid = t.cover && D.photos[t.cover] ? t.cover : null;
     $("heroTitle").textContent = t.title;
     $("heroDates").textContent = t.dates;
-    $("tripTitle").textContent = t.title;
-    if (pid) {
-      $("coverImg").innerHTML = img(pid, "", "", true).replace(' loading="lazy"', ' fetchpriority="high"');
-    }
-    var cities = {}, hotels = (D.hotels || []).filter(function (h) { return h.place; }).length;
-    D.days.forEach(function (d) { if (d.city !== "Flying") cities[d.city] = 1; });
-    $("coverSub").textContent = D.days.length + " days · " + Object.keys(cities).length + " cities · " + hotels + " hotels";
+    if (pid) $("heroImg").innerHTML = img(pid, "", "", true).replace(' loading="lazy"', ' fetchpriority="high"');
   }
 
-  function renderGlance() {
-    $("glanceRow").innerHTML = D.days.map(function (d, i) {
-      var pid = coverOf(i);
-      return '<button class="gl" type="button" data-goto="' + i + '" style="--c:' + esc(d.color) + '">' +
-        '<span class="gl-img">' + (pid ? img(pid, "", "") : d.city === "Flying" ? flyArt(i) : phTile(d.route.length ? d.route[0].p : "", d.color)) +
-        '<span class="gl-n">' + (i + 1) + "</span>" + (i === todayIdx ? '<span class="gl-today">Today</span>' : "") + "</span>" +
-        '<span class="gl-d">' + esc(fmtDay(d.date)) + " · " + esc(d.city) + "</span>" +
-        '<span class="gl-t">' + esc(d.title) + "</span></button>";
+  function renderStatus() {
+    var el = $("status"), today = chinaToday(), dep = new Date(D.trip.departure).getTime();
+    var first = D.days[0].date, last = D.days[D.days.length - 1].date;
+    clearInterval(renderStatus.t);
+    if (Date.now() < dep) {
+      var tick = function () {
+        var s = Math.max(0, Math.floor((dep - Date.now()) / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600);
+        if (s === 0) { renderStatus(); return; }
+        el.innerHTML = '<span class="pill">' + (d ? d + (d > 1 ? " days" : " day") + ", " : "") + h + (h === 1 ? " hour" : " hours") + " to go</span>";
+      };
+      tick(); renderStatus.t = setInterval(tick, 60000);
+    } else if (today >= first && today <= last) {
+      el.innerHTML = '<a class="pill" href="#day-' + today + '">Today: Day ' + (todayIdx + 1) + " ›</a>";
+    } else el.innerHTML = '<span class="pill">Trip finished. Welcome home.</span>';
+  }
+
+  function renderDayList() {
+    var groups = [], last = null;
+    D.days.forEach(function (d, i) {
+      var st = stayOf(i), key = st.city + "|" + st.hotel;
+      if (!last || last.key !== key) { last = { key: key, stay: st, days: [] }; groups.push(last); }
+      last.days.push(i);
+    });
+    $("dayList").innerHTML = groups.map(function (g) {
+      var a = D.days[g.days[0]].date, b = D.days[g.days[g.days.length - 1]].date;
+      var name = g.stay.city === "Flying" ? "Going home" : g.stay.city;
+      return '<section class="group"><header class="gh"><i style="background:' + CITY[g.stay.city] + '"></i><h2>' + esc(name) + "</h2>" +
+        "<span>" + esc(span(a, b)) + (g.stay.hotel && g.stay.city !== "Flying" ? " · " + esc(g.stay.hotel) : "") + "</span></header>" +
+        '<div class="list">' + g.days.map(dayRow).join("") + "</div></section>";
     }).join("");
   }
-
-  function renderChips() {
-    var h = '<button class="chip" type="button" data-day="-1">All days</button>';
-    D.days.forEach(function (d, i) {
-      h += '<button class="chip" type="button" data-day="' + i + '" title="' + esc(fmtDay(d.date) + " · " + d.city) + '">' +
-        '<i style="background:' + esc(d.color) + '"></i>' + esc(chip(d.date)) + (i === todayIdx ? ' <span class="today">Today</span>' : "") + "</button>";
-    });
-    $("dayChips").innerHTML = h;
+  function dayRow(i) {
+    var d = D.days[i], dt = parts(d.date), pid = coverOf(i), n = d.route.length;
+    var meta = d.city === "Flying" ? "Flight" + (flightOf(i) ? " " + codes(esc(flightOf(i).flights)) : "") :
+      (d.city !== stayOf(i).city ? esc(d.city) + " day trip · " : "") + n + " stop" + (n === 1 ? "" : "s") +
+      (d.eat.length ? " · " + d.eat.length + " to eat" : "");
+    return '<a class="row' + (i === todayIdx ? " is-today" : "") + '" href="#day-' + d.date + '" style="--c:' + esc(d.color) + '">' +
+      '<span class="dt"><small>' + WD[dt.getUTCDay()] + "</small><b>" + dt.getUTCDate() + "</b></span>" +
+      '<span class="rt"><small>Day ' + (i + 1) + (i === todayIdx ? ' · <em>Today</em>' : "") + "</small><b>" + esc(d.title) + "</b><span>" + meta + "</span></span>" +
+      '<span class="thumb">' + (pid ? img(pid, "", "") : d.city === "Flying" ? '<span class="fly-ic">' + svg("airport") + "</span>" : "") + "</span></a>";
   }
 
-  // ---------- rendering: the days ----------
-  function eatCard(id, i, inFood) {
+  // ---------- one day ----------
+  function placeRow(id, i, tag) {
     var p = P[id]; if (!p) return "";
-    var pid = photoOf(id), d = D.days[i];
-    var name = ll(id) ? '<button class="eat-link" type="button" data-place="' + esc(id) + '" data-day="' + i + '">' + esc(p.name) + "</button>" : esc(p.name);
-    return '<article class="eat" style="--c:' + esc(d.color) + '">' +
-      '<div class="eat-img">' + (pid ? img(pid, "", p.dish || p.name) : phTile(id, d.color)) +
-      (p.dish ? '<span class="dish">' + esc(p.dish) + "</span>" : "") +
-      (inFood ? '<span class="when">Day ' + (i + 1) + " · " + esc(chip(d.date)) + "</span>" : "") + "</div>" +
-      '<button class="drv" type="button" data-driver="' + esc(id) + '" aria-label="Show ' + esc(p.name) + ' to a driver" title="Show to driver">' + svg("car") + "</button>" +
-      '<div class="eat-tx"><span class="kind">' + (p.type === "shop" ? "Shop" : "Eat") + " · " + esc(p.city) + "</span>" +
-      "<h4>" + name + "</h4>" + (p.zh ? '<span class="zh" lang="zh-CN">' + esc(p.zh) + "</span>" : "") +
-      (p.desc ? "<p>" + esc(p.desc) + "</p>" : "") + "</div></article>";
+    return '<div class="prow"><button class="pmain" type="button" data-place="' + esc(id) + '" data-day="' + i + '">' + thumb(id, D.days[i].color) +
+      '<span class="ptx"><b>' + esc(p.name) + (tag ? ' <span class="tag">' + tag + "</span>" : "") + "</b>" +
+      (p.zh ? '<span class="zh" lang="zh-CN">' + esc(p.zh) + "</span>" : "") +
+      (p.desc ? '<span class="ds">' + esc(p.desc) + "</span>" : "") + "</span></button>" +
+      '<button class="drv" type="button" data-driver="' + esc(id) + '" aria-label="Show ' + esc(p.name) + ' to a driver">' + svg("car") + "</button></div>";
   }
 
-  function shopRow(id, i) {
-    var p = P[id]; if (!p) return "";
-    var pid = photoOf(id);
-    return '<button class="shop" type="button" data-place="' + esc(id) + '" data-day="' + i + '">' +
-      (pid ? img(pid, "shop-img", p.name) : '<span class="shop-img">' + phTile(id, D.days[i].color) + "</span>") +
-      '<span class="shop-tx"><b>' + esc(p.name) + "</b>" + (p.zh ? ' <span class="zh" lang="zh-CN">' + esc(p.zh) + "</span>" : "") +
-      (p.desc ? "<span>" + esc(p.desc) + "</span>" : "") + "</span>" + svg("right") + "</button>";
-  }
-
-  function daySection(i) {
+  function renderDay(i) {
     var d = D.days[i], r = d.route, pid = coverOf(i), hotel = nightHotel(d.date), km = dayKm(d);
-    var h = '<section class="dsec' + (i === cur ? " is-on" : "") + '" id="day-' + d.date + '" data-day="' + i + '" style="--c:' + esc(d.color) + '">';
-    h += '<header class="dhead">' +
-      (pid ? '<figure class="dcover">' + img(pid, "", D.photos[pid].label || "", true) + "</figure>" :
-        '<div class="dcover fly">' + (d.city === "Flying" ? flyArt(i) : phTile(r.length ? r[0].p : "", d.color)) + "</div>") +
-      '<div class="dtitle"><div class="dnum"><span>Day</span><b>' + (i + 1) + "</b></div>" +
-      '<div class="dtx"><p class="ddate">' + esc(fmtLong(d.date)) + " · " + esc(d.city) + (i === todayIdx ? ' <span class="pill">Today</span>' : "") + "</p>" +
-      "<h2>" + esc(d.title) + "</h2></div></div></header>";
+    var h = '<div class="dhero" style="--c:' + esc(d.color) + '">' +
+      (pid ? img(pid, "", D.photos[pid].label || "", true) : d.city === "Flying" ? flyArt(i) : "") +
+      '<div class="dhero-tx"><p>' + esc(fmtLong(d.date)) + (i === todayIdx ? ' · <em>Today</em>' : "") + "</p><h1>" + esc(d.title) + "</h1></div></div>";
 
-    // quick facts
-    var facts = [];
-    if (r.length) facts.push(svg("area") + r.length + " stop" + (r.length > 1 ? "s" : ""));
-    if (km) facts.push(svg("car") + "~" + km + " km by road");
-    var trains = r.filter(function (s) { return s.by === "train"; });
-    if (trains.length) facts.push(svg("station") + (trains.some(function (s) { return s.train; }) ?
-      "Train " + trains.map(function (s) { return codes(esc(s.train || "")); }).filter(Boolean).join(", ") :
-      trains.length > 1 ? "Train both ways" : "Train"));
-    if (hotel) facts.push(svg("bed") + (hotel.place ? "Sleep: " + esc(P[hotel.place].name) : "No hotel tonight"));
-    if (facts.length) h += '<ul class="facts">' + facts.map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul>";
+    var facts = ['<span><i style="background:' + esc(d.color) + '"></i>' + esc(d.city === "Flying" ? "Travel day" : d.city) + "</span>"];
+    if (r.length) facts.push("<span>" + r.length + " stop" + (r.length > 1 ? "s" : "") + "</span>");
+    if (km) facts.push("<span>about " + km + " km by road</span>");
+    if (hotel) facts.push("<span>" + svg("bed") + esc(hotel.place ? P[hotel.place].name : "No hotel tonight") + "</span>");
+    h += '<div class="facts">' + facts.join("") + "</div>";
 
     if (d.transport && !r.length) h += '<p class="lead">' + codes(esc(d.transport)) + "</p>";
 
-    // timeline
     if (r.length) {
-      h += '<ol class="tl">';
+      h += '<h2 class="sh">Plan</h2><ol class="tl" style="--c:' + esc(d.color) + '">';
       r.forEach(function (s, k) {
         var p = P[s.p], leg = legOf(d, k), sp = photoOf(s.p);
-        if (leg) h += '<li class="tl-leg' + (leg.train ? " train" : "") + '"><span>' + svg(leg.train ? "station" : leg.walk ? "walk" : "car") + codes(esc(leg.text)) + "</span></li>";
-        h += '<li class="tl-stop"><span class="tl-dot">' + (k + 1) + "</span>" +
-          '<button class="tl-card" type="button" data-place="' + esc(s.p) + '" data-day="' + i + '">' +
-          (sp ? img(sp, "tl-img", p.name) : '<span class="tl-img">' + phTile(s.p, d.color) + "</span>") +
-          '<span class="tl-tx"><span class="kind">' + (s.time ? '<b class="time">' + esc(s.time) + "</b>" : "") + esc(TYPE_LABEL[p.type] || "") + "</span>" +
-          '<span class="nm">' + esc(p.name) + "</span>" + (p.zh ? '<span class="zh" lang="zh-CN">' + esc(p.zh) + "</span>" : "") +
-          (s.note ? '<span class="nt">' + codes(esc(s.note)) + "</span>" : (p.desc ? '<span class="ds">' + esc(p.desc) + "</span>" : "")) +
-          "</span></button></li>";
+        if (leg) h += '<li class="leg' + (leg.train ? " train" : "") + '"><span></span><span class="ax"></span><span class="lt">' +
+          svg(leg.train ? "station" : leg.walk ? "walk" : "car") + codes(esc(leg.text)) + "</span></li>";
+        h += '<li class="st"><span class="tm">' + esc(s.time || "") + '</span><span class="ax"><i></i></span>' +
+          '<button class="sb" type="button" data-place="' + esc(s.p) + '" data-day="' + i + '"><span class="ptx">' +
+          "<b>" + esc(p.name) + "</b>" + (p.zh ? '<span class="zh" lang="zh-CN">' + esc(p.zh) + "</span>" : "") +
+          (s.note ? '<span class="ds">' + codes(esc(s.note)) + "</span>" : (p.desc ? '<span class="ds">' + esc(p.desc) + "</span>" : "")) +
+          "</span>" + (sp ? '<span class="thumb">' + img(sp, "", "") + "</span>" : "") + "</button></li>";
       });
       h += "</ol>";
-      h += '<button class="routebtn" type="button" data-show-day="' + i + '">' + svg("map") + "<span>See Day " + (i + 1) + "&rsquo;s route on the map</span>" + svg("right") + "</button>";
+      h += '<button class="wide-btn" type="button" data-show-day="' + i + '">' + svg("map") + "See the route on the map</button>";
     }
-
-    if (d.eat.length) h += '<div class="dsub"><h3>Where to eat</h3><div class="eats">' + d.eat.map(function (id) { return eatCard(id, i); }).join("") + "</div></div>";
-    if (d.shop.length) h += '<div class="dsub"><h3>Shopping</h3><div class="shops">' + d.shop.map(function (id) { return shopRow(id, i); }).join("") + "</div></div>";
+    if (d.eat.length) h += '<h2 class="sh">Where to eat</h2><div class="list">' + d.eat.map(function (id) { return placeRow(id, i); }).join("") + "</div>";
+    if (d.shop.length) h += '<h2 class="sh">Shopping</h2><div class="list">' + d.shop.map(function (id) { return placeRow(id, i); }).join("") + "</div>";
     if ((d.transport && r.length) || d.notes) {
-      h += '<aside class="tips">' + (d.transport && r.length ? "<p><b>Getting around</b>" + codes(esc(d.transport)) + "</p>" : "") +
-        (d.notes ? "<p><b>Good to know</b>" + codes(esc(d.notes)) + "</p>" : "") + "</aside>";
+      h += '<h2 class="sh">Good to know</h2><div class="card note">' + (d.transport && r.length ? "<p>" + codes(esc(d.transport)) + "</p>" : "") +
+        (d.notes ? "<p>" + codes(esc(d.notes)) + "</p>" : "") + "</div>";
     }
-    return h + "</section>";
-  }
-
-  function renderDays() {
-    $("plan").innerHTML = D.days.map(function (d, i) { return daySection(i); }).join("");
-    var tp = D.to_place || [];
-    if (tp.length) {
-      $("plan").insertAdjacentHTML("beforeend", '<div class="toplace"><h3>Still to fit in</h3><ul>' +
-        tp.map(function (t) { return "<li><b>" + esc(t.name) + "</b>" + (t.note ? " <span>" + esc(t.note) + "</span>" : "") + "</li>"; }).join("") + "</ul></div>");
-    }
+    var prev = D.days[i - 1], next = D.days[i + 1];
+    h += '<nav class="pager">' + (prev ? '<a href="#day-' + prev.date + '"><small>Previous</small>' + esc(fmtDay(prev.date)) + "</a>" : "<span></span>") +
+      (next ? '<a class="nx" href="#day-' + next.date + '"><small>Next</small>' + esc(fmtDay(next.date)) + "</a>" : "<span></span>") + "</nav>";
+    $("dayBody").innerHTML = h;
   }
 
   // ---------- food & shops ----------
-  var foodType = "all";
   function renderFood() {
-    var sel = $("foodDay");
-    if (!sel.options.length) {
-      sel.innerHTML = '<option value="-1">All days</option>' + D.days.map(function (d, i) {
-        return (d.eat.length || d.shop.length) ? '<option value="' + i + '">Day ' + (i + 1) + " · " + esc(fmtDay(d.date) + " · " + d.city) + "</option>" : "";
-      }).join("");
-    }
-    var day = +sel.value, out = [];
+    var cities = ["all", "Hangzhou", "Shanghai", "Suzhou"];
+    $("foodCity").innerHTML = cities.map(function (c) {
+      return '<button type="button" data-city="' + c + '" aria-pressed="' + (c === foodCity) + '">' + (c === "all" ? "All" : c) + "</button>";
+    }).join("");
+    var out = "";
     D.days.forEach(function (d, i) {
-      if (day >= 0 && i !== day) return;
-      if (foodType !== "shop") d.eat.forEach(function (id) { out.push(eatCard(id, i, true)); });
-      if (foodType !== "eat") d.shop.forEach(function (id) { out.push(eatCard(id, i, true)); });
+      var rows = d.eat.concat(d.shop).filter(function (id) { return P[id] && (foodCity === "all" || P[id].city === foodCity); });
+      if (!rows.length) return;
+      out += '<h2 class="sh sm"><i style="background:' + esc(d.color) + '"></i>Day ' + (i + 1) + " · " + esc(fmtDay(d.date)) + "</h2>" +
+        '<div class="list">' + rows.map(function (id) { return placeRow(id, i, P[id].type === "shop" ? "Shop" : ""); }).join("") + "</div>";
     });
-    $("foodList").innerHTML = out.length ? out.join("") : '<p class="small">Nothing for this filter.</p>';
+    $("foodList").innerHTML = out || '<p class="fine">Nothing here.</p>';
   }
 
-  // ---------- travel ----------
-  function ends(route) { // "Jakarta CGK → Singapore → Hangzhou HGH"
-    var bits = route.split("→").map(function (s) { return s.trim(); });
-    var city = function (s) { var m = s.match(/^(.*?)\s+([A-Z]{3})$/); return m ? { city: m[1], code: m[2] } : { city: s, code: "" }; };
-    return { from: city(bits[0]), to: city(bits[bits.length - 1]), via: bits.slice(1, -1).map(function (s) { return city(s).city; }) };
-  }
-  function renderTravel() {
+  // ---------- info ----------
+  function renderInfo() {
     $("flights").innerHTML = D.flights.map(function (f) {
       var e = ends(f.route);
-      return '<div class="ticket"><div class="tk-top"><span>' + esc(f.who) + '</span><span class="pill">' + codes(esc(f.flights)) + "</span></div>" +
+      return '<div class="ticket"><div class="tk-top"><span>' + esc(f.who) + '</span><span class="code">' + esc(f.flights) + "</span></div>" +
         '<div class="tk-route"><div><b>' + esc(e.from.code || e.from.city) + "</b><span>" + esc(e.from.city) + "</span></div>" +
         '<div class="tk-mid">' + svg("airport") + (e.via.length ? "<span>via " + esc(e.via.join(", ")) + "</span>" : "") + "</div>" +
         '<div class="r"><b>' + esc(e.to.code || e.to.city) + "</b><span>" + esc(e.to.city) + "</span></div></div>" +
-        '<div class="tk-times"><div><span>Depart</span>' + esc(f.depart) + '</div><div class="r"><span>Arrive</span>' + esc(f.arrive) + "</div></div>" +
+        '<div class="tk-times"><div><small>Depart</small>' + esc(f.depart) + '</div><div class="r"><small>Arrive</small>' + esc(f.arrive) + "</div></div>" +
         (f.note ? '<p class="tk-note">' + codes(esc(f.note)) + "</p>" : "") + "</div>";
     }).join("");
     $("trains").innerHTML = D.trains.map(function (t) {
       var booked = t.status === "booked";
-      return '<div class="ticket train"><div class="tk-top"><span>' + esc(fmtDay(t.date)) + (t.train ? " · " + codes(esc(t.train)) : "") + "</span>" +
-        '<span class="pill' + (booked ? "" : " warn") + '">' + (booked ? "Booked" : "Planned") + "</span></div>" +
+      return '<div class="ticket train"><div class="tk-top"><span>' + esc(fmtDay(t.date)) + (t.train ? ' · <span class="code">' + esc(t.train) + "</span>" : "") + "</span>" +
+        '<span class="status' + (booked ? " ok" : "") + '">' + (booked ? "Booked" : "To book") + "</span></div>" +
         '<div class="tk-route"><div><b>' + esc(t.dep || "—") + "</b><span>" + esc(t.from) + "</span></div>" +
         '<div class="tk-mid">' + svg("station") + "</div>" +
         '<div class="r"><b>' + esc(t.arr || "—") + "</b><span>" + esc(t.to) + "</span></div></div>" +
-        (t.price ? '<p class="tk-note">' + esc(t.price) + "</p>" : "") + (t.note ? '<p class="tk-note">' + esc(t.note) + "</p>" : "") + "</div>";
+        (t.price ? '<p class="tk-note">' + esc(t.price) + "</p>" : "") + (t.note ? '<p class="tk-note">' + codes(esc(t.note)) + "</p>" : "") + "</div>";
     }).join("");
     $("hotels").innerHTML = D.hotels.map(function (h) {
-      var p = h.place ? P[h.place] : null, pid = p ? photoOf(h.place) : null;
-      return '<div class="hotel">' + (pid ? img(pid, "hotel-img", p.name) : '<span class="hotel-img">' + phTile(h.place || "", p && CITY[p.city], h.name) + "</span>") +
-        '<div class="hotel-tx"><span class="kind">' + esc(h.stays.join(" · ")) + "</span>" +
-        "<h4>" + esc(p ? p.name : h.name) + "</h4>" +
-        (p && p.zh ? '<div class="zh" lang="zh-CN">' + esc(p.zh) + "</div>" : "") +
-        (p && p.addr_zh ? '<div class="addr" lang="zh-CN">' + esc(p.addr_zh) + "</div>" : "") +
-        (h.note ? "<p>" + esc(h.note) + "</p>" : "") +
-        (p ? '<div class="acts"><button type="button" class="main" data-driver="' + esc(h.place) + '">' + svg("car") + "Show to driver</button>" +
-          '<button type="button" data-place="' + esc(h.place) + '">' + svg("map") + "Map</button></div>" : "") + "</div></div>";
+      var p = h.place ? P[h.place] : null;
+      return '<div class="hotel">' + (p ? thumb(h.place, CITY[p.city]) : '<span class="thumb">' + phTile("", CITY.Flying, h.name) + "</span>") +
+        '<div class="htx"><small>' + esc(h.stays.join(" · ")) + "</small>" +
+        "<b>" + esc(p ? p.name : h.name) + "</b>" +
+        (p && p.zh ? '<span class="zh" lang="zh-CN">' + esc(p.zh) + "</span>" : "") +
+        (p && p.addr_zh ? '<span class="addr" lang="zh-CN">' + esc(p.addr_zh) + "</span>" : "") +
+        (h.note ? '<span class="ds">' + esc(h.note) + "</span>" : "") +
+        (p ? '<span class="acts"><button type="button" class="main" data-driver="' + esc(h.place) + '">' + svg("car") + "Show driver</button>" +
+          '<button type="button" data-place="' + esc(h.place) + '">' + svg("map") + "Map</button></span>" : "") + "</div></div>";
     }).join("");
-  }
-
-  function renderChecklist() {
-    var done = store("trip_check_v1") || {};
-    $("checklist").innerHTML = D.checklist.map(function (c) {
-      return '<li><label><input type="checkbox" data-check="' + esc(c.id) + '"' + (done[c.id] ? " checked" : "") + "><span>" + esc(c.text) + "</span></label></li>";
-    }).join("");
-    var count = function () {
-      var n = D.checklist.filter(function (c) { return done[c.id]; }).length;
-      $("checkCount").textContent = n + " / " + D.checklist.length;
-      $("checkBar").style.width = (100 * n / D.checklist.length) + "%";
-    };
-    count();
-    $("checklist").addEventListener("change", function (e) {
-      var id = e.target.getAttribute("data-check"); if (!id) return;
-      done[id] = e.target.checked; store("trip_check_v1", done); count();
-    });
-  }
-
-  function renderCredits() {
+    var tp = D.to_place || [];
+    $("toPlace").innerHTML = tp.length ? '<h2 class="sh">Still to fit in</h2><div class="card"><ul class="plain">' +
+      tp.map(function (t) { return "<li><b>" + esc(t.name) + "</b>" + (t.note ? " <span>" + esc(t.note) + "</span>" : "") + "</li>"; }).join("") + "</ul></div>" : "";
     var ids = Object.keys(D.photos).filter(function (k) { return D.photos[k].src; });
-    if (!ids.length) { $("credits").hidden = true; return; }
     $("creditList").innerHTML = ids.map(function (k) {
       var ph = D.photos[k];
       return "<li>" + esc(ph.label || k) + ': <a href="' + esc(ph.src) + '" target="_blank" rel="noopener">' + esc(ph.credit || "Wikimedia Commons") + "</a>" +
@@ -601,27 +536,21 @@
     }).join("");
   }
 
-  function renderStatus() {
-    var el = $("status"), today = chinaToday(), dep = new Date(D.trip.departure).getTime();
-    var first = D.days[0].date, last = D.days[D.days.length - 1].date;
-    if (Date.now() < dep) {
-      var tick = function () {
-        var s = Math.max(0, Math.floor((dep - Date.now()) / 1000));
-        if (s === 0) { renderStatus(); return; }
-        el.innerHTML = '<div class="count-box"><div><b>' + Math.floor(s / 86400) + "</b><span>days</span></div><div><b>" +
-          Math.floor(s % 86400 / 3600) + "</b><span>hours</span></div><div><b>" + Math.floor(s % 3600 / 60) +
-          '</b><span>min</span></div></div><span class="count-lbl">until ' + codes(esc(D.trip.departure_label)) + "</span>";
-      };
-      tick(); clearInterval(renderStatus.t); renderStatus.t = setInterval(tick, 20000);
-    } else if (today >= first && today <= last) {
-      clearInterval(renderStatus.t);
-      var d = D.days[todayIdx];
-      el.innerHTML = '<button class="today-btn" type="button" data-goto="' + todayIdx + '"><span class="pill">Today · Day ' + (todayIdx + 1) + "</span><span>" +
-        esc(d.city + " · " + d.title) + "</span>" + svg("right") + "</button>";
-    } else {
-      clearInterval(renderStatus.t);
-      el.innerHTML = '<span class="pill">Trip finished</span><span class="count-lbl">Welcome home.</span>';
-    }
+  function renderChecklist() {
+    var done = store("trip_check_v1") || {};
+    $("checklist").innerHTML = D.checklist.map(function (c) {
+      return '<li><label><input type="checkbox" data-check="' + esc(c.id) + '"' + (done[c.id] ? " checked" : "") + "><span>" + codes(esc(c.text)) + "</span></label></li>";
+    }).join("");
+    var count = function () {
+      var n = D.checklist.filter(function (c) { return done[c.id]; }).length;
+      $("checkCount").textContent = n + " of " + D.checklist.length;
+      $("checkBar").style.width = (100 * n / D.checklist.length) + "%";
+    };
+    count();
+    $("checklist").addEventListener("change", function (e) {
+      var id = e.target.getAttribute("data-check"); if (!id) return;
+      done[id] = e.target.checked; store("trip_check_v1", done); count();
+    });
   }
 
   // ---------- weather (Open-Meteo, no key); hidden if it fails ----------
@@ -638,13 +567,14 @@
   };
   var WX = [[0, "sun", "Clear"], [2, "part", "Partly cloudy"], [3, "cloud", "Cloudy"], [48, "fog", "Fog"], [57, "drizzle", "Drizzle"],
     [67, "rain", "Rain"], [77, "snow", "Snow"], [82, "rain", "Showers"], [86, "snow", "Snow showers"], [99, "storm", "Thunderstorm"]];
+  function wx(code) { for (var k = 0; k < WX.length; k++) if (code <= WX[k][0]) return WX[k]; return WX[WX.length - 1]; }
   function wxIcon(k, title) {
     return '<svg class="wx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' +
       esc(title) + '"><title>' + esc(title) + "</title>" + WXI[k] + "</svg>";
   }
-  function wx(code) { for (var k = 0; k < WX.length; k++) if (code <= WX[k][0]) return WX[k]; return WX[WX.length - 1]; }
   function loadWeather() {
-    var c = D.weather || []; if (!c.length || !window.fetch) return;
+    var c = D.weather || []; if (weatherLoaded || !c.length || !window.fetch) return;
+    weatherLoaded = true;
     var url = "https://api.open-meteo.com/v1/forecast?latitude=" + c.map(function (x) { return x.lat; }).join(",") +
       "&longitude=" + c.map(function (x) { return x.lng; }).join(",") +
       "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=7";
@@ -663,7 +593,7 @@
           hi += '<td><span class="hi">' + Math.round(dd.temperature_2m_max[n]) + '°</span><br><span class="lo">' + Math.round(dd.temperature_2m_min[n]) + "°</span></td>";
           rain += '<td class="lo">' + (dd.precipitation_probability_max[n] == null ? "–" : dd.precipitation_probability_max[n]) + "</td>";
         });
-        return '<div class="card wx"><h4>' + esc(c[k].name) + "</h4><table><tr>" + head +
+        return '<div class="card wx"><h3>' + esc(c[k].name) + "</h3><table><tr>" + head +
           "</tr><tr>" + ic + "</tr><tr>" + hi + "</tr><tr>" + rain + "</tr></table></div>";
       }).join("");
       $("weather").hidden = false;
@@ -681,99 +611,65 @@
   }
   function hideDriver() { $("driver").hidden = true; }
   $("driverClose").addEventListener("click", function () { if (history.state && history.state.driver) history.back(); else hideDriver(); });
-  $("mapClose").addEventListener("click", function () { if (history.state && history.state.map) history.back(); else closeMap(); });
-  window.addEventListener("popstate", function () {
-    if (!$("driver").hidden) { hideDriver(); return; }
-    closeMap();
-  });
+  window.addEventListener("popstate", function () { if (!$("driver").hidden) hideDriver(); });
+
+  // ---------- views ----------
+  var TITLES = { days: "Family trip", map: "Map", food: "Family trip", info: "Family trip" };
+  function route() {
+    var h = decodeURIComponent(location.hash.slice(1)) || "days", v = h, di = -1;
+    var m = h.match(/^day-(\d{4}-\d\d-\d\d)$/);
+    if (m) { D.days.forEach(function (d, i) { if (d.date === m[1]) di = i; }); v = di < 0 ? "days" : "day"; }
+    if (!TITLES[v] && v !== "day") v = "days";
+    if (view) scrollMem[view === "day" ? "day" : view] = window.scrollY;
+    var was = view; view = v;
+    document.body.setAttribute("data-view", v);
+    ["days", "day", "map", "food", "info"].forEach(function (k) { $("v-" + k).hidden = k !== v; });
+    document.querySelectorAll(".tabbar a").forEach(function (a) {
+      var on = a.getAttribute("data-tab") === (v === "day" ? "days" : v);
+      a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    $("back").hidden = v !== "day";
+    $("brand").hidden = v === "day";
+    $("topTitle").textContent = v === "day" ? "Day " + (di + 1) + " · " + fmtDay(D.days[di].date) : TITLES[v];
+    if (v === "day") { renderDay(di); window.scrollTo(0, 0); }
+    else window.scrollTo(0, was === "day" && v === "days" ? (scrollMem.days || 0) : (scrollMem[v] || 0));
+    if (v === "map") requestAnimationFrame(showMap);
+    if (v === "info") loadWeather();
+  }
+  window.addEventListener("hashchange", function () { inApp = true; route(); });
+  $("back").addEventListener("click", function () { if (inApp && history.length > 1) history.back(); else location.hash = "#days"; });
 
   // ---------- one click handler for the whole page ----------
   document.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("[data-place],[data-show-day],[data-driver],[data-goto],[data-step],[data-open-map],.chip,#foodType button") : null;
+    var t = e.target.closest ? e.target.closest("[data-place],[data-show-day],[data-driver],[data-step],.chip,[data-city]") : null;
     if (!t) return;
     if (t.hasAttribute("data-driver")) { showDriver(t.getAttribute("data-driver")); return; }
     if (t.closest(".leaflet-popup")) return;
-    if (t.hasAttribute("data-open-map")) { e.preventDefault(); openMap(); return; }
-    if (t.classList.contains("chip")) {
-      var ci = +t.getAttribute("data-day");
-      if (WIDE.matches && ci >= 0) goToDay(ci); else selectDay(ci, { force: true });
-      return;
-    }
+    if (t.classList.contains("chip")) { selectDay(+t.getAttribute("data-day"), { force: true }); return; }
     if (t.hasAttribute("data-step")) {
-      var ni = Math.max(0, Math.min(D.days.length - 1, cur + +t.getAttribute("data-step")));
-      if (WIDE.matches) goToDay(ni); else selectDay(ni, { force: true });
+      selectDay(Math.max(0, Math.min(D.days.length - 1, cur + +t.getAttribute("data-step"))), { force: true });
       return;
     }
-    if (t.hasAttribute("data-goto")) { goToDay(+t.getAttribute("data-goto")); return; }
-    if (t.hasAttribute("data-show-day")) { showDayOnMap(+t.getAttribute("data-show-day")); return; }
-    if (t.hasAttribute("data-place")) {
-      var d = t.getAttribute("data-day");
-      openPlace(t.getAttribute("data-place"), d == null ? null : +d);
-      return;
-    }
-    if (t.parentNode.id === "foodType") {
-      foodType = t.getAttribute("data-type");
-      t.parentNode.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === t)); });
-      renderFood();
-    }
+    if (t.hasAttribute("data-city")) { foodCity = t.getAttribute("data-city"); renderFood(); return; }
+    var d = t.getAttribute("data-day");
+    if (t.hasAttribute("data-show-day")) pending = { day: +t.getAttribute("data-show-day") };
+    else pending = { day: d == null ? (cur < 0 ? null : cur) : +d, place: t.getAttribute("data-place") };
+    if (view === "map") showMap(); else location.hash = "#map";
   });
-  $("foodDay").addEventListener("change", renderFood);
-
-  // wide screens: the map follows the day you are reading
-  function followScroll() {
-    if (!("IntersectionObserver" in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      if (!WIDE.matches || Date.now() < lockUntil) return;
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        selectDay(en.target.hasAttribute("data-day") ? +en.target.getAttribute("data-day") : -1);
-      });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    document.querySelectorAll(".dsec").forEach(function (s) { io.observe(s); });
-    ["cover", "glance", "food", "travel", "check"].forEach(function (id) { io.observe($(id)); });
-  }
-
-  // bottom nav: highlight the section in view
-  function navSpy() {
-    if (!("IntersectionObserver" in window)) return;
-    var links = document.querySelectorAll(".bottomnav a[href^='#']");
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id); });
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    ["plan", "food", "travel", "check"].forEach(function (id) { io.observe($(id)); });
-  }
 
   // ---------- start ----------
   function start() {
     P = D.places; D.photos = D.photos || {};
     var today = chinaToday();
     D.days.forEach(function (d, i) { if (d.date === today) todayIdx = i; });
-    renderCover();
+    renderHero();
     renderStatus();
-    renderGlance();
-    renderChips();
-    renderDays();
+    renderDayList();
     renderFood();
-    renderTravel();
+    renderInfo();
     renderChecklist();
-    renderCredits();
-    buildMap();
-    selectDay(todayIdx, { instant: true });
-    wheelGuard();
-    setInteractive();
-    if (WIDE.addEventListener) WIDE.addEventListener("change", function () { closeMap(); setInteractive(); map.invalidateSize(); });
-    followScroll();
-    navSpy();
-    loadWeather();
-    // a link to a day (#day-2026-12-26) or section: the days exist only now, so jump again
-    var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (target) setTimeout(function () {
-      if (target.hasAttribute("data-day")) goToDay(+target.getAttribute("data-day")); else target.scrollIntoView();
-    }, 300);
-    else if (todayIdx >= 0) setTimeout(function () { goToDay(todayIdx); }, 400);
+    route();
   }
 
   async function sha256(s) {
@@ -795,7 +691,7 @@
 
   fetch("data.json").then(function (r) { return r.json(); }).then(function (j) { D = j; gate(start); })
     .catch(function () {
-      document.querySelector(".content").insertAdjacentHTML("afterbegin",
+      document.querySelector(".app").insertAdjacentHTML("afterbegin",
         '<div class="card" style="margin:16px">Couldn\'t load the trip data. Check the connection and reload.</div>');
     });
 

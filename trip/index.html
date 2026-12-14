@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%230e0f0f%27 stroke=%27%238fbf9f%27 stroke-width=%272%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%238fbf9f%27/%3E%3C/svg%3E">
 <style>:root{--ml-bg:#f3f5f2;--ml-bg-rgb:243,245,242;--ml-bg2:#ecefeb;--ml-bg2-rgb:236,239,235;--ml-surface:#ffffff;--ml-surface-rgb:255,255,255;--ml-surface2:#f8faf7;--ml-surface2-rgb:248,250,247;--ml-surface3:#dde3de;--ml-surface3-rgb:221,227,222;--ml-on-accent:#ffffff;--ml-on-accent-rgb:255,255,255;--ml-ink:#151917;--ml-ink-rgb:21,25,23;--ml-ink-dim:#2e3531;--ml-ink-dim-rgb:46,53,49;--ml-muted:#58615c;--ml-muted-rgb:88,97,92;--ml-muted2:#6f7873;--ml-muted2-rgb:111,120,115;--ml-muted3:#bcc4bf;--ml-muted3-rgb:188,196,191;--ml-mid:#89928c;--ml-mid-rgb:137,146,140;--ml-accent:#3d7553;--ml-accent-rgb:61,117,83;--ml-accent-bright:#4a8a63;--ml-accent-bright-rgb:74,138,99;--ml-accent-deep:#2c5a3f;--ml-accent-deep-rgb:44,90,63;--ml-terra:#a85a33;--ml-terra-rgb:168,90,51;--ml-sage:#8a7632;--ml-sage-rgb:138,118,50;--ml-teal:#3a6f82;--ml-teal-rgb:58,111,130;color-scheme:light}:root[data-theme=dark]{--ml-bg:#0e0f0f;--ml-bg-rgb:14,15,15;--ml-bg2:#111312;--ml-bg2-rgb:17,19,18;--ml-surface:#171a19;--ml-surface-rgb:23,26,25;--ml-surface2:#1d2120;--ml-surface2-rgb:29,33,32;--ml-surface3:#252a28;--ml-surface3-rgb:37,42,40;--ml-on-accent:#0b1a10;--ml-on-accent-rgb:11,26,16;--ml-ink:#eef1ee;--ml-ink-rgb:238,241,238;--ml-ink-dim:#cfd6d1;--ml-ink-dim-rgb:207,214,209;--ml-muted:#9aa39e;--ml-muted-rgb:154,163,158;--ml-muted2:#838c87;--ml-muted2-rgb:131,140,135;--ml-muted3:#414845;--ml-muted3-rgb:65,72,69;--ml-mid:#67706b;--ml-mid-rgb:103,112,107;--ml-accent:#8fbf9f;--ml-accent-rgb:143,191,159;--ml-accent-bright:#aed6bb;--ml-accent-bright-rgb:174,214,187;--ml-accent-deep:#5f9474;--ml-accent-deep-rgb:95,148,116;--ml-terra:#d08a5b;--ml-terra-rgb:208,138,91;--ml-sage:#c9b87a;--ml-sage-rgb:201,184,122;--ml-teal:#6fa3b8;--ml-teal-rgb:111,163,184;color-scheme:dark}.theme-btn{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(var(--ml-ink-rgb),.18);background:none;color:var(--ml-muted);cursor:pointer;transition:color .3s,border-color .3s;vertical-align:middle;flex:none}.theme-btn:hover{color:var(--ml-accent);border-color:var(--ml-accent)}.theme-btn svg{width:15px;height:15px}.lang-li{display:flex;align-items:center;gap:10px}</style><script>(function(){var d=document.documentElement,C={light:"#f3f5f2",dark:"#0e0f0f"};function bar(t){var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content",C[t])}try{var t=localStorage.getItem("ml_theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}document.addEventListener("DOMContentLoaded",function(){bar(d.getAttribute("data-theme")||"light")});document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-theme-toggle]");if(!b)return;var c=d.getAttribute("data-theme")||"light",n=c==="light"?"dark":"light";d.setAttribute("data-theme",n);bar(n);try{localStorage.setItem("ml_theme",n)}catch(_){}})})()</script>
 </head>
-<body>
+<body data-view="days">
 
 <div class="gate" id="gate" hidden>
   <form class="gate-card" id="gateForm">
@@ -26,103 +26,78 @@
 </div>
 
 <header class="top">
-  <a class="brand" href="/" aria-label="margindatalab.com">
-    <svg width="24" height="24" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="26" stroke="var(--ml-accent)" stroke-width="2.6"/><circle cx="30" cy="30" r="15" stroke="var(--ml-mid)" stroke-width="1.6"/><circle cx="30" cy="4" r="3.6" fill="var(--ml-accent-bright)"/></svg>
-    <span>Trip</span>
-  </a>
-  <div class="top-title" id="tripTitle">Hangzhou · Shanghai · Suzhou</div>
-  <a class="top-link" href="#plan">Itinerary</a>
-  <a class="top-link" href="#food">Food</a>
-  <a class="top-link" href="#travel">Travel</a>
-  <a class="top-link" href="#check">To-do</a>
-  <button class="theme-btn" type="button" data-theme-toggle aria-label="Light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <div class="top-in">
+    <button class="back" type="button" id="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <a class="brand" href="#days" id="brand" aria-label="All days">
+      <svg width="22" height="22" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="26" stroke="var(--ml-accent)" stroke-width="3"/><circle cx="30" cy="30" r="15" stroke="var(--ml-mid)" stroke-width="2"/><circle cx="30" cy="4" r="4" fill="var(--ml-accent-bright)"/></svg>
+    </a>
+    <p class="top-title" id="topTitle">Family trip</p>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="Light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </div>
 </header>
 
-<main class="content">
-  <section class="cover" id="cover">
-    <div class="cover-img" id="coverImg"></div>
-    <div class="cover-in">
-      <p class="cover-eyebrow">Family trip · <span id="heroDates">20 Dec 2026 – 2 Jan 2027</span></p>
-      <h1 id="heroTitle">Hangzhou · Shanghai · Suzhou</h1>
-      <p class="cover-sub" id="coverSub"></p>
-      <div class="status" id="status"></div>
-    </div>
-  </section>
-
-  <section class="glance" id="glance">
-    <div class="sec-head"><p class="eyebrow">At a glance</p><h2>Day by day</h2><p class="small">Tap a day to jump to it.</p></div>
-    <div class="glance-row" id="glanceRow"></div>
-  </section>
-
-  <aside class="mappane" id="mapPane" aria-label="Map">
-    <div class="map-top">
-      <nav class="chips" id="dayChips" aria-label="Pick a day"></nav>
-      <button class="map-close" type="button" id="mapClose" aria-label="Close the map">×</button>
-    </div>
-    <div class="mapwrap"><div id="map" role="region" aria-label="Interactive map"></div>
-      <div class="map-legend" id="legend" aria-hidden="true"></div>
-      <button class="map-tap" type="button" data-open-map><span>Tap to explore the map</span></button>
-    </div>
-    <div class="map-day" id="mapDay"></div>
-  </aside>
-
-  <div class="sec-head plan-head"><p class="eyebrow">The itinerary</p><h2>Our plan</h2></div>
-  <div id="plan"></div>
-
-  <section id="food" class="block">
-    <div class="sec-head"><p class="eyebrow">Food &amp; shops</p><h2>Everything to eat and buy</h2></div>
-    <div class="filters">
-      <label class="sel"><span class="sr">Day</span><select id="foodDay"></select></label>
-      <div class="seg" id="foodType" role="group" aria-label="Type">
-        <button type="button" data-type="all" aria-pressed="true">All</button>
-        <button type="button" data-type="eat" aria-pressed="false">Eat</button>
-        <button type="button" data-type="shop" aria-pressed="false">Shop</button>
+<main class="app">
+  <!-- Days: the cover and the 14 days, grouped by where we sleep -->
+  <section class="view" id="v-days">
+    <div class="hero" id="hero">
+      <div class="hero-img" id="heroImg"></div>
+      <div class="hero-tx">
+        <p class="hero-dates" id="heroDates">20 Dec 2026 – 2 Jan 2027</p>
+        <h1 id="heroTitle">Hangzhou · Shanghai · Suzhou</h1>
+        <p class="hero-status" id="status"></p>
       </div>
     </div>
-    <div class="foodgrid" id="foodList"></div>
-    <p class="small">Food photos show the dish, not that restaurant&rsquo;s own plate.</p>
+    <div id="dayList"></div>
   </section>
 
-  <section id="travel" class="block">
-    <div class="sec-head"><p class="eyebrow">Getting there</p><h2>Flights, trains &amp; hotels</h2></div>
-    <h3>Flights</h3><div class="grid" id="flights"></div>
-    <h3>Trains</h3><div class="grid" id="trains"></div>
-    <h3>Hotels</h3><div class="grid" id="hotels"></div>
+  <!-- One day -->
+  <section class="view" id="v-day" hidden><div id="dayBody"></div></section>
+
+  <!-- Map -->
+  <section class="view mapview" id="v-map" hidden aria-label="Map">
+    <nav class="chips" id="dayChips" aria-label="Pick a day"></nav>
+    <div class="mapwrap"><div id="map" role="region" aria-label="Interactive map"></div><div class="legend" id="legend" aria-hidden="true"></div></div>
+    <div class="map-day" id="mapDay"></div>
   </section>
 
-  <section id="weather" class="block" hidden>
-    <div class="sec-head"><p class="eyebrow">Weather</p><h2>Next 7 days</h2></div>
-    <div class="grid" id="weatherGrid"></div>
-    <p class="small">Forecast from Open-Meteo.</p>
+  <!-- Food & shops -->
+  <section class="view" id="v-food" hidden>
+    <div class="page-head"><h1>Food &amp; shops</h1><p>Tap a place for the map. The car button shows the name to a driver.</p></div>
+    <div class="seg" id="foodCity" role="group" aria-label="City"></div>
+    <div id="foodList"></div>
   </section>
 
-  <section id="check" class="block">
-    <div class="sec-head"><p class="eyebrow">Before we go</p><h2>Checklist <span class="count" id="checkCount"></span></h2></div>
-    <div class="bar"><span id="checkBar"></span></div>
-    <ul class="checklist" id="checklist"></ul>
-    <p class="small">Ticks are saved on this phone only.</p>
-  </section>
-
-  <section id="credits" class="block">
-    <details class="credits"><summary>Photo credits</summary>
-      <p class="small">Photos from Wikimedia Commons under free licences; tap a name for the original.
-        Fonts: Inter, Fraunces and JetBrains Mono, under the SIL Open Font License.</p>
+  <!-- Trip info -->
+  <section class="view" id="v-info" hidden>
+    <div class="page-head"><h1>Trip info</h1></div>
+    <a class="pdf" href="itinerary.pdf" download="Hangzhou-Shanghai-itinerary.pdf">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>
+      <span><b>Download the itinerary (PDF)</b><small>Every day on paper, with Chinese names and addresses</small></span>
+    </a>
+    <h2 class="sh">Flights</h2><div class="stack" id="flights"></div>
+    <h2 class="sh">Trains</h2><div class="stack" id="trains"></div>
+    <h2 class="sh">Hotels</h2><div class="stack" id="hotels"></div>
+    <div id="weather" hidden><h2 class="sh">Weather, next 7 days</h2><div class="stack" id="weatherGrid"></div><p class="fine">Forecast from Open-Meteo.</p></div>
+    <h2 class="sh">Before we go <span class="count" id="checkCount"></span></h2>
+    <div class="card"><div class="bar"><span id="checkBar"></span></div><ul class="checklist" id="checklist"></ul></div>
+    <p class="fine">Ticks are saved on this phone only.</p>
+    <div id="toPlace"></div>
+    <details class="credits" id="credits"><summary>Photo credits</summary>
+      <p class="fine">Photos from Wikimedia Commons under free licences; tap a name for the original.
+        Fonts: Inter, Fraunces and JetBrains Mono, under the SIL Open Font License. Map © OpenStreetMap contributors.</p>
       <ul id="creditList"></ul>
     </details>
+    <p class="fine">All times are China time (UTC+8) unless marked. Pins marked approximate are roughly right: check the address in Amap.</p>
   </section>
-
-  <footer class="foot">
-    <p class="small">All times are China time (UTC+8) unless marked. Pins marked “approx.” are roughly right: check the address in Amap.</p>
-    <button class="btn btn-ghost" type="button" onclick="window.print()">Print / save as PDF</button>
-  </footer>
 </main>
 
-<nav class="bottomnav" aria-label="Sections">
-  <a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Plan</span></a>
-  <a href="#map" data-open-map><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
-  <a href="#food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M16 21V3c-2 1-3 4-3 8h3"/></svg><span>Food</span></a>
-  <a href="#travel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 21 12 15l7 2.5V16l-7-4.5V5a1.5 1.5 0 0 0-3 0v6.5L2 16v1.5L9 15l1.5 6z"/></svg><span>Travel</span></a>
-  <a href="#check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>To-do</span></a>
+<nav class="tabbar" aria-label="Sections">
+  <div class="tabbar-in">
+    <a href="#days" data-tab="days"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Days</span></a>
+    <a href="#map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14"/></svg><span>Map</span></a>
+    <a href="#food" data-tab="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M16 21V3c-2 1-3 4-3 8h3"/></svg><span>Food</span></a>
+    <a href="#info" data-tab="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg><span>Info</span></a>
+  </div>
 </nav>
 
 <div class="driver" id="driver" hidden role="dialog" aria-modal="true" aria-label="Show to driver">

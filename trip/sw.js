@@ -1,6 +1,6 @@
 /* Offline support for /trip/: the page, its data, the photos, the fonts and the map tiles seen recently.
    Bump VERSION when the file list changes. */
-var VERSION = "trip-v3";
+var VERSION = "trip-v4";
 var SHELL = VERSION + "-shell", TILES = "trip-tiles", WEATHER = "trip-weather", PHOTOS = "trip-photos";
 var FILES = ["./", "trip.css", "trip.js", "leaflet.js", "leaflet.css", "data.json"];
 var MAX_TILES = 800;
