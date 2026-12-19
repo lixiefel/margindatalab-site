@@ -15,19 +15,9 @@
 </head>
 <body data-view="days">
 
-<div class="gate" id="gate" hidden>
-  <form class="gate-card" id="gateForm">
-    <h1>Family trip</h1>
-    <p>Enter the passcode.</p>
-    <input id="gateInput" type="password" inputmode="text" autocomplete="current-password" aria-label="Passcode">
-    <button class="btn btn-primary" type="submit">Open</button>
-    <p class="gate-err" id="gateErr" hidden>That's not it. Try again.</p>
-  </form>
-</div>
 
 <header class="top">
   <div class="top-in">
-    <button class="back" type="button" id="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <a class="brand" href="#days" id="brand" aria-label="All days">
       <svg width="22" height="22" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="26" stroke="var(--ml-accent)" stroke-width="3"/><circle cx="30" cy="30" r="15" stroke="var(--ml-mid)" stroke-width="2"/><circle cx="30" cy="4" r="4" fill="var(--ml-accent-bright)"/></svg>
     </a>
@@ -37,32 +27,18 @@
 </header>
 
 <main class="app">
-  <!-- Days: the cover and the 14 days, grouped by where we sleep -->
-  <section class="view" id="v-days">
-    <div class="hero" id="hero">
-      <div class="hero-img" id="heroImg"></div>
-      <div class="hero-tx">
-        <p class="hero-dates" id="heroDates">20 Dec 2026 – 2 Jan 2027</p>
-        <h1 id="heroTitle">Hangzhou · Shanghai · Suzhou</h1>
-        <p class="hero-status" id="status"></p>
-      </div>
+  <!-- Days: a tab per day, the walking-route map, the day's walks and dinner -->
+  <section class="view rview" id="v-days" aria-label="Day by day">
+    <nav class="daytabs" id="dayTabs" aria-label="Pick a day"></nav>
+    <div class="rmap"><div id="map" role="region" aria-label="Map of the day's walks"></div>
+      <button class="locate" id="locate" type="button" aria-label="Where am I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     </div>
-    <div id="dayList"></div>
-  </section>
-
-  <!-- One day -->
-  <section class="view" id="v-day" hidden><div id="dayBody"></div></section>
-
-  <!-- Map -->
-  <section class="view mapview" id="v-map" hidden aria-label="Map">
-    <nav class="chips" id="dayChips" aria-label="Pick a day"></nav>
-    <div class="mapwrap"><div id="map" role="region" aria-label="Interactive map"></div><div class="legend" id="legend" aria-hidden="true"></div></div>
-    <div class="map-day" id="mapDay"></div>
+    <div id="dayPanel"></div>
   </section>
 
   <!-- Food & shops -->
   <section class="view" id="v-food" hidden>
-    <div class="page-head"><h1>Food &amp; shops</h1><p>Tap a place for the map. The car button shows the name to a driver.</p></div>
+    <div class="page-head"><h1>Food</h1><p>Every place to eat and drink, day by day. Tap one to see it on that day's map.</p></div>
     <div class="seg" id="foodCity" role="group" aria-label="City"></div>
     <div id="foodList"></div>
   </section>
@@ -84,21 +60,29 @@
     <div id="toPlace"></div>
     <details class="credits" id="credits"><summary>Photo credits</summary>
       <p class="fine">Photos from Wikimedia Commons under free licences; tap a name for the original.
-        Fonts: Inter, Fraunces and JetBrains Mono, under the SIL Open Font License. Map © OpenStreetMap contributors.</p>
+        Fonts: Inter, Fraunces and JetBrains Mono, under the SIL Open Font License. Map and walking routes © OpenStreetMap contributors (routing.openstreetmap.de).</p>
       <ul id="creditList"></ul>
     </details>
-    <p class="fine">All times are China time (UTC+8) unless marked. Pins marked approximate are roughly right: check the address in Amap.</p>
+    <p class="fine">All times are China time (UTC+8) unless marked. Map pins come from OpenStreetMap; a pin marked "not confirmed" may be another branch, so use the Amap search on its card.</p>
   </section>
 </main>
 
 <nav class="tabbar" aria-label="Sections">
   <div class="tabbar-in">
-    <a href="#days" data-tab="days"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Days</span></a>
-    <a href="#map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14"/></svg><span>Map</span></a>
+    <a href="#days" data-tab="days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14"/></svg><span>Days</span></a>
     <a href="#food" data-tab="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M16 21V3c-2 1-3 4-3 8h3"/></svg><span>Food</span></a>
     <a href="#info" data-tab="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg><span>Info</span></a>
   </div>
 </nav>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="Stop">
+    <button class="sheet-x" type="button" data-close aria-label="Close">×</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<p class="toast" id="toast" role="status" hidden></p>
 
 <div class="driver" id="driver" hidden role="dialog" aria-modal="true" aria-label="Show to driver">
   <button class="driver-close" type="button" id="driverClose" aria-label="Close">×</button>

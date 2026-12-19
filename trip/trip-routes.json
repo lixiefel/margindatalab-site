@@ -1,0 +1,350 @@
+{
+  "_readme": "Walking-route spec for the Hangzhou + Shanghai trip map. Coordinates are deliberately NOT included: resolve every stop with the geocoding steps in the prompt, never from memory. cat: local = Chinese/local brand store, luxury = LV/Hermes/Chanel only, food = restaurant/snack, cafe = cafe/drinks/bakery, anchor = sight or start/end point (small grey marker), transit = station/pier. role: route = on the main walking line, detour = optional spur off the line (draw dashed), option = one of the evening dinner choices (no line, list + pin). verify = true means the exact branch or address is uncertain: confirm it exists at this spot or drop it and list it in the report.",
+  "trip": "Hangzhou + Shanghai, 20 Dec 2026 - 2 Jan 2027",
+  "hotels": [
+    {"id": "hz-hotel", "en": "JW Marriott Hotel Hangzhou", "zh": "杭州JW万豪酒店", "q": "杭州JW万豪酒店", "city": "杭州", "addr": "湖墅南路28号"},
+    {"id": "sh-hotel", "en": "Renaissance Shanghai Yu Garden Hotel", "zh": "上海豫园万丽酒店", "q": "上海豫园万丽酒店", "city": "上海", "addr": "河南南路159号"}
+  ],
+  "days": [
+    {
+      "date": "2026-12-21", "label": "Mon 21 Dec", "city": "杭州",
+      "walks": [
+        {
+          "id": "w-hubin", "title": "Hubin / In77 and the east shore of West Lake", "start_hint": "Metro Line 1 Longxiangqiao (龙翔桥站), or 10 min taxi from the hotel",
+          "stops": [
+            {"id": "hz-lxq", "en": "Longxiangqiao Station", "zh": "龙翔桥站", "q": "龙翔桥地铁站", "cat": "transit", "role": "route"},
+            {"id": "hz-popmart-in77", "en": "Pop Mart In77 flagship", "zh": "泡泡玛特 湖滨银泰in77旗舰店", "q": "泡泡玛特 湖滨银泰in77旗舰店", "cat": "local", "role": "route", "note": "Pop Mart's biggest store in China (opened Sept 2026), three floors, Hangzhou-only stickers. Felice's #1"},
+            {"id": "hz-gonglian", "en": "Gonglian CC (anime/IP mall)", "zh": "工联CC", "q": "工联CC 杭州", "cat": "local", "role": "detour", "note": "Chinese IP and anime mall young visitors treat as their first Hangzhou stop"},
+            {"id": "hz-minisoland", "en": "MINISO LAND Hangzhou No.1", "zh": "MINISO LAND 杭州壹号店", "q": "名创优品 MINISO LAND 杭州 湖滨", "cat": "local", "role": "route", "verify": true, "note": "Chinese brand's big concept store"},
+            {"id": "hz-randomevent", "en": "Randomevent", "zh": "RANDOMEVENT", "q": "RANDOMEVENT 湖滨银泰in77", "cat": "local", "role": "route", "verify": true, "note": "Chinese streetwear on Felix's list; confirm this In77 store still exists"},
+            {"id": "hz-in77-lv", "en": "Louis Vuitton (Hubin In77)", "zh": "路易威登 湖滨银泰in77", "q": "路易威登 湖滨银泰in77", "cat": "luxury", "role": "route", "verify": true},
+            {"id": "hz-in77-hermes", "en": "Hermes (Hubin In77)", "zh": "爱马仕 湖滨银泰in77", "q": "爱马仕 湖滨银泰in77", "cat": "luxury", "role": "route", "verify": true},
+            {"id": "hz-newwhitedeer", "en": "New White Deer (In77 Zone C, 3F)", "zh": "新白鹿餐厅 湖滨银泰in77C区店", "q": "新白鹿 湖滨银泰in77", "cat": "food", "role": "route", "note": "Cheap Hangzhou classics, about ¥60-80 pp; queue often 1.5-2h, take a number early"},
+            {"id": "hz-pier1", "en": "Hubin Park pier (West Lake boats)", "zh": "湖滨一公园码头", "q": "西湖游船 一公园码头", "cat": "transit", "role": "route"},
+            {"id": "hz-broken-bridge", "en": "Broken Bridge", "zh": "断桥残雪", "q": "断桥残雪", "cat": "anchor", "role": "route", "note": "Turn-around point; walk a little onto the Bai Causeway for photos"}
+          ]
+        }
+      ],
+      "dinner_options": [
+        {"id": "hz-hzjiujia", "en": "Hangzhou Restaurant (Hangzhou Jiujia)", "zh": "杭州酒家", "q": "杭州酒家 延安路", "addr": "延安路205号", "cat": "food", "role": "option", "note": "The old brand locals pick over the lakeside tourist spots: West Lake vinegar fish, Longjing shrimp, Dongpo pork"},
+        {"id": "hz-newwhitedeer-opt", "ref": "hz-newwhitedeer", "role": "option"},
+        {"id": "hz-feidachu", "en": "Feidachu (nearest Hubin branch)", "zh": "费大厨辣椒炒肉", "q": "费大厨辣椒炒肉 湖滨", "cat": "food", "role": "option", "verify": true, "note": "Viral Hunan chilli-fried pork chain"}
+      ]
+    },
+    {
+      "date": "2026-12-22", "label": "Tue 22 Dec", "city": "杭州",
+      "walks": [
+        {
+          "id": "w-xiaohe", "title": "Xiaohe Street and Gongchen Bridge (family morning)", "start_hint": "10 min taxi from the hotel, or the canal water bus from Wulinmen pier to Gongchen Bridge",
+          "stops": [
+            {"id": "hz-xiaohe", "en": "Xiaohe Street historic block", "zh": "小河直街历史街区", "q": "小河直街历史文化街区", "cat": "anchor", "role": "route", "note": "Canal-side lane: craft shops, cafes, noodle shops"},
+            {"id": "hz-dadou", "en": "Dadou Road historic street", "zh": "大兜路历史街区", "q": "大兜路历史文化街区", "cat": "anchor", "role": "route"},
+            {"id": "hz-xiangji", "en": "Xiangji Temple", "zh": "香积寺", "q": "杭州香积寺", "cat": "anchor", "role": "route"},
+            {"id": "hz-gongchen", "en": "Gongchen Bridge", "zh": "拱宸桥", "q": "拱宸桥", "cat": "anchor", "role": "route", "note": "Big stone arch over the Grand Canal"}
+          ]
+        },
+        {
+          "id": "w-hefang", "title": "Southern Song Imperial Street, Hefang Street and Qinghefang (evening; again on 1 Jan)", "start_hint": "Metro Line 7 Wushan Square (吴山广场站)",
+          "stops": [
+            {"id": "hz-wushan", "en": "Wushan Square Station", "zh": "吴山广场站", "q": "吴山广场地铁站", "cat": "transit", "role": "route"},
+            {"id": "hz-yujie", "en": "Southern Song Imperial Street", "zh": "南宋御街", "q": "南宋御街", "cat": "anchor", "role": "route"},
+            {"id": "hz-huqingyu", "en": "Huqingyutang pharmacy", "zh": "胡庆余堂", "q": "胡庆余堂", "cat": "local", "role": "route", "note": "150-year-old Chinese pharmacy in a courtyard building; look inside"},
+            {"id": "hz-wangxingji", "en": "Wangxingji Fans", "zh": "王星记扇子", "q": "王星记 河坊街", "cat": "local", "role": "route", "note": "Century-old fan maker, classic souvenir"},
+            {"id": "hz-zhangxiaoquan", "en": "Zhang Xiaoquan Scissors", "zh": "张小泉剪刀", "q": "张小泉 河坊街", "cat": "local", "role": "route", "note": "Hangzhou's famous scissor brand since the 1600s"},
+            {"id": "hz-dajing", "en": "Dajing Alley", "zh": "大井巷", "q": "大井巷 杭州", "cat": "anchor", "role": "detour", "note": "Quieter lane with cafes and craft shops"},
+            {"id": "hz-gaoyin", "en": "Gaoyin Street food street", "zh": "高银街美食街", "q": "高银街美食街", "cat": "food", "role": "detour", "note": "Quality is mixed: only eat where the Dianping score is high"},
+            {"id": "hz-gulou", "en": "Drum Tower", "zh": "鼓楼", "q": "杭州鼓楼", "cat": "anchor", "role": "route"}
+          ]
+        }
+      ],
+      "dinner_options": [
+        {"id": "hz-waipojia", "en": "Grandma's Home (nearest branch)", "zh": "外婆家", "q": "外婆家 湖滨", "cat": "food", "role": "option", "verify": true, "note": "Hangzhou's own chain: tea-scented chicken, Dongpo pork"},
+        {"id": "hz-newwhitedeer-opt2", "ref": "hz-newwhitedeer", "role": "option"},
+        {"id": "hz-feidachu-opt", "ref": "hz-feidachu", "role": "option"}
+      ]
+    },
+    {
+      "date": "2026-12-23", "label": "Wed 23 Dec", "city": "上海",
+      "walks": [
+        {
+          "id": "w-nanjing-east", "title": "Nanjing East Road to the Bund, then south to Yuyuan (ends at the hotel)", "start_hint": "After dropping bags: Metro to People's Square (人民广场站), exit towards Nanjing East Road",
+          "stops": [
+            {"id": "sh-pplsq", "en": "People's Square Station", "zh": "人民广场站", "q": "人民广场地铁站", "cat": "transit", "role": "route"},
+            {"id": "sh-no1-dept", "en": "Shanghai No.1 Department Store", "zh": "上海市第一百货商店", "q": "上海市第一百货商店 南京东路", "addr": "南京东路830号", "cat": "local", "role": "route", "note": "Old-school Shanghai department store"},
+            {"id": "sh-longtimeago", "en": "Long Time Ago lamb skewers (No.1 Dept Store branch)", "zh": "很久以前羊肉串 第一百货店", "q": "很久以前羊肉串 南京东路", "cat": "food", "role": "route", "verify": true, "note": "Famous cumin lamb skewer chain; dinner option tonight"},
+            {"id": "sh-popmart-shimao", "en": "Pop Mart (Shimao Festival City)", "zh": "泡泡玛特 上海世茂广场", "q": "泡泡玛特 世茂广场 南京东路", "addr": "南京东路829号", "cat": "local", "role": "route"},
+            {"id": "sh-no1-food", "en": "Shanghai No.1 Food Store", "zh": "上海第一食品商店", "q": "第一食品商店 南京东路", "addr": "南京东路720号", "cat": "local", "role": "route", "note": "Where locals buy snack gifts: White Rabbit tins, butterfly pastries, mooncakes"},
+            {"id": "sh-shendacheng", "en": "Shen Dacheng", "zh": "沈大成", "q": "沈大成 南京东路", "addr": "南京东路636号", "cat": "food", "role": "route", "note": "Century-old shop for sticky-rice cakes (shuangniang tuan, qingtuan)"},
+            {"id": "sh-ahma", "en": "Ah Ma Handmade (Nanjing East Rd)", "zh": "阿嬷手作 南京东路店", "q": "阿嬷手作 南京东路", "cat": "cafe", "role": "route", "verify": true, "note": "Viral handmade drinks, on Felix's list"},
+            {"id": "sh-drunkbaker", "en": "Drunk Baker", "zh": "DRUNK BAKER", "q": "DRUNK BAKER 南京东路", "cat": "cafe", "role": "route", "verify": true, "note": "Bakery locals list for this strip"},
+            {"id": "sh-lailai", "en": "Lailai Xiaolong", "zh": "莱莱小笼", "q": "莱莱小笼 天津路", "addr": "天津路506号", "cat": "food", "role": "detour", "note": "One street north. Pork xiaolongbao and pork chop; crab version if you want it. Late lunch"},
+            {"id": "sh-peacebird", "en": "Peacebird super flagship", "zh": "太平鸟 南京东路超级旗舰店", "q": "太平鸟 南京东路 旗舰店", "cat": "local", "role": "route", "verify": true, "note": "Chinese fashion brand's flagship"},
+            {"id": "sh-popmart-hongyi", "en": "Pop Mart global flagship (Hongyi Plaza)", "zh": "泡泡玛特 全球旗舰店 宏伊国际广场", "q": "泡泡玛特 南京东路 全球旗舰店", "cat": "local", "role": "route", "verify": true, "note": "Museum-like global flagship"},
+            {"id": "sh-shanghailady", "en": "Shanghai Lady", "zh": "上海女人", "q": "上海女人 南京东路", "cat": "local", "role": "route", "verify": true, "note": "Retro Shanghai beauty brand; cheap cream tins as gifts"},
+            {"id": "sh-daimaru", "en": "New World Daimaru (Zhuang's Longxing in B2)", "zh": "新世界大丸百货 / 庄氏隆兴·蟹樽面道 B2", "q": "庄氏隆兴 新世界大丸百货", "addr": "南京东路228号", "cat": "food", "role": "route", "note": "Locals queue for crab-roe noodles and crab xiaolongbao in the basement"},
+            {"id": "sh-bund-nj", "en": "The Bund (Nanjing East Rd end)", "zh": "外滩", "q": "外滩观景平台 南京东路", "cat": "anchor", "role": "route"},
+            {"id": "sh-dahuchun", "en": "Dahuchun (Sichuan Middle Rd)", "zh": "大壶春 四川中路店", "q": "大壶春 四川中路", "cat": "food", "role": "detour", "note": "Old-brand shengjian; open about 07:00-19:30"},
+            {"id": "sh-yuyuan-bazaar", "en": "Yuyuan Bazaar", "zh": "豫园商城", "q": "豫园商城", "cat": "anchor", "role": "route"},
+            {"id": "sh-ninequ", "en": "Nine-Turn Bridge and Huxinting Teahouse", "zh": "九曲桥 / 湖心亭茶楼", "q": "湖心亭茶楼", "cat": "anchor", "role": "route"},
+            {"id": "sh-nanxiang", "en": "Nanxiang Mantou Dian", "zh": "南翔馒头店 豫园路店", "q": "南翔馒头店 豫园路", "cat": "food", "role": "route", "note": "Skip the 1F takeaway queue; eat upstairs"},
+            {"id": "sh-ningbotangtuan", "en": "Ningbo Tangtuan", "zh": "宁波汤团店", "q": "宁波汤团店 豫园", "cat": "food", "role": "route", "note": "Black-sesame tangyuan"},
+            {"id": "sh-songyuelou", "en": "Songyuelou", "zh": "松月楼", "q": "松月楼 豫园", "cat": "food", "role": "route", "note": "Vegetable buns"},
+            {"id": "sh-dexingguan", "en": "Dexingguan", "zh": "德兴馆", "q": "德兴馆 豫园", "cat": "food", "role": "route", "verify": true, "note": "Fresh-meat mooncakes, eaten hot"},
+            {"id": "sh-laomiao", "en": "Old Temple Gold", "zh": "老庙黄金 豫园", "q": "老庙黄金 豫园", "cat": "local", "role": "route", "note": "Long-standing Shanghai gold shop"},
+            {"id": "sh-oldstreet", "en": "Shanghai Old Street (Fangbang Middle Rd)", "zh": "上海老街 方浜中路", "q": "上海老街 方浜中路", "cat": "anchor", "role": "route", "note": "Tea, fans, souvenirs; walk back to the hotel from here"}
+          ]
+        }
+      ],
+      "dinner_options": [
+        {"id": "sh-longtimeago-opt", "ref": "sh-longtimeago", "role": "option"},
+        {"id": "sh-yuyuan-crawl", "en": "Yuyuan snack crawl (Ningbo Tangtuan, Dahuchun, Songyuelou)", "ref": "sh-ningbotangtuan", "role": "option"},
+        {"id": "sh-zhuang-opt", "ref": "sh-daimaru", "role": "option"}
+      ]
+    },
+    {
+      "date": "2026-12-24", "label": "Thu 24 Dec", "city": "上海",
+      "walks": [
+        {
+          "id": "w-anfu", "title": "Wukang Road to Anfu Road (10:00)", "start_hint": "Metro Line 10 Jiaotong University (交通大学站) or taxi to Wukang Mansion",
+          "stops": [
+            {"id": "sh-wukang-mansion", "en": "Wukang Mansion", "zh": "武康大楼", "q": "武康大楼", "cat": "anchor", "role": "route", "note": "The classic photo at the Wukang Rd / Huaihai Middle Rd junction"},
+            {"id": "sh-apoli", "en": "Apoli Itabakery", "zh": "Apoli Itabakery", "q": "Apoli 意式面包 兴国路", "cat": "cafe", "role": "detour", "verify": true, "note": "Viral Italian bakery on Felix's list; brunch"},
+            {"id": "sh-harmay", "en": "HARMAY Anfu Road", "zh": "话梅 安福路店", "q": "话梅HARMAY 安福路", "cat": "local", "role": "route", "note": "Cult Chinese beauty store, two shops facing each other. Felice and mum"},
+            {"id": "sh-rac", "en": "RAC", "zh": "RAC", "q": "RAC 安福路322号", "addr": "安福路322号14幢", "cat": "cafe", "role": "route", "note": "Viral crepe and galette cafe in a hidden courtyard"},
+            {"id": "sh-adidas-orig", "en": "adidas Originals flagship", "zh": "阿迪达斯三叶草旗舰店 安福路", "q": "adidas三叶草 安福路", "addr": "安福路322号", "cat": "local", "role": "route", "note": "Shanghai's first Originals global flagship (not a Chinese brand, but a destination store on the route)"},
+            {"id": "sh-13demarzo", "en": "13DE MARZO", "zh": "13DE MARZO 安福路", "q": "13DE MARZO 安福路", "cat": "local", "role": "route", "verify": true, "note": "Chinese bear brand: clothes plus cafe with teddy latte art. On Felix's list"},
+            {"id": "sh-duozhuayu", "en": "Duozhuayu (Deja Vu) circular store", "zh": "多抓鱼循环商店", "q": "多抓鱼循环商店 安福路", "addr": "安福路300号", "cat": "local", "role": "route", "note": "Design-forward second-hand books and clothes"},
+            {"id": "sh-dramacenter", "en": "Shanghai Dramatic Arts Centre", "zh": "上海话剧艺术中心", "q": "上海话剧艺术中心", "addr": "安福路288号", "cat": "anchor", "role": "route"},
+            {"id": "sh-wiggle", "en": "Wiggle Wiggle", "zh": "wiggle wiggle 安福路", "q": "wiggle wiggle 安福路", "cat": "local", "role": "route", "verify": true, "note": "Colourful cute goods store (Korean brand) that locals call the 'dopamine shop'; Felice"},
+            {"id": "sh-shortsentence", "en": "Short Sentence", "zh": "Short Sentence 安福路", "q": "Short Sentence 安福路", "cat": "local", "role": "route", "verify": true, "note": "Chinese designer label's own shop"},
+            {"id": "sh-looknow", "en": "LOOKNOW & FLOW", "zh": "LOOKNOW 安福路概念店", "q": "LOOKNOW 安福路", "addr": "安福路161号", "cat": "local", "role": "route", "note": "Concept store for top Chinese designer brands: the best one-stop for local fashion"},
+            {"id": "sh-changshu-stn", "en": "Changshu Road Station", "zh": "常熟路站", "q": "常熟路地铁站", "cat": "transit", "role": "route", "note": "Metro Line 1 one stop east to South Shaanxi Road"}
+          ]
+        },
+        {
+          "id": "w-huaihai", "title": "Huaihai Middle Road, west to east (13:00)", "start_hint": "Metro South Shaanxi Road (陕西南路站)",
+          "stops": [
+            {"id": "sh-shaanxi-stn", "en": "South Shaanxi Road Station", "zh": "陕西南路站", "q": "陕西南路地铁站", "cat": "transit", "role": "route"},
+            {"id": "sh-iapm", "en": "iapm mall", "zh": "环贸iapm", "q": "上海环贸iapm商场", "addr": "淮海中路999号", "cat": "anchor", "role": "route", "note": "Luxury and contemporary brands, open late"},
+            {"id": "sh-amazingsong", "en": "Amazing Song", "zh": "乙颂 Amazing Song 淮海中路", "q": "Amazing Song 乙颂 淮海中路", "addr": "淮海中路636号", "cat": "local", "role": "route", "note": "Chinese accessories brand's 'music room' store; Felice"},
+            {"id": "sh-songmont", "en": "Songmont", "zh": "山下有松 淮海中路", "q": "山下有松 淮海中路", "cat": "local", "role": "route", "verify": true, "note": "Chinese leather bags; queue out the door most days. Gift for mum"},
+            {"id": "sh-pane", "en": "PANE", "zh": "PANE 淮海中路", "q": "PANE 淮海中路", "cat": "local", "role": "route", "verify": true, "note": "Chinese shoe brand with daily queues"},
+            {"id": "sh-hai550", "en": "HAI550 (Matcha Wang inside)", "zh": "HAI550 / 抹茶王", "q": "HAI550 淮海中路", "addr": "淮海中路550号", "cat": "cafe", "role": "route", "note": "Heritage building turned lifestyle mall; Matcha Wang can be a 1h wait"},
+            {"id": "sh-masonprince", "en": "MASONPRINCE flagship", "zh": "马登 MASONPRINCE 淮海中路旗舰店", "q": "MASONPRINCE 淮海中路", "addr": "淮海中路528号", "cat": "local", "role": "route", "note": "Chinese menswear brand on Felix's list"},
+            {"id": "sh-weixiangzhai", "en": "Weixiangzhai", "zh": "味香斋", "q": "味香斋 雁荡路", "addr": "雁荡路14号", "cat": "food", "role": "detour", "note": "Sesame-sauce noodles with spicy pork, ~¥15"},
+            {"id": "sh-k11", "en": "K11 Art Mall", "zh": "K11购物艺术中心", "q": "上海K11购物艺术中心", "addr": "淮海中路300号", "cat": "anchor", "role": "route"},
+            {"id": "sh-maison-hermes", "en": "Maison Hermes (Huaihai)", "zh": "爱马仕之家 淮海中路", "q": "爱马仕之家 淮海中路", "cat": "luxury", "role": "route", "verify": true}
+          ]
+        }
+      ],
+      "dinner_options": [
+        {"id": "sh-dongbei-siji", "en": "Dongbei Siji Dumpling King (Huaihai Middle Rd)", "zh": "东北四季饺子王 淮海中路店", "q": "东北四季饺子王 淮海中路", "cat": "food", "role": "option", "note": "25-year-old place; on Dianping's 2026 Must-Eat list purely by word of mouth"},
+        {"id": "sh-loushang", "en": "Loushang seafood hotpot", "zh": "楼上 茂名南路", "q": "楼上 茂名南路 火锅", "cat": "food", "role": "option", "verify": true, "note": "On Felix's list; open very late"},
+        {"id": "sh-renheguan", "en": "Ren He Guan (Jing'an)", "zh": "人和馆 静安店", "q": "人和馆 静安", "cat": "food", "role": "option", "verify": true, "note": "Shanghainese benbang classics"}
+      ]
+    },
+    {
+      "date": "2026-12-25", "label": "Fri 25 Dec", "city": "苏州",
+      "walks": [
+        {
+          "id": "w-pingjiang", "title": "Pingjiang Road, north to south, then across to Guanqian Street", "start_hint": "Train to Suzhou Station (苏州站) 09:58, then metro or 10 min taxi to the north end of Pingjiang Road",
+          "stops": [
+            {"id": "sz-pingjiang-n", "en": "Pingjiang Road (north end)", "zh": "平江路", "q": "平江历史街区 北入口", "cat": "anchor", "role": "route"},
+            {"id": "sz-yaba", "en": "Yaba Shengjian (Lindun Rd)", "zh": "哑巴生煎 临顿路店", "q": "哑巴生煎 临顿路", "cat": "food", "role": "detour", "note": "Suzhou's top shengjian for 30+ years, ~¥15 for 8"},
+            {"id": "sz-pingtan", "en": "Pingtan Museum", "zh": "苏州评弹博物馆", "q": "苏州评弹博物馆", "cat": "anchor", "role": "route"},
+            {"id": "sz-pingjiang-s", "en": "Pingjiang Road (south end)", "zh": "平江路 南口", "q": "平江路 干将东路", "cat": "anchor", "role": "route"},
+            {"id": "sz-xuanmiao", "en": "Xuanmiao Temple", "zh": "玄妙观", "q": "玄妙观 苏州", "cat": "anchor", "role": "route"},
+            {"id": "sz-caizhizhai", "en": "Caizhizhai", "zh": "采芝斋 观前街", "q": "采芝斋 观前街", "cat": "local", "role": "route", "note": "Old Suzhou candy and snack gift shop"},
+            {"id": "sz-huangtianyuan", "en": "Huangtianyuan", "zh": "黄天源 观前街", "q": "黄天源 观前街", "cat": "food", "role": "route", "note": "Pastries since 1821; warm plum-blossom cakes"},
+            {"id": "sz-zhuhongxing", "en": "Zhu Hongxing noodles", "zh": "朱鸿兴面馆 观前街店", "q": "朱鸿兴 观前街", "cat": "food", "role": "route", "note": "Since 1938, locals' breakfast pick; braised-pork noodles ~¥18"},
+            {"id": "sz-lugaojian", "en": "Lu Gao Jian", "zh": "陆稿荐 观前街店", "q": "陆稿荐 观前街", "cat": "food", "role": "route", "note": "Century-old braised meats to take away"},
+            {"id": "sz-songhelou", "en": "Songhelou", "zh": "松鹤楼 观前街店", "q": "松鹤楼 观前街", "cat": "food", "role": "route", "note": "Squirrel-shaped mandarin fish; lunch 11:00-13:30"},
+            {"id": "sz-deyuelou", "en": "Deyuelou", "zh": "得月楼 观前店", "q": "得月楼 观前", "addr": "太监弄43号", "cat": "food", "role": "route", "note": "The other classic; #2 on Ctrip's Suzhou must-eat list"},
+            {"id": "sz-wuji", "en": "Wu Ji Xiao Yuan Lou", "zh": "吴记小园楼 西北街店", "q": "吴记小园楼 西北街", "cat": "food", "role": "detour", "note": "Local Suzhou dishes ~¥80 pp; sizzling-oil eel"}
+          ]
+        },
+        {
+          "id": "w-jinji", "title": "Jinji Lake west shore (afternoon, before the 17:44 train)", "start_hint": "Taxi ~20 min from Guanqian Street, or Metro Line 1 to Dongfangzhimen (东方之门站)",
+          "stops": [
+            {"id": "sz-gate", "en": "Gate to the East", "zh": "东方之门", "q": "东方之门", "cat": "anchor", "role": "route"},
+            {"id": "sz-center", "en": "Suzhou Center mall", "zh": "苏州中心商场", "q": "苏州中心商场", "cat": "anchor", "role": "route"},
+            {"id": "sz-ligongdi", "en": "Li Gong Di", "zh": "李公堤", "q": "李公堤", "cat": "anchor", "role": "detour"},
+            {"id": "sz-park-stn", "en": "Suzhou Industrial Park Station (train)", "zh": "苏州园区站", "q": "苏州园区站 火车站", "cat": "transit", "role": "route", "note": "~15 min taxi from the lake; G7063 at 17:44"}
+          ]
+        }
+      ],
+      "dinner_options": [
+        {"id": "sh-renheguan-opt", "ref": "sh-renheguan", "role": "option"},
+        {"id": "sh-dongtaixiang", "en": "Dongtaixiang Shengjian", "zh": "东泰祥生煎馆 重庆北路店", "q": "东泰祥生煎 重庆北路", "cat": "food", "role": "option", "note": "Open all day"},
+        {"id": "sh-longtimeago-opt2", "ref": "sh-longtimeago", "role": "option"}
+      ]
+    },
+    {
+      "date": "2026-12-26", "label": "Sat 26 Dec", "city": "上海",
+      "walks": [
+        {
+          "id": "w-jingan", "title": "Jing'an: Zhangyuan to Jing'an Temple along West Nanjing Road (10:00)", "start_hint": "Metro West Nanjing Road (南京西路站)",
+          "stops": [
+            {"id": "sh-wnj-stn", "en": "West Nanjing Road Station", "zh": "南京西路站", "q": "南京西路地铁站", "cat": "transit", "role": "route"},
+            {"id": "sh-zhangyuan", "en": "Zhangyuan", "zh": "张园", "q": "张园 静安", "cat": "anchor", "role": "route", "note": "Restored 1880s shikumen lanes, now luxury boutiques and pop-ups"},
+            {"id": "sh-fengshengli", "en": "Fengshengli", "zh": "丰盛里", "q": "丰盛里 南京西路", "cat": "anchor", "role": "route"},
+            {"id": "sh-wujiang", "en": "Wujiang Road snack street (Xiaoyang Shengjian)", "zh": "吴江路 / 小杨生煎", "q": "小杨生煎 吴江路", "cat": "food", "role": "route"},
+            {"id": "sh-amam-wujiang", "en": "AMAM Lonbakery", "zh": "AMAM 吴江路", "q": "AMAM 吴江路", "cat": "cafe", "role": "route", "verify": true, "note": "On Felix's list"},
+            {"id": "sh-wangjiasha", "en": "Wang Jia Sha", "zh": "王家沙 南京西路店", "q": "王家沙 南京西路", "addr": "南京西路805号", "cat": "food", "role": "route", "note": "Old-brand dumplings, wontons, shrimp noodles; lunch option"},
+            {"id": "sh-yuxingji", "en": "Yu Xing Ji (Weihai Rd)", "zh": "裕兴记 威海路店", "q": "裕兴记 威海路", "cat": "food", "role": "detour", "verify": true, "note": "Suzhou-style noodles; lunch option"},
+            {"id": "sh-roastery", "en": "Starbucks Reserve Roastery (HKRI Taikoo Hui)", "zh": "星巴克臻选上海烘焙工坊", "q": "星巴克臻选上海烘焙工坊", "addr": "南京西路789号", "cat": "cafe", "role": "route"},
+            {"id": "sh-louis-ship", "en": "Louis Vuitton 'The Louis' ship building", "zh": "路易威登 路易号", "q": "路易威登 路易号", "cat": "luxury", "role": "route", "verify": true},
+            {"id": "sh-plaza66-lv", "en": "Louis Vuitton (Plaza 66)", "zh": "路易威登 恒隆广场", "q": "路易威登 恒隆广场", "cat": "luxury", "role": "route", "verify": true},
+            {"id": "sh-plaza66-hermes", "en": "Hermes (Plaza 66)", "zh": "爱马仕 恒隆广场", "q": "爱马仕 恒隆广场", "cat": "luxury", "role": "route", "verify": true},
+            {"id": "sh-plaza66-chanel", "en": "Chanel (Plaza 66)", "zh": "香奈儿 恒隆广场", "q": "香奈儿 恒隆广场", "cat": "luxury", "role": "route", "verify": true},
+            {"id": "sh-jingan-temple", "en": "Jing'an Temple", "zh": "静安寺", "q": "静安寺", "cat": "anchor", "role": "route", "note": "Photo from outside is free; then taxi ~10 min to 1000 Trees"}
+          ]
+        },
+        {
+          "id": "w-1000trees", "title": "1000 Trees and M50 along Suzhou Creek (16:00, stay for dusk)", "start_hint": "Metro Line 13 Jiangning Road (江宁路站) or taxi",
+          "stops": [
+            {"id": "sh-1000trees", "en": "1000 Trees", "zh": "天安千树", "q": "天安千树", "addr": "莫干山路600号", "cat": "anchor", "role": "route", "note": "Best at dusk when the lights come on"},
+            {"id": "sh-m50", "en": "M50 art district", "zh": "M50创意园", "q": "M50创意园", "addr": "莫干山路50号", "cat": "anchor", "role": "route"}
+          ]
+        }
+      ],
+      "dinner_options": [
+        {"id": "sh-renheguan-opt2", "ref": "sh-renheguan", "role": "option"},
+        {"id": "sh-sijiminfu-citic", "en": "Siji Minfu (CITIC Square)", "zh": "四季民福烤鸭店 中信泰富", "q": "四季民福 中信泰富", "cat": "food", "role": "option", "verify": true, "note": "Viral Peking duck chain"},
+        {"id": "sh-pekingchamber", "en": "Peking Chamber", "zh": "Peking Chamber", "q": "Peking Chamber 上海", "cat": "food", "role": "option", "verify": true, "note": "On Felix's list; confirm location"}
+      ]
+    },
+    {
+      "date": "2026-12-27", "label": "Sun 27 Dec", "city": "上海",
+      "walks": [],
+      "pins_only": [
+        {"id": "sh-disneytown", "en": "Disneytown", "zh": "迪士尼小镇", "q": "上海迪士尼小镇", "cat": "anchor", "role": "route", "note": "Disneyland day; no local food favourites out here. Spice Alley for a quick dinner"}
+      ]
+    },
+    {
+      "date": "2026-12-28", "label": "Mon 28 Dec", "city": "上海",
+      "walks": [
+        {
+          "id": "w-tianzifang", "title": "Tianzifang to Xintiandi and Dongtaili (10:00-17:00)", "start_hint": "Metro Line 9 Dapuqiao (打浦桥站)",
+          "stops": [
+            {"id": "sh-dapuqiao", "en": "Dapuqiao Station", "zh": "打浦桥站", "q": "打浦桥地铁站", "cat": "transit", "role": "route"},
+            {"id": "sh-pongciao", "en": "Pongciao chocolate (Tianzifang entrance)", "zh": "Pongciao 田子坊", "q": "Pongciao 田子坊", "cat": "local", "role": "route", "verify": true, "note": "Shanghai-themed chocolate gifts + free souvenir stamp"},
+            {"id": "sh-tianzifang", "en": "Tianzifang lanes", "zh": "田子坊", "q": "田子坊", "addr": "泰康路210弄", "cat": "anchor", "role": "route", "note": "~1.5h of small shops and studios"},
+            {"id": "sh-xtd", "en": "Xintiandi North and South blocks", "zh": "新天地", "q": "上海新天地 北里", "cat": "anchor", "role": "route"},
+            {"id": "sh-amam-xtd", "en": "AMAM flagship (Xintiandi)", "zh": "AMAM 新天地旗舰店", "q": "AMAM 新天地", "cat": "cafe", "role": "route", "verify": true, "note": "Bakery flagship on Felix's list"},
+            {"id": "sh-warehouse3", "en": "Warehouse No.3", "zh": "Warehouse No.3", "q": "Warehouse No.3 上海 淮海中路", "cat": "food", "role": "route", "verify": true, "note": "On Felix's list; lunch. Confirm the address before pinning"},
+            {"id": "sh-dongtaili", "en": "Xintiandi Dongtaili", "zh": "新天地东台里", "q": "新天地东台里", "addr": "吉安路111号", "cat": "anchor", "role": "route", "note": "Newest block, ~30% flagship or first stores"},
+            {"id": "sh-uban", "en": "Uban Flower (Dongtaili)", "zh": "Uban Flower 东台里", "q": "Uban Flower 东台里", "cat": "cafe", "role": "route", "verify": true}
+          ]
+        },
+        {
+          "id": "w-lujiazui", "title": "Lujiazui after 17:00", "start_hint": "Metro Line 2 Lujiazui (陆家嘴站, inside IFC)",
+          "stops": [
+            {"id": "sh-ljz-stn", "en": "Lujiazui Station", "zh": "陆家嘴站", "q": "陆家嘴地铁站", "cat": "transit", "role": "route"},
+            {"id": "sh-ifc-lv", "en": "Louis Vuitton (Shanghai IFC)", "zh": "路易威登 上海国金中心", "q": "路易威登 国金中心", "cat": "luxury", "role": "route", "verify": true},
+            {"id": "sh-ifc-hermes", "en": "Hermes (Shanghai IFC)", "zh": "爱马仕 上海国金中心", "q": "爱马仕 国金中心", "cat": "luxury", "role": "route", "verify": true},
+            {"id": "sh-ifc-chanel", "en": "Chanel (Shanghai IFC)", "zh": "香奈儿 上海国金中心", "q": "香奈儿 国金中心", "cat": "luxury", "role": "route", "verify": true},
+            {"id": "sh-dadong", "en": "Da Dong (IFC)", "zh": "大董 上海国金中心", "q": "大董 国金中心", "cat": "food", "role": "route", "verify": true, "note": "Roast duck on Felix's list; dinner option"},
+            {"id": "sh-ljz-bridge", "en": "Lujiazui circular footbridge", "zh": "陆家嘴环形天桥", "q": "陆家嘴环形天桥", "cat": "anchor", "role": "route"},
+            {"id": "sh-superbrand", "en": "Super Brand Mall", "zh": "正大广场", "q": "正大广场", "addr": "陆家嘴西路168号", "cat": "anchor", "role": "route"},
+            {"id": "sh-binjiang", "en": "Binjiang riverside promenade", "zh": "滨江大道", "q": "陆家嘴滨江大道", "cat": "anchor", "role": "route"}
+          ]
+        }
+      ],
+      "dinner_options": [
+        {"id": "sh-dadong-opt", "ref": "sh-dadong", "role": "option"},
+        {"id": "sh-feidachu-ljz", "en": "Feidachu (nearest Lujiazui branch)", "zh": "费大厨辣椒炒肉 陆家嘴", "q": "费大厨辣椒炒肉 陆家嘴", "cat": "food", "role": "option", "verify": true},
+        {"id": "sh-superbrand-opt", "ref": "sh-superbrand", "role": "option", "note": "Restaurant floors, casual"}
+      ]
+    },
+    {
+      "date": "2026-12-29", "label": "Tue 29 Dec", "city": "上海",
+      "walks": [
+        {
+          "id": "w-huanghe", "title": "Breakfast and People's Square food streets (morning)", "start_hint": "Taxi or metro to Luo Chun Ge; go early, it sells out",
+          "stops": [
+            {"id": "sh-luochunge", "en": "Luo Chun Ge", "zh": "萝春阁", "q": "萝春阁 浙江中路", "cat": "food", "role": "route", "verify": true, "note": "Shengjianbao everyone recommended"},
+            {"id": "sh-huanghe", "en": "Huanghe Road food street", "zh": "黄河路美食街", "q": "黄河路美食街", "cat": "anchor", "role": "route"},
+            {"id": "sh-jiajia", "en": "Jia Jia Tang Bao (Huanghe Rd)", "zh": "佳家汤包 黄河路店", "q": "佳家汤包 黄河路", "cat": "food", "role": "route", "note": "Opens 07:30"},
+            {"id": "sh-jiale", "en": "Jia Le Tang Bao", "zh": "佳乐汤包", "q": "佳乐汤包 黄河路", "cat": "food", "role": "route", "note": "Jia Jia's old address; shorter queue"},
+            {"id": "sh-peoplespark", "en": "People's Park", "zh": "人民公园", "q": "人民公园 上海", "cat": "anchor", "role": "route"}
+          ]
+        },
+        {
+          "id": "w-bund", "title": "1933, then Waibaidu Bridge down the Bund to Shiliupu pier (afternoon-evening)", "start_hint": "Taxi to 1933 (Hongkou); taxi ~10 min from 1933 to Waibaidu Bridge",
+          "stops": [
+            {"id": "sh-1933", "en": "1933 Laochangfang", "zh": "1933老场坊", "q": "1933老场坊", "addr": "沙泾路10号", "cat": "anchor", "role": "route", "note": "~45 min: concrete maze, 5F terrace"},
+            {"id": "sh-waibaidu", "en": "Waibaidu Bridge", "zh": "外白渡桥", "q": "外白渡桥", "cat": "anchor", "role": "route"},
+            {"id": "sh-sijiminfu-bund", "en": "Siji Minfu (by Waibaidu Bridge)", "zh": "四季民福烤鸭店 外白渡桥店", "q": "四季民福 外白渡桥", "cat": "food", "role": "route", "verify": true, "note": "Dinner option before the cruise"},
+            {"id": "sh-bund-mid", "en": "The Bund promenade", "zh": "外滩", "q": "外滩 陈毅广场", "cat": "anchor", "role": "route"},
+            {"id": "sh-laozhengxing", "en": "Lao Zhengxing", "zh": "老正兴菜馆", "q": "老正兴菜馆 福州路", "cat": "food", "role": "detour", "verify": true, "note": "Benbang restaurant locals name for oil-fried shrimp"},
+            {"id": "sh-zhuang-bund", "en": "Zhuang's Longxing (Bund branch)", "zh": "庄氏隆兴老上海面馆 外滩店", "q": "庄氏隆兴 外滩店", "cat": "food", "role": "detour", "note": "Quick old-Shanghai noodles"},
+            {"id": "sh-shiliupu", "en": "Shiliupu pier (Huangpu cruise)", "zh": "十六铺码头", "q": "十六铺码头 黄浦江游览", "cat": "transit", "role": "route", "note": "Evening cruise ~19:30-20:00, 45-60 min"}
+          ]
+        }
+      ],
+      "dinner_options": [
+        {"id": "sh-sijiminfu-opt", "ref": "sh-sijiminfu-bund", "role": "option"},
+        {"id": "sh-laozhengxing-opt", "ref": "sh-laozhengxing", "role": "option"},
+        {"id": "sh-zhuang-opt2", "ref": "sh-zhuang-bund", "role": "option"}
+      ]
+    },
+    {
+      "date": "2026-12-30", "label": "Wed 30 Dec", "city": "上海 → 杭州",
+      "walks": [],
+      "pins_only": [
+        {"id": "sh-nanxiang-30", "ref": "sh-nanxiang", "note": "Last lunch: Nanxiang upstairs, Dahuchun or Ningbo Tangtuan; leave the hotel by 13:30 for G269 at 15:00"}
+      ],
+      "dinner_options": [
+        {"id": "hz-waipojia-opt2", "ref": "hz-waipojia", "role": "option"},
+        {"id": "hz-newwhitedeer-opt3", "ref": "hz-newwhitedeer", "role": "option"},
+        {"id": "hz-fuyuanju", "en": "Fuyuanju", "zh": "福缘居", "q": "福缘居 杭州", "cat": "food", "role": "option", "verify": true, "note": "Local favourite: crispy intestines, shrimp-oil dishes"}
+      ]
+    },
+    {
+      "date": "2026-12-31", "label": "Thu 31 Dec", "city": "杭州",
+      "walks": [
+        {
+          "id": "w-lingyin", "title": "Lingyin Temple and Feilai Feng (09:00, ~2.5h)", "start_hint": "Taxi ~25 min from the hotel; entry reserved online",
+          "stops": [
+            {"id": "hz-lingyin-gate", "en": "Lingyin / Feilai Feng scenic area entrance", "zh": "灵隐飞来峰景区", "q": "灵隐飞来峰景区 售票处", "cat": "anchor", "role": "route"},
+            {"id": "hz-feilaifeng", "en": "Feilai Feng carvings", "zh": "飞来峰造像", "q": "飞来峰造像", "cat": "anchor", "role": "route"},
+            {"id": "hz-lingyin", "en": "Lingyin Temple", "zh": "灵隐寺", "q": "灵隐寺", "cat": "anchor", "role": "route"}
+          ]
+        }
+      ],
+      "pins_only": [
+        {"id": "hz-shanwaishan", "en": "Shanwaishan", "zh": "山外山菜馆", "q": "山外山菜馆 玉泉路", "cat": "food", "role": "option", "verify": true, "note": "Lunch option on the way back from Lingyin; old brand locals pick"},
+        {"id": "hz-deming", "en": "Deming Restaurant", "zh": "德明饭店", "q": "德明饭店 杭州", "cat": "food", "role": "option", "verify": true, "note": "Crispy intestines; 500+ queue numbers a day, take one early. Lunch or NYE option"},
+        {"id": "hz-pier1-31", "ref": "hz-pier1", "note": "14:00 West Lake boat to Three Pools Mirroring the Moon; boats stop ~16:00"}
+      ],
+      "dinner_options": [
+        {"id": "hz-waipojia-opt3", "ref": "hz-waipojia", "role": "option"},
+        {"id": "hz-deming-opt", "ref": "hz-deming", "role": "option"},
+        {"id": "hz-hotpot", "en": "Hotpot near the hotel", "zh": "火锅 (酒店附近)", "q": "", "cat": "food", "role": "option", "note": "No fixed place: ring ahead that afternoon. Do not pin"}
+      ]
+    },
+    {
+      "date": "2027-01-01", "label": "Fri 1 Jan", "city": "杭州",
+      "walks": [
+        {"id": "w-hefang-2", "ref_walk": "w-hefang", "title": "Hefang Street + Qinghefang again, 10:00 before the holiday crowds"},
+        {
+          "id": "w-wulin", "title": "Evening: hotel to Wulin Square metro (bags collected ~21:00, leave by 21:30)", "start_hint": "From the JW Marriott",
+          "stops": [
+            {"id": "hz-hotel-start", "ref": "hz-hotel", "cat": "anchor", "role": "route"},
+            {"id": "hz-hztower", "en": "Hangzhou Tower (photo only)", "zh": "杭州大厦", "q": "杭州大厦购物城", "cat": "anchor", "role": "route"},
+            {"id": "hz-hztower-lv", "en": "Louis Vuitton (Hangzhou Tower)", "zh": "路易威登 杭州大厦", "q": "路易威登 杭州大厦", "cat": "luxury", "role": "detour", "verify": true, "note": "Only if there's time earlier in the day; shops close before 21:00"},
+            {"id": "hz-hztower-hermes", "en": "Hermes (Hangzhou Tower)", "zh": "爱马仕 杭州大厦", "q": "爱马仕 杭州大厦", "cat": "luxury", "role": "detour", "verify": true},
+            {"id": "hz-hztower-chanel", "en": "Chanel (Hangzhou Tower)", "zh": "香奈儿 杭州大厦", "q": "香奈儿 杭州大厦", "cat": "luxury", "role": "detour", "verify": true},
+            {"id": "hz-wulin-stn", "en": "Wulin Square Station (Line 1 to the airport)", "zh": "武林广场站", "q": "武林广场地铁站", "cat": "transit", "role": "route"}
+          ]
+        }
+      ],
+      "dinner_options": [
+        {"id": "hz-hzjiujia-opt2", "ref": "hz-hzjiujia", "role": "option"},
+        {"id": "hz-newwhitedeer-opt4", "ref": "hz-newwhitedeer", "role": "option"},
+        {"id": "hz-feidachu-opt2", "ref": "hz-feidachu", "role": "option"}
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 /* Offline support for /trip/: the page, its data, the photos, the fonts and the map tiles seen recently.
    Bump VERSION when the file list changes. */
-var VERSION = "trip-v4";
+var VERSION = "trip-v5";
 var SHELL = VERSION + "-shell", TILES = "trip-tiles", WEATHER = "trip-weather", PHOTOS = "trip-photos";
-var FILES = ["./", "trip.css", "trip.js", "leaflet.js", "leaflet.css", "data.json"];
-var MAX_TILES = 800;
+var FILES = ["./", "trip.css", "trip.js", "leaflet.js", "leaflet.css", "data.json", "trip-routes.json", "routes.resolved.json"];
+var MAX_TILES = 1500;
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(SHELL).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

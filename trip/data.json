@@ -232,14 +232,14 @@
 
   "trains": [
     {"date": "2026-12-23", "train": "G262", "from": "Hangzhou East", "to": "Shanghai Hongqiao", "dep": "10:48", "arr": "11:35", "price": "~Rp 215k per person", "status": "planned", "note": "Backups: G7622 09:04, G1228 10:02, D3324 10:25."},
-    {"date": "2026-12-25", "train": "", "from": "Shanghai", "to": "Suzhou (and back)", "dep": "", "arr": "", "price": "", "status": "planned", "note": "Day trip, ~30 min each way. Train not picked yet."},
-    {"date": "2026-12-30", "train": "G241", "from": "Shanghai Hongqiao", "to": "Hangzhou East", "dep": "11:56", "arr": "12:41", "price": "~Rp 201k per person", "status": "planned", "note": "Klook pre-sale confirms on 16 Dec 13:45."}
+    {"date": "2026-12-25", "train": "G7063", "from": "Suzhou Industrial Park", "to": "Shanghai (back)", "dep": "17:44", "arr": "", "price": "", "status": "planned", "note": "Day trip. Out: train to Suzhou Station around 09:58. Back: G7063 at 17:44 from Suzhou Industrial Park."},
+    {"date": "2026-12-30", "train": "G269", "from": "Shanghai", "to": "Hangzhou", "dep": "15:00", "arr": "", "price": "", "status": "planned", "note": "Leave the hotel by 13:30. Station and arrival time not saved yet."}
   ],
 
   "checklist": [
     {"id": "g262", "text": "Buy the 23 Dec train (G262) on Klook for all 4"},
     {"id": "suzhou", "text": "Book the Suzhou trains for 25 Dec"},
-    {"id": "g241", "text": "Book the 30 Dec train (G241) before the pre-sale confirms on 16 Dec 13:45"},
+    {"id": "g241", "text": "Book the 30 Dec train (G269, 15:00) and the 25 Dec Suzhou trains"},
     {"id": "disney", "text": "Shanghai Disneyland tickets + Premier Access for Sun 27 Dec"},
     {"id": "dinners", "text": "Book the Christmas Eve dinner (Shanghai) and the New Year's Eve dinner (Hangzhou)"},
     {"id": "noshow", "text": "Tell the Hangzhou hotel about the ~03:00 arrival on 21 Dec so the room isn't marked a no-show"},
