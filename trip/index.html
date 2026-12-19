@@ -18,74 +18,74 @@
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#days" id="brand" aria-label="All days">
+    <a class="brand" href="#days" id="brand" aria-label="All days" data-ta="All days">
       <svg width="22" height="22" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="26" stroke="var(--ml-accent)" stroke-width="3"/><circle cx="30" cy="30" r="15" stroke="var(--ml-mid)" stroke-width="2"/><circle cx="30" cy="4" r="4" fill="var(--ml-accent-bright)"/></svg>
     </a>
     <p class="top-title" id="topTitle">Family trip</p>
-    <button class="theme-btn" type="button" data-theme-toggle aria-label="Light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <div class="langsw" role="group" aria-label="Language" data-ta="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="id" aria-pressed="false">ID</button></div>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="Light or dark mode" data-ta="Light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </div>
 </header>
 
 <main class="app">
   <!-- Days: a tab per day, the walking-route map, the day's walks and dinner -->
-  <section class="view rview" id="v-days" aria-label="Day by day">
-    <nav class="daytabs" id="dayTabs" aria-label="Pick a day"></nav>
-    <div class="rmap"><div id="map" role="region" aria-label="Map of the day's walks"></div>
-      <button class="locate" id="locate" type="button" aria-label="Where am I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <section class="view rview" id="v-days" aria-label="Day by day" data-ta="Day by day">
+    <nav class="daytabs" id="dayTabs" aria-label="Pick a day" data-ta="Pick a day"></nav>
+    <div class="rmap"><div id="map" role="region" aria-label="Map of the day's walks" data-ta="Map of the day's walks"></div>
+      <button class="locate" id="locate" type="button" aria-label="Where am I" data-ta="Where am I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     </div>
     <div id="dayPanel"></div>
   </section>
 
   <!-- Food & shops -->
   <section class="view" id="v-food" hidden>
-    <div class="page-head"><h1>Food</h1><p>Every place to eat and drink, day by day. Tap one to see it on that day's map.</p></div>
-    <div class="seg" id="foodCity" role="group" aria-label="City"></div>
+    <div class="page-head"><h1 data-t="Food">Food</h1><p data-t="Every place to eat and drink, day by day. Tap one to see it on that day's map.">Every place to eat and drink, day by day. Tap one to see it on that day's map.</p></div>
+    <div class="seg" id="foodCity" role="group" aria-label="City" data-ta="City"></div>
     <div id="foodList"></div>
   </section>
 
   <!-- Trip info -->
   <section class="view" id="v-info" hidden>
-    <div class="page-head"><h1>Trip info</h1></div>
+    <div class="page-head"><h1 data-t="Trip info">Trip info</h1></div>
     <a class="pdf" href="itinerary.pdf" download="Hangzhou-Shanghai-itinerary.pdf">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>
-      <span><b>Download the itinerary (PDF)</b><small>The whole trip on one page, ready to print</small></span>
+      <span><b data-t="Download the itinerary (PDF)">Download the itinerary (PDF)</b><small data-t="The whole trip on one page, ready to print">The whole trip on one page, ready to print</small></span>
     </a>
-    <h2 class="sh">Flights</h2><div class="stack" id="flights"></div>
-    <h2 class="sh">Trains</h2><div class="stack" id="trains"></div>
-    <h2 class="sh">Hotels</h2><div class="stack" id="hotels"></div>
-    <div id="weather" hidden><h2 class="sh">Weather, next 7 days</h2><div class="stack" id="weatherGrid"></div><p class="fine">Forecast from Open-Meteo.</p></div>
-    <h2 class="sh">Before we go <span class="count" id="checkCount"></span></h2>
+    <h2 class="sh" data-t="Flights">Flights</h2><div class="stack" id="flights"></div>
+    <h2 class="sh" data-t="Trains">Trains</h2><div class="stack" id="trains"></div>
+    <h2 class="sh" data-t="Hotels">Hotels</h2><div class="stack" id="hotels"></div>
+    <div id="weather" hidden><h2 class="sh" data-t="Weather, next 7 days">Weather, next 7 days</h2><div class="stack" id="weatherGrid"></div><p class="fine" data-t="Forecast from Open-Meteo.">Forecast from Open-Meteo.</p></div>
+    <h2 class="sh"><span data-t="Before we go">Before we go</span> <span class="count" id="checkCount"></span></h2>
     <div class="card"><div class="bar"><span id="checkBar"></span></div><ul class="checklist" id="checklist"></ul></div>
-    <p class="fine">Ticks are saved on this phone only.</p>
+    <p class="fine" data-t="Ticks are saved on this phone only.">Ticks are saved on this phone only.</p>
     <div id="toPlace"></div>
-    <details class="credits" id="credits"><summary>Photo credits</summary>
-      <p class="fine">Photos from Wikimedia Commons under free licences; tap a name for the original.
-        Fonts: Inter, Fraunces and JetBrains Mono, under the SIL Open Font License. Map and walking routes © OpenStreetMap contributors (routing.openstreetmap.de).</p>
+    <details class="credits" id="credits"><summary data-t="Photo credits">Photo credits</summary>
+      <p class="fine" data-t="Photos from Wikimedia Commons under free licences; tap a name for the original. Fonts: Inter, Fraunces and JetBrains Mono, under the SIL Open Font License. Map and walking routes © OpenStreetMap contributors (routing.openstreetmap.de).">Photos from Wikimedia Commons under free licences; tap a name for the original. Fonts: Inter, Fraunces and JetBrains Mono, under the SIL Open Font License. Map and walking routes © OpenStreetMap contributors (routing.openstreetmap.de).</p>
       <ul id="creditList"></ul>
     </details>
-    <p class="fine">All times are China time (UTC+8) unless marked. Map pins come from OpenStreetMap; a pin marked "not confirmed" may be another branch, so use the Amap search on its card.</p>
+    <p class="fine" data-t="All times are China time (UTC+8) unless marked. Map pins come from OpenStreetMap. A stop is only pinned when its name, city and street check out; the rest stay in the list with Find in Amap.">All times are China time (UTC+8) unless marked. Map pins come from OpenStreetMap. A stop is only pinned when its name, city and street check out; the rest stay in the list with Find in Amap.</p>
   </section>
 </main>
 
-<nav class="tabbar" aria-label="Sections">
+<nav class="tabbar" aria-label="Sections" data-ta="Sections">
   <div class="tabbar-in">
-    <a href="#days" data-tab="days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14"/></svg><span>Days</span></a>
-    <a href="#food" data-tab="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M16 21V3c-2 1-3 4-3 8h3"/></svg><span>Food</span></a>
-    <a href="#info" data-tab="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg><span>Info</span></a>
+    <a href="#days" data-tab="days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14"/></svg><span data-t="Days">Days</span></a>
+    <a href="#food" data-tab="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M16 21V3c-2 1-3 4-3 8h3"/></svg><span data-t="Food">Food</span></a>
+    <a href="#info" data-tab="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg><span data-t="Info">Info</span></a>
   </div>
 </nav>
 
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-bg" data-close></div>
-  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="Stop">
-    <button class="sheet-x" type="button" data-close aria-label="Close">×</button>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="Stop" data-ta="Stop">
+    <button class="sheet-x" type="button" data-close aria-label="Close" data-ta="Close">×</button>
     <div id="sheetBody"></div>
   </div>
 </div>
 <p class="toast" id="toast" role="status" hidden></p>
 
-<div class="driver" id="driver" hidden role="dialog" aria-modal="true" aria-label="Show to driver">
-  <button class="driver-close" type="button" id="driverClose" aria-label="Close">×</button>
+<div class="driver" id="driver" hidden role="dialog" aria-modal="true" aria-label="Show to driver" data-ta="Show to driver">
+  <button class="driver-close" type="button" id="driverClose" aria-label="Close" data-ta="Close">×</button>
   <div class="driver-body">
     <p class="driver-ask" lang="zh-CN">请带我去这里，谢谢</p>
     <p class="driver-zh" id="driverZh" lang="zh-CN"></p>

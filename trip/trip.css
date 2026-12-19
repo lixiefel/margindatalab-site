@@ -294,3 +294,16 @@ p{margin:0}
   .rmap{margin:0;border-radius:var(--r);overflow:hidden}
 }
 .fchip.f-luxury i,.bd.c-luxury{box-shadow:0 0 0 1.5px var(--ml-mid)}
+
+/* EN / ID switch in the top bar */
+.langsw{display:flex;flex:none;border:1px solid var(--line2);border-radius:999px;padding:2px;gap:2px}
+.langsw button{border:0;background:none;color:var(--ml-muted);font:600 11px/1 var(--sans);letter-spacing:.04em;padding:6px 8px;border-radius:999px;min-width:30px;cursor:pointer}
+.langsw button[aria-pressed="true"]{background:var(--ml-ink);color:var(--ml-bg)}
+
+/* stops not on the map yet: greyed out, still in order, with a direct Amap search */
+.st.nopin > button{opacity:.6}
+.tag.nomap{display:inline-block;margin-top:4px;align-self:flex-start;vertical-align:0}
+.findamap{display:inline-flex;align-items:center;gap:5px;margin:-2px 0 10px 52px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);font-size:var(--fs-sm,13px);font-weight:600;color:var(--ml-accent);text-decoration:none}
+.findamap svg{width:13px;height:13px}
+.dn.nopin, .frow.nopin{opacity:.7}
+
