@@ -31,10 +31,14 @@
   <!-- Days: a tab per day, the walking-route map, the day's walks and dinner -->
   <section class="view rview" id="v-days" aria-label="Day by day" data-ta="Day by day">
     <nav class="daytabs" id="dayTabs" aria-label="Pick a day" data-ta="Pick a day"></nav>
-    <div class="rmap"><div id="map" role="region" aria-label="Map of the day's walks" data-ta="Map of the day's walks"></div>
+    <div class="mapwrap" id="mapWrap">
+    <div class="rmap" id="rmap"><div id="map" role="region" aria-label="Map of the day's walks" data-ta="Map of the day's walks"></div>
       <button class="locate" id="locate" type="button" aria-label="Where am I" data-ta="Where am I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     </div>
+    <button class="maptoggle" id="mapToggle" type="button" aria-controls="rmap" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span>Hide map</span></button>
+    </div>
     <div id="dayPanel"></div>
+    <button class="mapfab" id="mapFab" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span data-t="Map">Map</span></button>
   </section>
 
   <!-- Food & shops -->

@@ -61,6 +61,7 @@
       "Pin belum pasti ({w}): mungkin cabang lain. Cari yang benar di Amap di bawah.",
     "Show to taxi driver": "Tunjukkan ke sopir taksi",
     "No Chinese name saved for this place: open it in Amap and show the map instead.": "Belum ada nama China untuk tempat ini: buka di Amap dan tunjukkan petanya.",
+    "Hide map": "Sembunyikan peta", "Show map": "Tampilkan peta", "Map": "Peta",
     "All": "Semua", "Dinner": "Makan malam", "Breakfast": "Sarapan", "Lunch": "Makan siang", "Tip": "Saran",
     "Breakfast option": "Pilihan sarapan", "Lunch option": "Pilihan makan siang", "Nothing here.": "Tidak ada.",
     "via {c}": "via {c}", "Depart": "Berangkat", "Arrive": "Tiba", "Booked": "Sudah dipesan", "To book": "Belum dipesan",
@@ -512,6 +513,7 @@
 
   function selectDay(i, opts) {
     opts = opts || {};
+    backTo = null; // a new day starts at the top
     i = Math.max(0, Math.min(DAYS.length - 1, i));
     var changed = i !== cur;
     cur = i;
@@ -528,6 +530,7 @@
   }
 
   function zoomWalk(wi) {
+    if (!mapInView()) { bringMap(function () { zoomWalk(wi); }); return; }
     var w = DAYS[cur].walks[wi], pts = [];
     w.geo.legs.forEach(function (l) { if (l.poly) pts = pts.concat(decode(l.poly)); });
     w.stops.forEach(function (st) { if (st.pin && !st.off) pts.push([st.pin.lat, st.pin.lng]); });
@@ -535,12 +538,53 @@
     else if (pts.length) map.flyTo(pts[0], 16, { duration: .6 });
   }
 
+  // ---------- the map: folded away or not, and where the page was before a stop pulled it into view ----------
+  var mapMin = false, backTo = null;
+  try { mapMin = localStorage.getItem("trip_map") === "min"; } catch (e) {}
+  function mapUi() {
+    $("mapWrap").classList.toggle("min", mapMin);
+    var b = $("mapToggle");
+    b.setAttribute("aria-expanded", String(!mapMin));
+    b.querySelector("span").textContent = t(mapMin ? "Show map" : "Hide map");
+    fabUi();
+  }
+  function setMapMin(v) {
+    mapMin = v;
+    try { localStorage.setItem("trip_map", v ? "min" : ""); } catch (e) {}
+    mapUi();
+    if (!v && map) setTimeout(function () { map.invalidateSize(); drawDay(true); }, 300);
+  }
+  function stickyBottom() { return $("dayTabs").getBoundingClientRect().bottom; }
+  function mapInView() { // most of the map on screen, below the day strip
+    var r = $("rmap").getBoundingClientRect();
+    return !mapMin && r.bottom - Math.max(r.top, stickyBottom()) > r.height * 0.6;
+  }
+  function fabUi() {
+    var f = $("mapFab");
+    if (!f) return;
+    var r = $("mapWrap").getBoundingClientRect();
+    f.hidden = !$("v-days").offsetParent || r.bottom > stickyBottom() + 8 || !$("sheet").hidden;
+  }
+  function bringMap(then) { // unfold it, glide up to it, remember where the list was
+    var y = window.scrollY, wasMin = mapMin;
+    if (wasMin) setMapMin(false);
+    if (!mapInView() || wasMin) {
+      if (backTo == null && y > 40) backTo = y;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(then, wasMin ? 360 : 320);
+    } else then();
+  }
+  window.addEventListener("scroll", fabUi, { passive: true });
+
   // ---------- the stop card ----------
   function openStop(k, opts) {
     opts = opts || {};
     var st = now[k]; if (!st) return;
     highlight(k);
-    if (st.pin && opts.fly !== false && map) map.flyTo([st.pin.lat, st.pin.lng], Math.max(map.getZoom(), 16), { duration: .5 });
+    if (st.pin && opts.fly !== false && map && !mapMin) {
+      var fly = function () { map.flyTo([st.pin.lat, st.pin.lng], Math.max(map.getZoom(), 16), { duration: .5 }); };
+      if (mapInView()) fly(); else bringMap(fly);
+    }
     var c = CAT[st.cat] || CAT.anchor, w = st.walk != null ? DAYS[cur].walks[st.walk] : null;
     var kind = st.role === "option" ? t(st.meal === "breakfast" ? "Breakfast option" : st.meal === "lunch" ? "Lunch option" : "Dinner option") : st.role === "hotel" ? t("Hotel") : st.role === "detour" ? t(c.t) + t(" · detour") : t(c.t);
     var where = w ? t("Walk {w}, stop {n}", { w: st.walk + 1, n: st.n }) : "";
@@ -553,16 +597,20 @@
     if (!st.pin) h += '<p class="sc-warn">' + t("Not on the map yet: OpenStreetMap doesn't list it, and a guessed pin could send you to the wrong branch. Find it in Amap below.") + "</p>";
     else if (!sure(st)) h += '<p class="sc-warn">' + t("Pin not confirmed ({w}): it may be another branch. Find the right one in Amap below.", { w: esc(st.off || st.pin.confidence) }) + "</p>";
     h += '<div class="sc-acts">' + amapA(st, "main", sure(st) ? t("Open in Amap") : t("Find in Amap")) +
-      '<button type="button" data-driver="' + k + '">' + svg("car") + t("Show to taxi driver") + "</button></div>";
+      '<button type="button" data-driver="' + k + '">' + svg("car") + t("Show to taxi driver") + "</button>" +
+      (st.pin && mapMin ? '<button type="button" data-showpin="' + k + '">' + svg("map") + t("Show on map") + "</button>" : "") + "</div>";
     $("sheetBody").innerHTML = h;
     var s = $("sheet");
     if (s.hidden) { s.hidden = false; try { history.pushState({ sheet: 1 }, ""); } catch (e) {} }
     s.querySelector(".sheet-card").scrollTop = 0;
+    fabUi();
   }
   function closeCard(silent) {
     var s = $("sheet"); if (!s || s.hidden) return;
     s.hidden = true; highlight(-1);
     if (!silent && history.state && history.state.sheet) history.back();
+    if (backTo != null) { var y = backTo; backTo = null; window.scrollTo({ top: y, behavior: "smooth" }); }
+    fabUi();
   }
 
   // ---------- show to driver ----------
@@ -740,6 +788,7 @@
     document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.getAttribute("data-t")); });
     document.querySelectorAll("[data-ta]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-ta"))); });
     document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === LANG)); });
+    if ($("mapToggle")) mapUi();
   }
   function setLang(l) {
     if (l === LANG) return;
@@ -794,10 +843,17 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a[data-app]") : null;
     if (a) { e.preventDefault(); openApp(a.getAttribute("data-app"), a.href); return; }
-    var t = e.target.closest ? e.target.closest("[data-day],[data-stop],[data-walk],[data-filter],[data-driver],[data-hotel],[data-city],[data-food],[data-close],[data-lang],#locate") : null;
+    var t = e.target.closest ? e.target.closest("[data-day],[data-stop],[data-walk],[data-filter],[data-driver],[data-hotel],[data-city],[data-food],[data-close],[data-lang],[data-showpin],#locate,#mapToggle,#mapFab") : null;
     if (!t) return;
+    if (t.id === "mapToggle") { setMapMin(!mapMin); return; }
+    if (t.id === "mapFab") { backTo = null; bringMap(function () {}); return; }
+    if (t.hasAttribute("data-showpin")) {
+      var sp = now[+t.getAttribute("data-showpin")]; backTo = null; t.remove();
+      bringMap(function () { if (sp && sp.pin) map.flyTo([sp.pin.lat, sp.pin.lng], 16, { duration: .5 }); });
+      return;
+    }
     if (t.hasAttribute("data-lang")) { setLang(t.getAttribute("data-lang")); return; }
-    if (t.id === "locate") { locate(); return; }
+    if (t.id === "locate") { if (mapMin) setMapMin(false); locate(); return; }
     if (t.hasAttribute("data-close")) { closeCard(); return; }
     if (t.hasAttribute("data-driver")) {
       var st = now[+t.getAttribute("data-driver")];

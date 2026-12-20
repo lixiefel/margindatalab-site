@@ -182,8 +182,22 @@ p{margin:0}
 .dtab i{position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--c)}
 .dtab[aria-pressed=true]{background:var(--ml-ink);color:color-mix(in srgb,var(--ml-bg) 75%,transparent)}
 .dtab[aria-pressed=true] b{color:var(--ml-bg)}
-.rmap{position:sticky;top:calc(var(--top) + env(safe-area-inset-top) + 62px);z-index:800;height:clamp(240px,42vh,460px);
-  margin:0 calc(-1 * var(--pad));background:var(--ml-bg2);box-shadow:0 6px 12px -8px rgba(0,0,0,.25)}
+/* the map scrolls with the page (the list gets the whole screen once you read on) and folds away */
+.mapwrap{position:relative;margin:0 calc(-1 * var(--pad))}
+.rmap{position:relative;z-index:800;height:clamp(220px,36vh,380px);overflow:hidden;background:var(--ml-bg2);transition:height .28s ease}
+.mapwrap.min .rmap{height:0}
+.maptoggle{position:relative;z-index:850;display:flex;align-items:center;gap:6px;margin:-18px auto 0;height:36px;padding:0 14px 0 11px;
+  border-radius:999px;border:1px solid var(--line2);background:var(--ml-surface);color:var(--ml-ink-dim);font:600 var(--fs-sm)/1 var(--sans);
+  box-shadow:0 2px 8px rgba(0,0,0,.16);cursor:pointer;transition:margin .28s ease}
+.maptoggle svg{width:16px;height:16px;transition:transform .28s ease}
+.mapwrap.min .maptoggle{margin-top:2px}
+.mapwrap.min .maptoggle svg{transform:rotate(180deg)}
+.mapfab{position:fixed;right:16px;bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 16px);z-index:950;display:flex;align-items:center;gap:7px;
+  height:44px;padding:0 17px 0 14px;border-radius:999px;border:0;background:var(--ml-ink);color:var(--ml-bg);font:600 var(--fs-sm)/1 var(--sans);
+  box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;animation:in .2s ease both}
+.mapfab svg{width:18px;height:18px}
+.mapfab[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.rmap,.maptoggle,.maptoggle svg{transition:none}}
 #map{position:absolute;inset:0;background:var(--ml-bg2)}
 .locate{position:absolute;right:10px;bottom:22px;z-index:600;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;
   background:var(--ml-surface);color:var(--ml-ink-dim);box-shadow:0 2px 8px rgba(0,0,0,.25)}
@@ -291,7 +305,8 @@ p{margin:0}
 /* a little more room on bigger screens; still one column */
 @media(min-width:640px){
   :root{--pad:20px}
-  .rmap{margin:0;border-radius:var(--r);overflow:hidden}
+  .mapwrap{margin:0}
+  .rmap{border-radius:var(--r)}
 }
 .fchip.f-luxury i,.bd.c-luxury{box-shadow:0 0 0 1.5px var(--ml-mid)}
 
