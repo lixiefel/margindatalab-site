@@ -1,5 +1,5 @@
 {
-  "_readme": "Walking-route spec for the Hangzhou + Shanghai trip map. Coordinates are deliberately NOT included: resolve every stop with the geocoding steps in the prompt, never from memory. cat: local = Chinese/local brand store, luxury = LV/Hermes/Chanel only, food = restaurant/snack, cafe = cafe/drinks/bakery, anchor = sight or start/end point (small grey marker), transit = station/pier. role: route = on the main walking line, detour = optional spur off the line (draw dashed), option = one of the evening dinner choices (no line, list + pin). verify = true means the exact branch or address is uncertain: confirm it exists at this spot or drop it and list it in the report. Every stop now has its city from the day it sits in unless it carries its own 'city' field (dinner options that are in a different city than the day's walks do).",
+  "_readme": "Walking-route spec for the Hangzhou + Shanghai trip map. Coordinates are deliberately NOT included: resolve every stop with the geocoding steps in the prompt, never from memory. cat: local = Chinese/local brand store, luxury = LV/Hermes/Chanel only, food = restaurant/snack, cafe = cafe/drinks/bakery, anchor = sight or start/end point (small grey marker), transit = station/pier. role: route = on the main walking line, detour = optional spur off the line (draw dashed), option = one of the evening dinner choices (no line, list + pin). verify = true means the exact branch or address is uncertain: confirm it exists at this spot or drop it and list it in the report. Every stop now has its city from the day it sits in unless it carries its own 'city' field (dinner options that are in a different city than the day's walks do). Each day has breakfast_options, lunch_options and dinner_options (about 3 each, all role=option). Options with an empty q are advice only and get no pin.",
   "trip": "Hangzhou + Shanghai, 20 Dec 2026 - 2 Jan 2027",
   "hotels": [
     {
@@ -149,6 +149,41 @@
           "verify": true,
           "note": "Viral Hunan chilli-fried pork chain"
         }
+      ],
+      "breakfast_options": [
+        {
+          "id": "bf-skip-21",
+          "en": "Sleep in, no breakfast plan",
+          "zh": "",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "Family lands 02:00"
+        }
+      ],
+      "lunch_options": [
+        {
+          "id": "hz-xinfeng-qingchun",
+          "en": "Xinfeng Xiaochi (Qingchun Rd)",
+          "zh": "新丰小吃 庆春路分店",
+          "q": "新丰小吃 庆春路",
+          "cat": "food",
+          "role": "option",
+          "note": "Hangzhou breakfast institution since 1958: xiaolongbao, shrimp wontons, ~¥20 pp; this branch is the closest to West Lake"
+        },
+        {
+          "id": "hz-juying",
+          "en": "Juying Noodles (Zhongshan South Rd)",
+          "zh": "菊英面店 中山南路店",
+          "q": "菊英面店 中山南路",
+          "cat": "food",
+          "role": "option",
+          "note": "Ctrip must-eat local noodle shop; pian'erchuan, opens 08:00"
+        },
+        {
+          "ref": "hz-hzjiujia",
+          "role": "option"
+        }
       ]
     },
     {
@@ -195,6 +230,50 @@
               "cat": "anchor",
               "role": "route",
               "note": "The temple itself, not the metro station"
+            }
+          ]
+        },
+        {
+          "id": "w-tianmuli",
+          "title": "Tianmuli (family afternoon, ~13:30-16:00)",
+          "start_hint": "~20 min taxi from Xiaohe Street",
+          "stops": [
+            {
+              "id": "hz-tianmuli",
+              "en": "Tianmuli",
+              "zh": "天目里",
+              "q": "天目里 杭州",
+              "cat": "anchor",
+              "role": "route",
+              "note": "Renzo Piano-designed lifestyle district; ~60% of its shops are first-in-Hangzhou stores"
+            },
+            {
+              "id": "hz-nongzili",
+              "en": "Nongzili ceramics",
+              "zh": "弄子里 天目里",
+              "q": "弄子里 天目里",
+              "cat": "local",
+              "role": "route",
+              "verify": true,
+              "note": "Jingdezhen ceramics brand, teaware and celadon gifts"
+            },
+            {
+              "id": "hz-houshenglin",
+              "en": "Houshenglin sweet soup",
+              "zh": "厚生林 天目里",
+              "q": "厚生林 天目里",
+              "cat": "cafe",
+              "role": "route",
+              "verify": true,
+              "note": "Gulangyu sweet-soup brand, hot silver-fungus soup under ¥25"
+            },
+            {
+              "id": "hz-arabica-tml",
+              "en": "%Arabica roastery (Tianmuli)",
+              "zh": "%Arabica 天目里烘焙工坊店",
+              "q": "%Arabica 天目里",
+              "cat": "cafe",
+              "role": "route"
             }
           ]
         },
@@ -294,6 +373,55 @@
         {
           "id": "hz-feidachu-opt",
           "ref": "hz-feidachu",
+          "role": "option"
+        }
+      ],
+      "breakfast_options": [
+        {
+          "id": "hotel-bf-hz",
+          "en": "Hotel breakfast",
+          "zh": "酒店早餐",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "If breakfast is included in your booking. No pin"
+        },
+        {
+          "ref": "hz-xinfeng-qingchun",
+          "role": "option"
+        },
+        {
+          "id": "hz-wangrishun",
+          "en": "Wang Ri Shun",
+          "zh": "王日顺号",
+          "q": "王日顺号 杭州",
+          "cat": "food",
+          "role": "option",
+          "note": "140-year-old bun shop, ¥3 Jinhua-pork buns made from 3 am",
+          "verify": true
+        }
+      ],
+      "lunch_options": [
+        {
+          "id": "hz-xiaohe-noodles",
+          "en": "Any noodle shop on Xiaohe Street",
+          "zh": "小河直街 面馆",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "Order pian'erchuan (pork, bamboo shoot and pickled-greens noodles), the Hangzhou classic. Pick by Dianping score. No pin"
+        },
+        {
+          "id": "hz-xinfeng-jiefang",
+          "en": "Xinfeng Xiaochi (Jiefang Rd)",
+          "zh": "新丰小吃 解放路分店",
+          "q": "新丰小吃 解放路",
+          "cat": "food",
+          "role": "option",
+          "note": "The old branch with the most local regulars"
+        },
+        {
+          "ref": "hz-hzjiujia",
           "role": "option"
         }
       ]
@@ -445,6 +573,15 @@
               "note": "The riverside promenade where Nanjing East Rd meets Zhongshan East 1st Rd. Must be on the river side, not a clinic or office"
             },
             {
+              "id": "sh-rockbund-xmas",
+              "en": "Christkindlmarkt on the Bund (Rockbund)",
+              "zh": "外滩源 德国圣诞市集",
+              "q": "外滩源 圣诞市集 圆明园路",
+              "cat": "anchor",
+              "role": "route",
+              "note": "German Christmas market, 40+ stalls, mulled wine, ice rink. Daily except Mon/Tue until 27 Dec; ticket booked ahead in WeChat. Then walk south along the Bund to Yuyuan"
+            },
+            {
               "id": "sh-dahuchun",
               "en": "Dahuchun (Sichuan Middle Rd)",
               "zh": "大壶春 四川中路店",
@@ -543,6 +680,44 @@
           "id": "sh-zhuang-opt",
           "ref": "sh-daimaru",
           "role": "option"
+        }
+      ],
+      "breakfast_options": [
+        {
+          "id": "hotel-bf-hz",
+          "en": "Hotel breakfast",
+          "zh": "酒店早餐",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "If breakfast is included in your booking. No pin"
+        },
+        {
+          "ref": "hz-xinfeng-qingchun",
+          "role": "option"
+        },
+        {
+          "ref": "hz-wangrishun",
+          "role": "option"
+        }
+      ],
+      "lunch_options": [
+        {
+          "ref": "sh-lailai",
+          "role": "option"
+        },
+        {
+          "ref": "sh-daimaru",
+          "role": "option"
+        },
+        {
+          "id": "sh-xiaoyang-huanghe",
+          "en": "Xiaoyang Shengjian (Huanghe Rd)",
+          "zh": "小杨生煎 黄河路店",
+          "q": "小杨生煎 黄河路",
+          "cat": "food",
+          "role": "option",
+          "note": "Everyday shengjian, original 4 for ¥12"
         }
       ]
     },
@@ -677,7 +852,7 @@
         },
         {
           "id": "w-huaihai",
-          "title": "Huaihai Middle Road, west to east (13:00)",
+          "title": "Huaihai Middle Road west to east (13:00), ending at Xintiandi for the Christmas Eve lights",
           "start_hint": "Metro South Shaanxi Road (陕西南路站)",
           "stops": [
             {
@@ -775,6 +950,12 @@
               "cat": "luxury",
               "role": "route",
               "verify": true
+            },
+            {
+              "id": "sh-xtd-evening",
+              "ref": "sh-xtd",
+              "role": "route",
+              "note": "Evening: Christmas lights plus Xintiandi's British Christmas market (23-27 Dec), then dinner"
             }
           ]
         }
@@ -808,6 +989,47 @@
           "role": "option",
           "verify": true,
           "note": "Shanghainese benbang classics"
+        }
+      ],
+      "breakfast_options": [
+        {
+          "id": "hotel-bf-sh",
+          "en": "Hotel breakfast",
+          "zh": "酒店早餐",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "If breakfast is included in your booking. No pin"
+        },
+        {
+          "ref": "sh-dahuchun",
+          "role": "option",
+          "note": "Old-brand shengjian on Sichuan Middle Rd, opens 07:00"
+        },
+        {
+          "ref": "sh-nanxiang",
+          "role": "option",
+          "note": "Eat upstairs"
+        }
+      ],
+      "lunch_options": [
+        {
+          "ref": "sh-weixiangzhai",
+          "role": "option"
+        },
+        {
+          "ref": "sh-dongbei-siji",
+          "role": "option"
+        },
+        {
+          "id": "sh-yiguihe",
+          "en": "Yiguihe Noodles",
+          "zh": "逸桂禾面馆",
+          "q": "逸桂禾面馆 淮海",
+          "cat": "food",
+          "role": "option",
+          "note": "Local noodle shop in the Huaihai/Xintiandi area, opens 06:30",
+          "verify": true
         }
       ]
     },
@@ -990,6 +1212,40 @@
           "ref": "sh-longtimeago",
           "role": "option"
         }
+      ],
+      "breakfast_options": [
+        {
+          "id": "hotel-bf-sh",
+          "en": "Hotel breakfast",
+          "zh": "酒店早餐",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "If breakfast is included in your booking. No pin"
+        },
+        {
+          "ref": "sh-dahuchun",
+          "role": "option"
+        },
+        {
+          "ref": "sh-dongtaixiang",
+          "role": "option",
+          "note": "Open 24 hours; crab shengjian"
+        }
+      ],
+      "lunch_options": [
+        {
+          "ref": "sz-songhelou",
+          "role": "option"
+        },
+        {
+          "ref": "sz-deyuelou",
+          "role": "option"
+        },
+        {
+          "ref": "sz-zhuhongxing",
+          "role": "option"
+        }
       ]
     },
     {
@@ -1111,6 +1367,16 @@
               "verify": true
             },
             {
+              "id": "sh-kerry-xmas",
+              "en": "Kerry Centre Christmas market",
+              "zh": "静安嘉里中心 圣诞市集",
+              "q": "静安嘉里中心 南区广场",
+              "addr": "南京西路1515号",
+              "cat": "anchor",
+              "role": "route",
+              "note": "Circus-themed: tent, castle, rotating tree; shows and parades on weekends"
+            },
+            {
               "id": "sh-jingan-temple",
               "en": "Jing'an Temple",
               "zh": "静安寺",
@@ -1175,6 +1441,40 @@
           "verify": true,
           "note": "On Felix's list; confirm location"
         }
+      ],
+      "breakfast_options": [
+        {
+          "id": "hotel-bf-sh",
+          "en": "Hotel breakfast",
+          "zh": "酒店早餐",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "If breakfast is included in your booking. No pin"
+        },
+        {
+          "ref": "sh-dahuchun",
+          "role": "option"
+        },
+        {
+          "ref": "sh-jiajia",
+          "role": "option",
+          "note": "Opens 07:30; on the way to Jing'an"
+        }
+      ],
+      "lunch_options": [
+        {
+          "ref": "sh-wangjiasha",
+          "role": "option"
+        },
+        {
+          "ref": "sh-yuxingji",
+          "role": "option"
+        },
+        {
+          "ref": "sh-wujiang",
+          "role": "option"
+        }
       ]
     },
     {
@@ -1192,6 +1492,33 @@
           "role": "route",
           "note": "Disneyland day; no local food favourites out here. Spice Alley for a quick dinner"
         }
+      ],
+      "breakfast_options": [
+        {
+          "id": "hotel-bf-sh",
+          "en": "Hotel breakfast",
+          "zh": "酒店早餐",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "If breakfast is included in your booking. No pin"
+        },
+        {
+          "ref": "sh-dahuchun",
+          "role": "option",
+          "note": "Opens 07:00, before the drive to Disney"
+        }
+      ],
+      "lunch_options": [
+        {
+          "id": "sh-disney-inpark",
+          "en": "Restaurants inside Disneyland",
+          "zh": "上海迪士尼乐园 园内餐厅",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "No local favourites out here; eat in the park to save time. No pin"
+        }
       ]
     },
     {
@@ -1201,7 +1528,7 @@
       "walks": [
         {
           "id": "w-tianzifang",
-          "title": "Tianzifang to Xintiandi and Dongtaili (10:00-17:00)",
+          "title": "Tianzifang to Xintiandi Dongtaili (10:00-17:00); the old Xintiandi lanes were done on the 24th",
           "start_hint": "Metro Line 9 Dapuqiao (打浦桥站)",
           "stops": [
             {
@@ -1238,7 +1565,8 @@
               "zh": "新天地",
               "q": "上海新天地 北里",
               "cat": "anchor",
-              "role": "route"
+              "role": "route",
+              "note": "Pass through only (done on the 24th)"
             },
             {
               "id": "sh-amam-xtd",
@@ -1380,6 +1708,39 @@
           "role": "option",
           "note": "Restaurant floors, casual"
         }
+      ],
+      "breakfast_options": [
+        {
+          "id": "hotel-bf-sh",
+          "en": "Hotel breakfast",
+          "zh": "酒店早餐",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "If breakfast is included in your booking. No pin"
+        },
+        {
+          "ref": "sh-dahuchun",
+          "role": "option"
+        },
+        {
+          "ref": "sh-yiguihe",
+          "role": "option"
+        }
+      ],
+      "lunch_options": [
+        {
+          "ref": "sh-warehouse3",
+          "role": "option"
+        },
+        {
+          "ref": "sh-amam-xtd",
+          "role": "option"
+        },
+        {
+          "ref": "sh-yiguihe",
+          "role": "option"
+        }
       ]
     },
     {
@@ -1389,8 +1750,8 @@
       "walks": [
         {
           "id": "w-huanghe",
-          "title": "Breakfast and People's Square food streets (morning)",
-          "start_hint": "Taxi or metro to Luo Chun Ge; go early, it sells out",
+          "title": "Luo Chun Ge at opening, then People's Square food streets (10:00)",
+          "start_hint": "Arrive at Luo Chun Ge (浙江中路425号) just before ~10:00 opening; it sells out by ~11:30-12:00 and is dine-in only",
           "stops": [
             {
               "id": "sh-luochunge",
@@ -1399,8 +1760,9 @@
               "q": "萝春阁 浙江中路",
               "cat": "food",
               "role": "route",
-              "verify": true,
-              "note": "Shengjianbao everyone recommended"
+              "verify": false,
+              "note": "Century-old shengjian brand, back since Jan 2026: ¥9 for 4, limited daily batch. Opens ~10:00, closes 14:00",
+              "addr": "浙江中路425号"
             },
             {
               "id": "sh-huanghe",
@@ -1526,6 +1888,53 @@
           "ref": "sh-zhuang-bund",
           "role": "option"
         }
+      ],
+      "breakfast_options": [
+        {
+          "id": "hotel-bf-sh",
+          "en": "Hotel breakfast",
+          "zh": "酒店早餐",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "If breakfast is included in your booking. No pin"
+        },
+        {
+          "ref": "sh-jiajia",
+          "role": "option",
+          "note": "Opens 07:30"
+        },
+        {
+          "ref": "sh-dongtaixiang",
+          "role": "option",
+          "note": "Open 24 hours"
+        }
+      ],
+      "lunch_options": [
+        {
+          "ref": "sh-luochunge",
+          "role": "option",
+          "note": "Opens ~10:00, sells out by ~11:30-12:00, dine-in only: go at opening as an early lunch"
+        },
+        {
+          "id": "sh-xiaoyang-huanghe",
+          "en": "Xiaoyang Shengjian (Huanghe Rd)",
+          "zh": "小杨生煎 黄河路店",
+          "q": "小杨生煎 黄河路",
+          "cat": "food",
+          "role": "option",
+          "note": "Everyday shengjian, original 4 for ¥12"
+        },
+        {
+          "id": "sh-niushi",
+          "en": "Niushi (inside 1933)",
+          "zh": "牛市 1933老场坊",
+          "q": "牛市 1933老场坊",
+          "cat": "food",
+          "role": "option",
+          "note": "Beef dishes in Shanghai and Cantonese styles, unit 1-203; lunch right where you already are",
+          "verify": true
+        }
       ]
     },
     {
@@ -1562,7 +1971,42 @@
           "note": "Local favourite: crispy intestines, shrimp-oil dishes",
           "city": "杭州"
         }
-      ]
+      ],
+      "breakfast_options": [
+        {
+          "id": "hotel-bf-sh",
+          "en": "Hotel breakfast",
+          "zh": "酒店早餐",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "If breakfast is included in your booking. No pin"
+        },
+        {
+          "ref": "sh-dahuchun",
+          "role": "option"
+        },
+        {
+          "ref": "sh-ningbotangtuan",
+          "role": "option"
+        }
+      ],
+      "lunch_options": [
+        {
+          "ref": "sh-nanxiang",
+          "role": "option",
+          "note": "Eat upstairs"
+        },
+        {
+          "ref": "sh-dahuchun",
+          "role": "option"
+        },
+        {
+          "ref": "sh-ningbotangtuan",
+          "role": "option"
+        }
+      ],
+      "morning": "Slow breakfast, then revisit favourites near the hotel (Old Street, the Bund, any shop worth a second look) before the 12:00 checkout"
     },
     {
       "date": "2026-12-31",
@@ -1648,6 +2092,39 @@
           "role": "option",
           "note": "No fixed place: ring ahead that afternoon. Do not pin"
         }
+      ],
+      "breakfast_options": [
+        {
+          "id": "hotel-bf-hz",
+          "en": "Hotel breakfast",
+          "zh": "酒店早餐",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "If breakfast is included in your booking. No pin"
+        },
+        {
+          "ref": "hz-xinfeng-qingchun",
+          "role": "option"
+        },
+        {
+          "ref": "hz-wangrishun",
+          "role": "option"
+        }
+      ],
+      "lunch_options": [
+        {
+          "ref": "hz-shanwaishan",
+          "role": "option"
+        },
+        {
+          "ref": "hz-hzjiujia",
+          "role": "option"
+        },
+        {
+          "ref": "hz-deming",
+          "role": "option"
+        }
       ]
     },
     {
@@ -1659,6 +2136,11 @@
           "id": "w-hefang-2",
           "ref_walk": "w-hefang",
           "title": "Hefang Street + Qinghefang again, 10:00 before the holiday crowds"
+        },
+        {
+          "id": "w-hubin-2",
+          "ref_walk": "w-hubin",
+          "title": "Hubin lakeside after lunch (holiday-busy), then back to the room ~15:00"
         },
         {
           "id": "w-wulin",
@@ -1732,6 +2214,49 @@
         {
           "id": "hz-feidachu-opt2",
           "ref": "hz-feidachu",
+          "role": "option"
+        }
+      ],
+      "breakfast_options": [
+        {
+          "id": "hotel-bf-hz",
+          "en": "Hotel breakfast",
+          "zh": "酒店早餐",
+          "q": "",
+          "cat": "food",
+          "role": "option",
+          "note": "If breakfast is included in your booking. No pin"
+        },
+        {
+          "id": "hz-xinfeng-gaoyin",
+          "en": "Xinfeng Xiaochi (Gaoyin St)",
+          "zh": "新丰小吃 高银街分店",
+          "q": "新丰小吃 高银街",
+          "cat": "food",
+          "role": "option",
+          "note": "Same old brand, right next to Hefang Street"
+        },
+        {
+          "ref": "hz-juying",
+          "role": "option"
+        }
+      ],
+      "lunch_options": [
+        {
+          "ref": "hz-xinfeng-gaoyin",
+          "role": "option"
+        },
+        {
+          "id": "hz-huijuan",
+          "en": "Huijuan Noodles (Wangjiang Rd)",
+          "zh": "慧娟面馆 望江路店",
+          "q": "慧娟面馆 望江路",
+          "cat": "food",
+          "role": "option",
+          "note": "Popular local noodle shop near Hefang Street, opens 08:00"
+        },
+        {
+          "ref": "hz-hzjiujia",
           "role": "option"
         }
       ]

@@ -307,3 +307,5 @@ p{margin:0}
 .findamap svg{width:13px;height:13px}
 .dn.nopin, .frow.nopin{opacity:.7}
 
+/* a meal tip with no place to pin (hotel breakfast, "any noodle shop") */
+.dn.tip{cursor:default;opacity:.85}

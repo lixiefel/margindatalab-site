@@ -225,28 +225,27 @@
   ],
 
   "hotels": [
-    {"place": "jw_hz", "nights": [["2026-12-20", "2026-12-23"], ["2026-12-30", "2027-01-01"]], "stays": ["20–23 Dec", "30 Dec – 1 Jan"], "note": "Late checkout on 1 Jan; bags at the front desk until ~22:30."},
+    {"place": "jw_hz", "nights": [["2026-12-20", "2026-12-23"], ["2026-12-30", "2027-01-01"]], "stays": ["20–23 Dec", "30 Dec – 1 Jan"], "note": "Late checkout ~18:00 on 1 Jan (ask); bags collected ~21:00, leave by 21:30."},
     {"place": "ren_yu", "nights": [["2026-12-23", "2026-12-30"]], "stays": ["23–30 Dec"], "note": ""},
     {"place": null, "name": "No hotel: night of 1 Jan", "nights": [["2027-01-01", "2027-01-02"]], "stays": ["1–2 Jan"], "note": "Everyone stays up for the 03:15 flight."}
   ],
 
   "trains": [
-    {"date": "2026-12-23", "train": "G262", "from": "Hangzhou East", "to": "Shanghai Hongqiao", "dep": "10:48", "arr": "11:35", "price": "~Rp 215k per person", "status": "planned", "note": "Backups: G7622 09:04, G1228 10:02, D3324 10:25."},
-    {"date": "2026-12-25", "train": "G7063", "from": "Suzhou Industrial Park", "to": "Shanghai (back)", "dep": "17:44", "arr": "", "price": "", "status": "planned", "note": "Day trip. Out: train to Suzhou Station around 09:58. Back: G7063 at 17:44 from Suzhou Industrial Park."},
-    {"date": "2026-12-30", "train": "G269", "from": "Shanghai", "to": "Hangzhou", "dep": "15:00", "arr": "", "price": "", "status": "planned", "note": "Leave the hotel by 13:30. Station and arrival time not saved yet."}
+    {"date": "2026-12-23", "train": "G262", "from": "Hangzhou East", "to": "Shanghai Hongqiao", "dep": "10:48", "arr": "11:35", "price": "~Rp 215k per person", "status": "booked", "note": "Leave the hotel ~09:45. Check the Klook order shows \"issued\"."},
+    {"date": "2026-12-25", "train": "D956", "from": "Shanghai Station", "to": "Suzhou", "dep": "09:30", "arr": "09:58", "price": "", "status": "planned", "note": "Day trip to Suzhou: not booked yet."},
+    {"date": "2026-12-25", "train": "G7063", "from": "Suzhou Industrial Park", "to": "Shanghai Station", "dep": "17:44", "arr": "18:21", "price": "", "status": "planned", "note": "Back from Suzhou: not booked yet."},
+    {"date": "2026-12-30", "train": "G269", "from": "Shanghai Hongqiao", "to": "Hangzhou East", "dep": "15:00", "arr": "15:45", "price": "", "status": "booked", "note": "Leave the hotel by 13:30. Check the Klook order shows \"issued\"."}
   ],
 
   "checklist": [
-    {"id": "g262", "text": "Buy the 23 Dec train (G262) on Klook for all 4"},
-    {"id": "suzhou", "text": "Book the Suzhou trains for 25 Dec"},
-    {"id": "g241", "text": "Book the 30 Dec train (G269, 15:00) and the 25 Dec Suzhou trains"},
-    {"id": "disney", "text": "Shanghai Disneyland tickets + Premier Access for Sun 27 Dec"},
-    {"id": "dinners", "text": "Book the Christmas Eve dinner (Shanghai) and the New Year's Eve dinner (Hangzhou)"},
+    {"id": "suzhou", "text": "Book the Suzhou trains: D956 out and G7063 back (25 Dec)"},
+    {"id": "rockbund", "text": "Rockbund Christmas market tickets for 23 Dec (WeChat)"},
+    {"id": "lingyin", "text": "Reserve Lingyin Temple for 31 Dec"},
+    {"id": "latecheckout", "text": "Ask the JW Marriott for an 18:00 late checkout on 1 Jan"},
     {"id": "noshow", "text": "Tell the Hangzhou hotel about the ~03:00 arrival on 21 Dec so the room isn't marked a no-show"},
-    {"id": "latecheckout", "text": "Ask for a late checkout and bag storage on 1 Jan"},
     {"id": "pay", "text": "Set up Alipay / WeChat Pay and Didi for everyone"},
-    {"id": "seats", "text": "Pick seats together on SQ 839 / 958 (two separate bookings)"},
-    {"id": "pack", "text": "Pack for 2–8°C damp cold: a warm coat matters more than thermals"}
+    {"id": "klook", "text": "Check the 23 and 30 Dec Klook train orders show \"issued\""},
+    {"id": "seats", "text": "Pick seats together on SQ 839 / 958 (two separate bookings)"}
   ],
 
   "weather": [

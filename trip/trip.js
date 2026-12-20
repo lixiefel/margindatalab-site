@@ -61,7 +61,8 @@
       "Pin belum pasti ({w}): mungkin cabang lain. Cari yang benar di Amap di bawah.",
     "Show to taxi driver": "Tunjukkan ke sopir taksi",
     "No Chinese name saved for this place: open it in Amap and show the map instead.": "Belum ada nama China untuk tempat ini: buka di Amap dan tunjukkan petanya.",
-    "All": "Semua", "Dinner": "Makan malam", "Nothing here.": "Tidak ada.",
+    "All": "Semua", "Dinner": "Makan malam", "Breakfast": "Sarapan", "Lunch": "Makan siang", "Tip": "Saran",
+    "Breakfast option": "Pilihan sarapan", "Lunch option": "Pilihan makan siang", "Nothing here.": "Tidak ada.",
     "via {c}": "via {c}", "Depart": "Berangkat", "Arrive": "Tiba", "Booked": "Sudah dipesan", "To book": "Belum dipesan",
     "Still to fit in": "Belum dijadwalkan", "{n} of {m}": "{n} dari {m}",
     "Day": "Hari", "Sky": "Cuaca", "High / low": "Tertinggi / terendah", "Chance of rain, %": "Peluang hujan, %",
@@ -74,7 +75,7 @@
     "All days": "Semua hari", "Light or dark mode": "Mode terang atau gelap", "Language": "Bahasa", "Day by day": "Hari per hari",
     "Pick a day": "Pilih hari", "Map of the day's walks": "Peta rute jalan hari ini", "Where am I": "Saya di mana",
     "Every place to eat and drink, day by day. Tap one to see it on that day's map.": "Semua tempat makan dan minum, per hari. Ketuk untuk melihatnya di peta hari itu.",
-    "City": "Kota", "Download the itinerary (PDF)": "Unduh itinerary (PDF)", "The whole trip on one page, ready to print": "Seluruh perjalanan dalam satu halaman, siap dicetak (bahasa Inggris)",
+    "City": "Kota", "Download the itinerary (PDF)": "Unduh itinerary (PDF)", "The whole trip on one page, ready to print": "Seluruh perjalanan dalam satu halaman, siap dicetak",
     "Flights": "Penerbangan", "Trains": "Kereta", "Hotels": "Hotel", "Weather, next 7 days": "Cuaca, 7 hari ke depan", "Forecast from Open-Meteo.": "Prakiraan dari Open-Meteo.",
     "Before we go": "Sebelum berangkat", "Ticks are saved on this phone only.": "Centang hanya tersimpan di ponsel ini.", "Photo credits": "Kredit foto",
     "Photos from Wikimedia Commons under free licences; tap a name for the original. Fonts: Inter, Fraunces and JetBrains Mono, under the SIL Open Font License. Map and walking routes © OpenStreetMap contributors (routing.openstreetmap.de).":
@@ -90,7 +91,7 @@
   }
   // notes sometimes carry an instruction for the geocoder ("Do not pin"): not for the family
   function clean(s) {
-    return String(s || "").replace(/\s*(Do NOT accept a match named [^.]*|Must be on the river side, not a clinic or office|Do not pin|Confirm the address before pinning)\.?/g, "").trim();
+    return String(s || "").replace(/\s*(Do NOT accept a match named [^.]*|Must be on the river side, not a clinic or office|Do not pin|No pin|Confirm the address before pinning)\.?/g, "").trim();
   }
   function tx(s) { s = clean(s); return LANG === "id" && IDT[s] ? IDT[s] : s; }
   var WDS = { en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], id: ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"] };
@@ -181,7 +182,7 @@
     Object.keys(entry).forEach(function (k) { if (k !== "ref") e[k] = entry[k]; }); // the entry's own words win
     var pin = RS.stops[b.id] || null;
     return {
-      id: entry.id, base: b.id, e: e, role: role || entry.role || b.role || "route", cat: e.cat || "anchor",
+      id: entry.id || b.id, base: b.id, e: e, role: role || entry.role || b.role || "route", cat: e.cat || "anchor",
       pin: pin, off: RS.off_line ? RS.off_line[entry.id] || "" : "",
       city: PREFIX[b.id.split("-")[0]] || b.city || ""
     };
@@ -189,6 +190,9 @@
   // a pin we trust: geocoded, not low confidence, and on the walk
   function sure(st) { return !!st.pin && st.pin.confidence !== "low" && !st.off; }
 
+  function meals(list, meal) { // breakfast / lunch / dinner options; an empty "q" is advice, never a pin
+    return (list || []).map(function (s) { var st = stopOf(s, "option"); st.meal = meal; st.tip = !baseOf(s).q; return st; });
+  }
   function buildModel() {
     R.hotels.forEach(function (h) { OWN[h.id] = h; });
     R.days.forEach(function (d) {
@@ -197,8 +201,8 @@
         WALKS[w.id] = w;
         w.stops.forEach(function (s) { if (!s.ref || s.q) OWN[s.id] = s; });
       });
-      ["pins_only", "dinner_options"].forEach(function (k) {
-        (d[k] || []).forEach(function (s) { if (!s.ref || s.q) OWN[s.id] = s; });
+      ["pins_only", "dinner_options", "breakfast_options", "lunch_options"].forEach(function (k) {
+        (d[k] || []).forEach(function (s) { if (s.id && (!s.ref || s.q)) OWN[s.id] = s; });
       });
     });
     DAYS = R.days.map(function (d, di) {
@@ -228,13 +232,16 @@
         .map(function (id) { var h = R.hotels.filter(function (x) { return x.id === id; })[0]; var st = stopOf(h, "hotel"); st.cat = "hotel"; return st; });
       var day = {
         i: di, date: d.date, label: d.label || fmtDay(d.date), city: d.city, walks: walks,
-        dinner: (d.dinner_options || []).map(function (s) { return stopOf(s, "option"); }),
+        breakfast: meals(d.breakfast_options, "breakfast"),
+        lunch: meals(d.lunch_options, "lunch"),
+        dinner: meals(d.dinner_options, "dinner"),
+        morning: d.morning || "",
         pins: (d.pins_only || []).map(function (s) { return stopOf(s, "pin"); }),
         hotels: hotels
       };
       day.all = [];
       walks.forEach(function (w) { day.all = day.all.concat(w.stops); });
-      day.all = day.all.concat(day.pins, day.dinner, hotels);
+      day.all = day.all.concat(day.pins, day.breakfast, day.lunch, day.dinner, hotels);
       day.all.forEach(function (st, k) { st.k = k; st.day = di; });
       day.km = walks.reduce(function (a, w) { return a + (w.geo.km || 0); }, 0);
       day.cityEn = d.city.split("→").map(function (c) { return CITY[c.trim()] || c.trim(); }).join(" → ");
@@ -254,6 +261,35 @@
     // no pin we trust: let Amap find it by its Chinese name in the city
     return "https://uri.amap.com/search?keyword=" + encodeURIComponent(hasZh(e.zh) ? e.zh : e.en) + "&city=" + encodeURIComponent(st.city) +
       "&callnative=1";
+  }
+  // the Amap app's own links (lbs.amap.com/api/amap-mobile: iOS iosamap://, Android androidamap://)
+  var OS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? "ios" :
+    /Android/.test(navigator.userAgent) ? "android" : "";
+  var BOX = { "杭州": [30.45, 119.95, 30.1, 120.4], "上海": [31.45, 121.2, 30.95, 121.8], "苏州": [31.45, 120.5, 31.2, 120.8] }; // N, W, S, E (tools/trip_resolve.py)
+  function amapApp(st) {
+    if (!OS) return "";
+    var e = st.e, q = "?sourceApplication=familytrip";
+    if (sure(st)) { // the pin itself, already in GCJ-02 (dev=0)
+      var g = wgs2gcj(st.pin.lat, st.pin.lng);
+      return (OS === "ios" ? "iosamap" : "androidamap") + "://viewMap" + q + "&poiname=" + encodeURIComponent(e.zh || e.en) +
+        "&lat=" + g[0].toFixed(6) + "&lon=" + g[1].toFixed(6) + "&dev=0";
+    }
+    var b = BOX[st.city], kw = encodeURIComponent(hasZh(e.zh) ? e.zh : e.en); // search by name inside the city (box in WGS-84: dev=1)
+    return (OS === "ios" ? "iosamap://poi" + q + "&name=" + kw : "androidamap://poi" + q + "&keywords=" + kw) +
+      (b ? "&lat1=" + b[0] + "&lon1=" + b[1] + "&lat2=" + b[2] + "&lon2=" + b[3] : "") + "&dev=1";
+  }
+  function amapA(st, cls, label) {
+    var app = amapApp(st);
+    return '<a class="' + cls + '" href="' + esc(amapLink(st)) + '"' + (app ? ' data-app="' + esc(app) + '"' : ' target="_blank" rel="noopener"') + ">" + svg("ext") + label + "</a>";
+  }
+  function openApp(app, web) { // try the app; if the page is still in front after a moment, the app isn't there: open the web page
+    var gone = false, away = function () { if (document.hidden) gone = true; };
+    document.addEventListener("visibilitychange", away); window.addEventListener("pagehide", away);
+    location.href = app;
+    setTimeout(function () {
+      document.removeEventListener("visibilitychange", away); window.removeEventListener("pagehide", away);
+      if (!gone && !document.hidden) location.href = web;
+    }, 1600);
   }
   function addrOf(st) {
     if (st.e.addr) return st.e.addr;
@@ -328,7 +364,7 @@
       if (placed[st.base] != null) { markers[st.k] = markers[placed[st.base]]; return; } // one pin per place
       var at = [st.pin.lat, st.pin.lng];
       // the view fits the walks; dinner pins (sometimes back in another city) count only on a day without walks
-      if (!st.off && st.role !== "hotel" && (st.walk != null || !d.walks.length)) pts.push(at);
+      if (!st.off && st.role !== "hotel" && (st.walk != null || (!d.walks.length && (st.role === "pin" || !d.pins.length)))) pts.push(at);
       var m = L.marker(at, { icon: iconFor(st, false), keyboard: false, title: st.e.en,
         zIndexOffset: st.role === "hotel" ? 100 : st.cat === "anchor" || st.cat === "transit" ? 200 : 600 }).addTo(layer);
       m.on("click", function () { openStop(st.k, { fly: false }); });
@@ -417,7 +453,7 @@
       '<span class="ptx"><b>' + esc(tx(st.e.en)) + (st.role === "detour" ? ' <span class="tag">' + t("Detour") + "</span>" : "") + "</b>" +
       (st.e.zh && hasZh(st.e.zh) ? '<span class="zh" lang="zh-CN">' + esc(st.e.zh) + "</span>" : "") +
       (note ? '<span class="ds">' + codes(esc(note)) + "</span>" : "") + sub + "</span></button>" +
-      (st.pin ? "" : '<a class="findamap" href="' + esc(amapLink(st)) + '" target="_blank" rel="noopener">' + svg("ext") + t("Find in Amap") + "</a>") + "</li>";
+      (st.pin ? "" : amapA(st, "findamap", t("Find in Amap"))) + "</li>";
   }
 
   function renderDay() {
@@ -442,16 +478,20 @@
     });
     if (d.pins.length) h += '<h2 class="sh">' + t("Also today") + '</h2><ol class="stops card0">' + d.pins.map(stopRow).join("") + "</ol>";
     if (!d.walks.length && !d.pins.length) h += '<p class="lead">' + t("No walk planned: a travel day.") + "</p>";
+    if (d.morning) h += '<p class="lead">' + esc(tx(d.morning)) + "</p>";
 
-    if (d.dinner.length) {
-      h += '<h2 class="sh">' + t("Dinner tonight") + '</h2><div class="dinner">' + d.dinner.map(function (st) {
-        var note = tx(st.e.note);
-        return '<button type="button" class="dn' + (st.pin ? "" : " nopin") + '" data-stop="' + st.k + '" data-cat="' + esc(st.cat) + '">' +
-          '<span class="dn-t">' + svg("food") + (st.pin ? (sure(st) ? t("On the map") : t("Pin not confirmed")) : t("Not on map yet")) + "</span>" +
+    [["breakfast", "Breakfast"], ["lunch", "Lunch"], ["dinner", "Dinner tonight"]].forEach(function (m) {
+      var list = d[m[0]];
+      if (!list.length) return;
+      h += '<h2 class="sh">' + t(m[1]) + '</h2><div class="dinner">' + list.map(function (st) {
+        var note = tx(st.e.note), tag = st.tip ? t("Tip") : st.pin ? (sure(st) ? t("On the map") : t("Pin not confirmed")) : t("Not on map yet");
+        var inner = '<span class="dn-t">' + svg("food") + tag + "</span>" +
           "<b>" + esc(tx(st.e.en)) + "</b>" + (st.e.zh && hasZh(st.e.zh) ? '<span class="zh" lang="zh-CN">' + esc(st.e.zh) + "</span>" : "") +
-          (note ? '<span class="ds">' + esc(note) + "</span>" : "") + "</button>";
+          (note ? '<span class="ds">' + esc(note) + "</span>" : "");
+        return st.tip ? '<div class="dn tip">' + inner + "</div>" :
+          '<button type="button" class="dn' + (st.pin ? "" : " nopin") + '" data-stop="' + st.k + '" data-cat="' + esc(st.cat) + '">' + inner + "</button>";
       }).join("") + "</div>";
-    }
+    });
     if (d.hotels.length) h += '<h2 class="sh">' + t("Hotel tonight") + '</h2><ol class="stops card0">' + d.hotels.slice(-1).map(stopRow).join("") + "</ol>";
     h += '<p class="fine">' + t("Lines follow the streets (OpenStreetMap walking routes). Greyed-out stops aren't on the map yet: use Find in Amap.") + "</p>";
     $("dayPanel").innerHTML = h;
@@ -502,7 +542,7 @@
     highlight(k);
     if (st.pin && opts.fly !== false && map) map.flyTo([st.pin.lat, st.pin.lng], Math.max(map.getZoom(), 16), { duration: .5 });
     var c = CAT[st.cat] || CAT.anchor, w = st.walk != null ? DAYS[cur].walks[st.walk] : null;
-    var kind = st.role === "option" ? t("Dinner option") : st.role === "hotel" ? t("Hotel") : st.role === "detour" ? t(c.t) + t(" · detour") : t(c.t);
+    var kind = st.role === "option" ? t(st.meal === "breakfast" ? "Breakfast option" : st.meal === "lunch" ? "Lunch option" : "Dinner option") : st.role === "hotel" ? t("Hotel") : st.role === "detour" ? t(c.t) + t(" · detour") : t(c.t);
     var where = w ? t("Walk {w}, stop {n}", { w: st.walk + 1, n: st.n }) : "";
     var h = '<p class="sc-k"><i style="background:' + c.c + '"></i>' + esc(kind) + (where ? " · " + esc(where) : "") + "</p>" +
       "<h2>" + esc(tx(st.e.en)) + "</h2>" + (st.e.zh && hasZh(st.e.zh) ? '<p class="sc-zh" lang="zh-CN">' + esc(st.e.zh) + "</p>" : "");
@@ -512,8 +552,7 @@
     if (st.leg) h += '<p class="sc-leg">' + svg(st.leg.mode === "ride" ? "car" : "walk") + legText(st) + "</p>";
     if (!st.pin) h += '<p class="sc-warn">' + t("Not on the map yet: OpenStreetMap doesn't list it, and a guessed pin could send you to the wrong branch. Find it in Amap below.") + "</p>";
     else if (!sure(st)) h += '<p class="sc-warn">' + t("Pin not confirmed ({w}): it may be another branch. Find the right one in Amap below.", { w: esc(st.off || st.pin.confidence) }) + "</p>";
-    h += '<div class="sc-acts"><a class="main" href="' + esc(amapLink(st)) + '" target="_blank" rel="noopener">' + svg("ext") +
-      (sure(st) ? t("Open in Amap") : t("Find in Amap")) + "</a>" +
+    h += '<div class="sc-acts">' + amapA(st, "main", sure(st) ? t("Open in Amap") : t("Find in Amap")) +
       '<button type="button" data-driver="' + k + '">' + svg("car") + t("Show to taxi driver") + "</button></div>";
     $("sheetBody").innerHTML = h;
     var s = $("sheet");
@@ -550,14 +589,14 @@
     var out = "";
     DAYS.forEach(function (d) {
       var seen = {}, rows = d.all.filter(function (st) {
-        if (st.cat !== "food" && st.cat !== "cafe") return false;
+        if ((st.cat !== "food" && st.cat !== "cafe") || st.tip) return false;
         if (foodCity !== "all" && CITY[st.city] !== foodCity) return false;
         if (seen[st.base]) return false;
         seen[st.base] = 1; return true;
       });
       if (!rows.length) return;
       out += '<h2 class="sh sm"><i style="background:' + d.color + '"></i>' + esc(fmtDay(d.date)) + "</h2><div class=\"list\">" + rows.map(function (st) {
-        var tag = st.role === "option" ? t("Dinner") : st.role === "detour" ? t("Detour") : st.walk != null ? t("Walk {n}", { n: st.walk + 1 }) : "";
+        var tag = st.role === "option" ? t(st.meal === "breakfast" ? "Breakfast" : st.meal === "lunch" ? "Lunch" : "Dinner") : st.role === "detour" ? t("Detour") : st.walk != null ? t("Walk {n}", { n: st.walk + 1 }) : "";
         var note = tx(st.e.note);
         return '<button class="frow' + (st.pin ? "" : " nopin") + '" type="button" data-food="' + d.i + ":" + st.k + '">' + badge(st) + '<span class="ptx"><b>' + esc(tx(st.e.en)) +
           (tag ? ' <span class="tag">' + tag + "</span>" : "") + "</b>" + (st.e.zh && hasZh(st.e.zh) ? '<span class="zh" lang="zh-CN">' + esc(st.e.zh) + "</span>" : "") +
@@ -695,6 +734,8 @@
   var TITLES = { food: "Food", info: "Trip info" };
   // the page's own words (index.html): data-t holds the English for the text, data-ta for aria-label
   function applyStatic() {
+    var pdf = document.querySelector("a.pdf");
+    if (pdf) { pdf.href = LANG === "id" ? "itinerary-id.pdf" : "itinerary.pdf"; pdf.setAttribute("download", LANG === "id" ? "Hangzhou-Shanghai-itinerary-ID.pdf" : "Hangzhou-Shanghai-itinerary.pdf"); }
     document.documentElement.lang = LANG;
     document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.getAttribute("data-t")); });
     document.querySelectorAll("[data-ta]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-ta"))); });
@@ -751,6 +792,8 @@
 
   // ---------- one click handler for the whole page ----------
   document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[data-app]") : null;
+    if (a) { e.preventDefault(); openApp(a.getAttribute("data-app"), a.href); return; }
     var t = e.target.closest ? e.target.closest("[data-day],[data-stop],[data-walk],[data-filter],[data-driver],[data-hotel],[data-city],[data-food],[data-close],[data-lang],#locate") : null;
     if (!t) return;
     if (t.hasAttribute("data-lang")) { setLang(t.getAttribute("data-lang")); return; }

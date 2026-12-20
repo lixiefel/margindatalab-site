@@ -93,6 +93,16 @@
    "confidence": "high",
    "why": "nearest of 2, 33 m from the walk"
   },
+  "hz-tianmuli": {
+   "lat": 30.268868,
+   "lng": 120.09451,
+   "crs": "WGS-84",
+   "source": "OSM Overpass way/1435903704",
+   "matched_name": "天目里广场",
+   "matched_addr": "",
+   "confidence": "medium",
+   "why": "only match in the city; nothing else on the walk to check it against"
+  },
   "hz-wushan": {
    "lat": 30.242142,
    "lng": 120.159617,
@@ -111,7 +121,17 @@
    "matched_name": "胡庆余堂",
    "matched_addr": "",
    "confidence": "high",
-   "why": "only match in the city, 192 m from the walk"
+   "why": "only match in the city, 6 m from the walk"
+  },
+  "hz-wangxingji": {
+   "lat": 30.242193,
+   "lng": 120.164594,
+   "crs": "WGS-84",
+   "source": "OSM Overpass node/6901478934",
+   "matched_name": "王星记专卖店",
+   "matched_addr": "杭州市 上城区 大井巷 94",
+   "confidence": "high",
+   "why": "branch word"
   },
   "hz-zhangxiaoquan": {
    "lat": 30.24241,
@@ -131,27 +151,17 @@
    "matched_name": "大井巷",
    "matched_addr": "",
    "confidence": "high",
-   "why": "only match in the city, 112 m from the walk"
-  },
-  "hz-wangxingji": {
-   "lat": 30.242193,
-   "lng": 120.164594,
-   "crs": "WGS-84",
-   "source": "OSM Overpass node/6901478934",
-   "matched_name": "王星记专卖店",
-   "matched_addr": "杭州市 上城区 大井巷 94",
-   "confidence": "high",
-   "why": "nearest of 2, 18 m from the walk"
+   "why": "only match in the city, 93 m from the walk"
   },
   "hz-gaoyin": {
-   "lat": 30.242809,
-   "lng": 120.164864,
+   "lat": 30.24305,
+   "lng": 120.161087,
    "crs": "WGS-84",
-   "source": "OSM Overpass way/328907503",
+   "source": "OSM Overpass way/579793084",
    "matched_name": "高银街",
    "matched_addr": "",
    "confidence": "high",
-   "why": "nearest of 2, 73 m from the walk"
+   "why": "nearest of 2, 96 m from the walk"
   },
   "hz-gulou": {
    "lat": 30.240344,
@@ -191,7 +201,7 @@
    "matched_name": "上海市第一百货商店",
    "matched_addr": "",
    "confidence": "high",
-   "why": "only match in the city, 141 m from the walk"
+   "why": "branch word"
   },
   "sh-no1-food": {
    "lat": 31.237541,
@@ -202,6 +212,36 @@
    "matched_addr": "南京东路 720",
    "confidence": "high",
    "why": "address"
+  },
+  "sh-daimaru": {
+   "lat": 31.240375,
+   "lng": 121.481047,
+   "crs": "WGS-84",
+   "source": "OSM Overpass way/378107236",
+   "matched_name": "上海新世界新丸中心 NEW ONE",
+   "matched_addr": "",
+   "confidence": "high",
+   "why": "branch word"
+  },
+  "sh-bund-nj": {
+   "lat": 31.240326,
+   "lng": 121.486037,
+   "crs": "WGS-84",
+   "source": "OSM Overpass node/11290954427",
+   "matched_name": "外滩",
+   "matched_addr": "",
+   "confidence": "high",
+   "why": "branch word"
+  },
+  "sh-rockbund-xmas": {
+   "lat": 31.245299,
+   "lng": 121.482571,
+   "crs": "WGS-84",
+   "source": "OSM Overpass relation/21785079",
+   "matched_name": "外滩源",
+   "matched_addr": "南苏州路 161-175",
+   "confidence": "high",
+   "why": "only match in the city, 546 m from the walk"
   },
   "sh-dahuchun": {
    "lat": 31.236703,
@@ -221,7 +261,7 @@
    "matched_name": "豫园商城",
    "matched_addr": "",
    "confidence": "high",
-   "why": "only match in the city, 36 m from the walk"
+   "why": "only match in the city, 37 m from the walk"
   },
   "sh-ninequ": {
    "lat": 31.228733,
@@ -231,7 +271,7 @@
    "matched_name": "九曲桥",
    "matched_addr": "",
    "confidence": "high",
-   "why": "only match in the city, 35 m from the walk"
+   "why": "only match in the city, 32 m from the walk"
   },
   "sh-nanxiang": {
    "lat": 31.228534,
@@ -243,16 +283,6 @@
    "confidence": "high",
    "why": "branch word"
   },
-  "sh-laomiao": {
-   "lat": 31.22895,
-   "lng": 121.486785,
-   "crs": "WGS-84",
-   "source": "OSM Overpass node/5346226592",
-   "matched_name": "老庙黄金",
-   "matched_addr": "",
-   "confidence": "high",
-   "why": "nearest of 10, 23 m from the walk"
-  },
   "sh-shendacheng": {
    "lat": 31.237636,
    "lng": 121.473851,
@@ -261,17 +291,17 @@
    "matched_name": "沈大成",
    "matched_addr": "",
    "confidence": "high",
-   "why": "nearest of 2, 101 m from the walk"
+   "why": "nearest of 2, 46 m from the walk"
   },
-  "sh-bund-nj": {
-   "lat": 31.238402,
-   "lng": 121.488559,
+  "sh-laomiao": {
+   "lat": 31.22895,
+   "lng": 121.486785,
    "crs": "WGS-84",
-   "source": "OSM Overpass relation/2142077",
-   "matched_name": "外滩",
+   "source": "OSM Overpass node/5346226592",
+   "matched_name": "老庙黄金",
    "matched_addr": "",
    "confidence": "high",
-   "why": "nearest of 2, 941 m from the walk"
+   "why": "nearest of 10, 18 m from the walk"
   },
   "sh-wukang-mansion": {
    "lat": 31.206273,
@@ -311,7 +341,7 @@
    "matched_name": "13DE MARZO CAFÉ",
    "matched_addr": "",
    "confidence": "high",
-   "why": "only match in the city, 20 m from the walk"
+   "why": "branch word"
   },
   "sh-dramacenter": {
    "lat": 31.215623,
@@ -321,7 +351,7 @@
    "matched_name": "上海话剧艺术中心",
    "matched_addr": "",
    "confidence": "high",
-   "why": "only match in the city, 58 m from the walk"
+   "why": "branch word"
   },
   "sh-changshu-stn": {
    "lat": 31.215167,
@@ -390,8 +420,8 @@
    "source": "OSM Overpass node/4425984591",
    "matched_name": "哑巴生煎",
    "matched_addr": "",
-   "confidence": "medium",
-   "why": "only match in the city, 352 m from the walk"
+   "confidence": "high",
+   "why": "branch word"
   },
   "sz-pingtan": {
    "lat": 31.314817,
@@ -401,7 +431,17 @@
    "matched_name": "评弹博物馆",
    "matched_addr": "",
    "confidence": "high",
-   "why": "only match in the city, 521 m from the walk"
+   "why": "only match in the city, 341 m from the walk"
+  },
+  "sz-pingjiang-s": {
+   "lat": 31.311197,
+   "lng": 120.63074,
+   "crs": "WGS-84",
+   "source": "OSM Overpass way/685088111",
+   "matched_name": "平江路",
+   "matched_addr": "",
+   "confidence": "high",
+   "why": "branch word"
   },
   "sz-lugaojian": {
    "lat": 31.313891,
@@ -481,7 +521,17 @@
    "matched_name": "丰盛里",
    "matched_addr": "",
    "confidence": "high",
-   "why": "only match in the city, 103 m from the walk"
+   "why": "only match in the city, 76 m from the walk"
+  },
+  "sh-kerry-xmas": {
+   "lat": 31.225912,
+   "lng": 121.444619,
+   "crs": "WGS-84",
+   "source": "OSM Overpass way/255636963",
+   "matched_name": "静安嘉里中心",
+   "matched_addr": "上海市 南京西路 15151",
+   "confidence": "high",
+   "why": "branch word"
   },
   "sh-jingan-temple": {
    "lat": 31.225407,
@@ -494,14 +544,14 @@
    "why": "address"
   },
   "sh-wujiang": {
-   "lat": 31.231646,
-   "lng": 121.455791,
+   "lat": 31.23248,
+   "lng": 121.458485,
    "crs": "WGS-84",
-   "source": "OSM Overpass way/413789558",
+   "source": "OSM Overpass way/730912750",
    "matched_name": "吴江路",
    "matched_addr": "",
    "confidence": "high",
-   "why": "nearest of 2, 9 m from the walk"
+   "why": "nearest of 2, 98 m from the walk"
   },
   "sh-yuxingji": {
    "lat": 31.231835,
@@ -521,7 +571,7 @@
    "matched_name": "大洋晶典·天安千树",
    "matched_addr": "",
    "confidence": "high",
-   "why": "only match in the city, 383 m from the walk"
+   "why": "branch word"
   },
   "sh-m50": {
    "lat": 31.24988,
@@ -603,26 +653,6 @@
    "confidence": "high",
    "why": "nearest of 8, 294 m from the walk"
   },
-  "sh-peoplespark": {
-   "lat": 31.23386,
-   "lng": 121.468715,
-   "crs": "WGS-84",
-   "source": "OSM Overpass way/39763744",
-   "matched_name": "人民公园",
-   "matched_addr": "",
-   "confidence": "medium",
-   "why": "only match in the city; nothing else on the walk to check it against"
-  },
-  "sh-huanghe": {
-   "lat": 31.235136,
-   "lng": 121.467216,
-   "crs": "WGS-84",
-   "source": "OSM Overpass way/50258376",
-   "matched_name": "黄河路",
-   "matched_addr": "",
-   "confidence": "medium",
-   "why": "nearest of 2, 201 m from the walk"
-  },
   "sh-jiajia": {
    "lat": 31.236277,
    "lng": 121.466475,
@@ -630,8 +660,28 @@
    "source": "OSM Overpass node/4273399189",
    "matched_name": "佳家汤包",
    "matched_addr": "",
-   "confidence": "medium",
-   "why": "nearest of 2, 145 m from the walk"
+   "confidence": "high",
+   "why": "branch word"
+  },
+  "sh-peoplespark": {
+   "lat": 31.23386,
+   "lng": 121.468715,
+   "crs": "WGS-84",
+   "source": "OSM Overpass way/39763744",
+   "matched_name": "人民公园",
+   "matched_addr": "",
+   "confidence": "high",
+   "why": "only match in the city, 343 m from the walk"
+  },
+  "sh-huanghe": {
+   "lat": 31.236912,
+   "lng": 121.46595,
+   "crs": "WGS-84",
+   "source": "OSM Overpass way/460316443",
+   "matched_name": "黄河路",
+   "matched_addr": "",
+   "confidence": "high",
+   "why": "nearest of 2, 86 m from the walk"
   },
   "sh-1933": {
    "lat": 31.256546,
@@ -723,6 +773,16 @@
    "confidence": "high",
    "why": "address"
   },
+  "hz-xinfeng-qingchun": {
+   "lat": 30.26038,
+   "lng": 120.159664,
+   "crs": "WGS-84",
+   "source": "OSM Overpass node/4685263989",
+   "matched_name": "新丰小吃",
+   "matched_addr": "",
+   "confidence": "high",
+   "why": "branch word"
+  },
   "sh-dongtaixiang": {
    "lat": 31.228133,
    "lng": 121.465694,
@@ -742,6 +802,16 @@
    "matched_addr": "",
    "confidence": "medium",
    "why": "only match in the city"
+  },
+  "hz-huijuan": {
+   "lat": 30.239419,
+   "lng": 120.171386,
+   "crs": "WGS-84",
+   "source": "OSM Overpass node/5018291100",
+   "matched_name": "慧娟面馆",
+   "matched_addr": "",
+   "confidence": "high",
+   "why": "branch word"
   }
  },
  "not_pinned": {
@@ -753,8 +823,17 @@
   "hz-newwhitedeer": "no match (rejected: 新白鹿酒店: another kind of place (酒店))",
   "hz-pier1": "no match for 湖滨一公园码头",
   "hz-feidachu": "no match",
+  "bf-skip-21": "no search words (deliberately unpinned)",
+  "hz-juying": "1 branch(es), none on 中山南路",
+  "hz-nongzili": "no match for 弄子里",
+  "hz-houshenglin": "no match for 厚生林",
+  "hz-arabica-tml": "only match (% Arabica) is 6.1 km from the walk: another branch or place",
   "hz-waipojia": "8 branch(es), nearest (外婆家) 0.7 km from the day's walks; none on 湖滨",
-  "sh-longtimeago": "nearest branch (很久以前羊肉串) is 2.4 km from the walk",
+  "hotel-bf-hz": "no search words (deliberately unpinned)",
+  "hz-wangrishun": "no match",
+  "hz-xiaohe-noodles": "no search words (deliberately unpinned)",
+  "hz-xinfeng-jiefang": "4 branch(es), none on 解放路",
+  "sh-longtimeago": "nearest branch (很久以前羊肉串) is 2.3 km from the walk",
   "sh-popmart-shimao": "no match (rejected: 泡泡玛特: 10849 m from 南京东路, the street in its address)",
   "sh-ahma": "no match for 阿嬷手作",
   "sh-drunkbaker": "nearest branch (Drunk Baker) is 2.3 km from the walk",
@@ -762,11 +841,11 @@
   "sh-peacebird": "only match (太平鸟童装) is 16.2 km from the walk: another branch or place",
   "sh-popmart-hongyi": "only match (泡泡玛特) is 10.7 km from the walk: another branch or place",
   "sh-shanghailady": "no match (rejected: 上海英国外籍人员子女学校(浦东校区): name lacks 上海女人)",
-  "sh-daimaru": "only match (上海新世界新丸中心 NEW ONE) is 0.7 km from the walk: another branch or place",
   "sh-ningbotangtuan": "no match for 宁波汤团",
   "sh-songyuelou": "no match for 松月楼",
   "sh-dexingguan": "only match (德兴馆) is 0.8 km from the walk: another branch or place",
   "sh-oldstreet": "no match (rejected: 方浜中路: name lacks 上海老街)",
+  "sh-xiaoyang-huanghe": "30 branch(es), none on 黄河路",
   "sh-apoli": "no match for Apoli Itabakery",
   "sh-adidas-orig": "no match for 阿迪达斯三叶草",
   "sh-duozhuayu": "no match for 多抓鱼循环商店",
@@ -778,11 +857,12 @@
   "sh-pane": "only match (Pane e Vino) is 0.6 km from the walk: another branch or place",
   "sh-masonprince": "no match for 马登 / MASONPRINCE",
   "sh-maison-hermes": "no match for 爱马仕之家",
-  "sh-dongbei-siji": "1 branch(es), nearest (东北四季饺子王) 7.0 km from the day's walks; none on 淮海中路",
+  "sh-dongbei-siji": "1 branch(es), none on 淮海中路",
   "sh-loushang": "no match",
   "sh-renheguan": "1 branch(es), nearest (人和馆) 1.5 km from the day's walks; none on 静安",
-  "sz-pingjiang-n": "same place as sz-pingjiang-s (平江路): at most one is right",
-  "sz-pingjiang-s": "same place as sz-pingjiang-n (平江路): at most one is right",
+  "hotel-bf-sh": "no search words (deliberately unpinned)",
+  "sh-yiguihe": "no match",
+  "sz-pingjiang-n": "no match (rejected: 平江路景区: a station, not the place)",
   "sz-caizhizhai": "no match for 采芝斋",
   "sz-huangtianyuan": "only match (黄天源) is 8.7 km from the walk: another branch or place",
   "sz-zhuhongxing": "no match for 朱鸿兴",
@@ -799,6 +879,7 @@
   "sh-plaza66-chanel": "no match for 香奈儿",
   "sh-sijiminfu-citic": "no match",
   "sh-pekingchamber": "no match",
+  "sh-disney-inpark": "no search words (deliberately unpinned)",
   "sh-pongciao": "no match for Pongciao",
   "sh-amam-xtd": "no match (rejected: Пекарня Амам: name lacks AMAM)",
   "sh-warehouse3": "no match (rejected: 宜家仓库: name lacks Warehouse No.3)",
@@ -809,19 +890,21 @@
   "sh-ifc-chanel": "no match for 香奈儿",
   "sh-dadong": "only match (大董烤鸭店) is 1.6 km from the walk: another branch or place",
   "sh-feidachu-ljz": "no match",
-  "sh-luochunge": "only match (萝春阁) is 0.5 km from the walk: another branch or place",
+  "sh-luochunge": "no match (rejected: 萝春阁: 160 m from 浙江中路, the street in its address)",
   "sh-jiale": "no match for 佳乐汤包",
   "sh-sijiminfu-bund": "no match for 四季民福",
   "sh-zhuang-bund": "only match (庄氏隆兴) is 1.4 km from the walk: another branch or place",
+  "sh-niushi": "verify: only medium (牛市中餐厅, branch 21 m from the day's walks or hotel)",
   "hz-fuyuanju": "no match (rejected: 中共杭州市委党史基地: name lacks 福缘居)",
   "hz-lingyin-gate": "no match for 灵隐飞来峰",
   "hz-feilaifeng": "no match for 飞来峰造像",
-  "hz-shanwaishan": "1 branch(es), nearest (山外山菜馆) 4.0 km from the day's walks; none on 玉泉路",
+  "hz-shanwaishan": "1 branch(es), none on 玉泉路",
   "hz-deming": "verify: only medium (明德明理府, only match in the city)",
   "hz-hotpot": "no search words (deliberately unpinned)",
   "hz-hztower-lv": "no match for 路易威登",
   "hz-hztower-hermes": "no match for 爱马仕",
-  "hz-hztower-chanel": "no match for 香奈儿"
+  "hz-hztower-chanel": "no match for 香奈儿",
+  "hz-xinfeng-gaoyin": "4 branch(es), none on 高银街"
  },
  "walks": {
   "w-hubin": {
@@ -876,6 +959,12 @@
      "poly": "qn}wDytg|UvBaBd@]bFsCfCuAjBeAzB}BfAkAN_@Fe@[]g@~@yApCeBlA}@t@e@s@c@kAk@\\gAj@"
     }
    ],
+   "detours": []
+  },
+  "w-tianmuli": {
+   "km": 0.0,
+   "min": 0,
+   "legs": [],
    "detours": []
   },
   "w-hefang": {
@@ -933,16 +1022,16 @@
     },
     {
      "id": "hz-gaoyin",
-     "from": "hz-wangxingji",
-     "km": 0.12,
-     "min": 2,
-     "poly": "utqwDmsl|UC@y@BwADEgA"
+     "from": "hz-zhangxiaoquan",
+     "km": 0.2,
+     "min": 3,
+     "poly": "wuqwDefl|UBz@eCDKnAAb@ANDr@?P"
     }
    ]
   },
   "w-nanjing-east": {
-   "km": 4.3,
-   "min": 58,
+   "km": 5.7,
+   "min": 77,
    "legs": [
     {
      "from": "sh-pplsq",
@@ -970,19 +1059,35 @@
     },
     {
      "from": "sh-shendacheng",
+     "to": "sh-daimaru",
+     "mode": "walk",
+     "km": 0.79,
+     "min": 11,
+     "poly": "}at}DqjldV?GGg@@GGu@?CIw@C?C[B?Ee@@AGu@D?Gs@C?ASEULEACe@}AI]c@aBIY_AwDyBmHcAeDIWMDIBOs@c@oB??"
+    },
+    {
+     "from": "sh-daimaru",
      "to": "sh-bund-nj",
      "mode": "walk",
-     "km": 1.99,
-     "min": 27,
-     "poly": "}at}DqjldV?GGg@@GGu@?CIw@C?C[B?Ee@@AGu@D?Gs@C?ASEULEACe@}AI]c@aBIY_AwDyBmHcAeDIWm@_Ci@iCMm@_@wBEMG]WoAI_@Ki@Mu@UaBSkBIoA?AU?QKk@CsBWe@I_@Eu@G_@A@a@@OFIDI@EBS?ESOF_@`B@`CV~FL|AGhEWbD{@"
+     "km": 0.95,
+     "min": 13,
+     "poly": "ypt}DsxmdVa@qBEe@LE_@wBEMG]WoAI_@Ki@Mu@UaBSkBIoA?AU?QKk@CsBWe@I_@Eu@G_@A@a@@OFIDI@EBS?ESOF_@`B@`CVdFJ"
     },
     {
      "from": "sh-bund-nj",
+     "to": "sh-rockbund-xmas",
+     "mode": "walk",
+     "km": 0.84,
+     "min": 11,
+     "poly": "_st}DwwndVeFKaCWaBAG^RN?DCRADEHGHWA?P?\\SAQAW?YBa@D_@DYDSFYLIBa@TYNUPYTEBg@d@m@l@ILKVKRc@hBMGGVS|@ETER?P?P@PBZFn@"
+    },
+    {
+     "from": "sh-rockbund-xmas",
      "to": "sh-yuyuan-bazaar",
      "mode": "walk",
-     "km": 1.3,
-     "min": 17,
-     "poly": "yct}DqzndVnCu@vBy@|C{A`DuBv@k@PDX]BD^GJLRZJRPGLINb@\\nB`@|BpA_@hD_A@?pA_@l@O\\??T?XjA?hA?lD@?jBLA`@?NAl@Kn@OJELEDNNBBPVEJIRGA?"
+     "km": 2.13,
+     "min": 29,
+     "poly": "ksu}D{`ndVGo@C[AQBBDBHBRFP@b@@~@?fC@hA?h@@bDA?S`A@r@bB^QHD`Bm@nBu@l@WLERI^Mx@[LG`@UZMNGZIz@Ur@Ov@O`@GxEeAfBa@t@Qv@SlA[hBe@LEh@ObA]TKTOn@g@r@a@hCy@xA[pAW~@SPEF?B?HBB@??@@DBjAd@r@f@|@?\\?\\@pAB|@@FoBP?zAELAPSRYh@AF?AOVEJIRGA?"
     },
     {
      "from": "sh-yuyuan-bazaar",
@@ -1013,9 +1118,9 @@
     {
      "id": "sh-dahuchun",
      "from": "sh-bund-nj",
-     "km": 1.04,
-     "min": 14,
-     "poly": "yct}DqzndVnCu@vBy@|C{A`DuBv@k@PDX]BD^GJLoA`Bq@v@KJLRJPMNEFAFQHa@LKB]TkA\\[LUJWLUPYNMHeB`AZhALb@Jd@NhARtA_@H"
+     "km": 1.12,
+     "min": 15,
+     "poly": "_st}DwwndVeFKaCWaBAG^RN?DCRADEHGHANA`@^@t@F^Dd@HrBVj@BPJT?R?PGTA|BUXCRCnCWRAbAI~AMhAKPCHADXFl@TjBRjBfBa@TG"
     }
    ]
   },
@@ -1067,8 +1172,8 @@
    "detours": []
   },
   "w-huaihai": {
-   "km": 1.9,
-   "min": 26,
+   "km": 2.4,
+   "min": 33,
    "legs": [
     {
      "from": "sh-shaanxi-stn",
@@ -1093,6 +1198,14 @@
      "km": 0.59,
      "min": 8,
      "poly": "odq}DoljdVQo@_AwCUq@YaA}@oCa@qAIWOc@GS}@qCmAyDEQSFeBn@A?"
+    },
+    {
+     "from": "sh-k11",
+     "to": "sh-xtd-evening",
+     "mode": "walk",
+     "km": 0.46,
+     "min": 6,
+     "poly": "auq}DcikdV@?dBo@RGTIt@W`A_@NELENGbBy@NEIUQc@AEj@YZGpBi@l@MAOFDB@`@K"
     }
    ],
    "detours": [
@@ -1106,16 +1219,24 @@
    ]
   },
   "w-pingjiang": {
-   "km": 1.2,
-   "min": 14,
+   "km": 1.9,
+   "min": 23,
    "legs": [
     {
      "from": "sz-pingtan",
+     "to": "sz-pingjiang-s",
+     "mode": "walk",
+     "km": 0.44,
+     "min": 6,
+     "poly": "mcc~Dmtg_VVbCDAJCB?@?RErAWbBWvAQtAQjAOd@EfAKl@KVIBA"
+    },
+    {
+     "from": "sz-pingjiang-s",
      "to": "sz-lugaojian",
      "mode": "walk",
-     "km": 0.58,
-     "min": 5,
-     "poly": "mcc~Dmtg_VVbCDAJCB?@?RE?F@FVxBPvAj@jFLdA@Fd@jIw@JB^BR?DOB"
+     "km": 0.84,
+     "min": 8,
+     "poly": "_nb~Dcug_VC@WHm@JgAJe@DkANuAPwAPcBVsAV?F@FVxBPvAj@jFLdA@Fd@jIw@JB^BR?DOB"
     },
     {
      "from": "sz-lugaojian",
@@ -1166,8 +1287,8 @@
    "detours": []
   },
   "w-jingan": {
-   "km": 3.0,
-   "min": 40,
+   "km": 3.6,
+   "min": 48,
    "legs": [
     {
      "from": "sh-wnj-stn",
@@ -1181,17 +1302,25 @@
      "from": "sh-fengshengli",
      "to": "sh-wujiang",
      "mode": "walk",
-     "km": 0.52,
-     "min": 7,
-     "poly": "kor}DsphdV??d@hAa@Ta@V_@T_@Ta@Va@V]Ri@\\CEiAoCW]?A^g@q@aB_@qAu@oC"
+     "km": 0.8,
+     "min": 11,
+     "poly": "kor}DsphdV??d@hAa@Ta@V_@T_@Ta@Va@V]Ri@\\CEiAoCW]?A^g@q@aB_@qA{C{KKcAJw@FY?YEWIQQWMi@"
     },
     {
      "from": "sh-wujiang",
+     "to": "sh-kerry-xmas",
+     "mode": "walk",
+     "km": 1.7,
+     "min": 23,
+     "poly": "qas}DwjidVLh@PVHPDV?XGXKv@JbAzCzK^pAp@`B_@f@?@V\\hAnCBDfAnC^v@v@dA`@v@d@`AXn@^|@NlCBT@RTlAXdAHPPb@RZbA|AXn@Vl@r@dBjBxEJVrFgBFARGxAnH"
+    },
+    {
+     "from": "sh-kerry-xmas",
      "to": "sh-jingan-temple",
      "mode": "walk",
-     "km": 1.92,
-     "min": 26,
-     "poly": "c}r}DoyhdVt@nCSHsAl@gB`AzA~ECn@fA~BvBtEv@lB?`@SpA?f@l@~BpBxK[P@B`DrJb@nAj@Sb@jBh@KJBHLHb@JEf@Mz@UBTV~@ZnAN\\^jANh@VEn@dC`AfDh@lB\\r@hCsA"
+     "km": 0.52,
+     "min": 7,
+     "poly": "quq}DgufdVx@fE_Dt@Z\\EPYHf@`Aj@nAl@zAh@tARf@{BhA"
     }
    ],
    "detours": [
@@ -1274,16 +1403,16 @@
    "detours": []
   },
   "w-huanghe": {
-   "km": 0.6,
-   "min": 7,
+   "km": 0.5,
+   "min": 6,
    "legs": [
     {
      "from": "sh-huanghe",
      "to": "sh-jiajia",
      "mode": "walk",
-     "km": 0.15,
-     "min": 2,
-     "poly": "srs}DcakdVCDML_BhB_@TeA`@"
+     "km": 0.08,
+     "min": 1,
+     "poly": "w}s}DgyjdVRIvB{@"
     },
     {
      "from": "sh-jiajia",
