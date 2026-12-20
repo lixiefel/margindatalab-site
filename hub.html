@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All sites — MarginLab</title>
+<meta name="description" content="Every MarginLab site and side project in one place.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3f5f2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--ml-bg);color:var(--ml-ink);
+  font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(ellipse 80% 45% at 50% -5%,rgba(var(--ml-accent-rgb),.14),transparent 70%)}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 1.05rem Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.brand b{color:var(--ml-accent);font-weight:600}
+.top-r{display:flex;align-items:center;gap:10px}
+.lang-sw{display:inline-flex;border:1px solid rgba(var(--ml-ink-rgb),.18);border-radius:100px;padding:2px}
+.lang-sw button{font:600 .7rem Inter,system-ui,sans-serif;letter-spacing:.06em;color:var(--ml-muted);background:none;
+  border:0;border-radius:100px;padding:5px 10px;cursor:pointer}
+.lang-sw button[aria-pressed=true]{background:var(--ml-accent);color:var(--ml-on-accent)}
+
+/* heading */
+.hero{padding:clamp(40px,9vw,96px) 0 clamp(28px,5vw,48px)}
+.eyebrow{font:500 .72rem "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ml-accent)}
+h1{font:350 clamp(2.4rem,7vw,4.4rem)/1.04 Fraunces,Georgia,serif;letter-spacing:-.025em;margin:14px 0 16px}
+h1 em{font-style:italic;color:var(--ml-accent)}
+.lede{color:var(--ml-muted);font-size:clamp(1rem,2.2vw,1.15rem);max-width:34em;margin:0}
+
+/* groups */
+.group{margin:0 0 44px}
+.group h2{display:flex;align-items:center;gap:14px;margin:0 0 16px;
+  font:500 .72rem "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ml-muted2)}
+.group h2::after{content:"";flex:1;height:1px;background:rgba(var(--ml-ink-rgb),.1)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+
+/* cards */
+.card{position:relative;display:flex;gap:16px;align-items:flex-start;padding:20px 20px 18px;text-decoration:none;
+  background:var(--ml-surface);border:1px solid rgba(var(--ml-ink-rgb),.08);border-radius:18px;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s;
+  opacity:0;transform:translateY(10px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+.card:hover{transform:translateY(-3px);border-color:rgba(var(--ml-accent-rgb),.55);background:var(--ml-surface2)}
+.card:focus-visible{outline:2px solid var(--ml-accent-bright);outline-offset:3px}
+.card.big{grid-column:1/-1;padding:26px 26px 24px}
+.card.big .t{font-size:1.6rem}
+.ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;
+  background:rgba(var(--ml-accent-rgb),.1);color:var(--ml-accent)}
+.ic svg{width:22px;height:22px}
+.body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.t{font:400 1.25rem/1.2 Fraunces,Georgia,serif;letter-spacing:-.01em;color:var(--ml-ink)}
+.d{color:var(--ml-muted);font-size:.92rem;line-height:1.45}
+.host{margin-top:8px;font:500 .72rem "JetBrains Mono",ui-monospace,monospace;color:var(--ml-mid);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arrow{flex:none;align-self:center;color:var(--ml-muted3);font-size:1.2rem;transition:color .3s,transform .3s}
+.card:hover .arrow{color:var(--ml-accent);transform:translateX(3px)}
+.lock{display:inline-block;margin-left:6px;vertical-align:2px;width:12px;height:12px;color:var(--ml-muted2)}
+@keyframes rise{to{opacity:1;transform:none}}
+.grid .card:nth-child(2){animation-delay:.05s}.grid .card:nth-child(3){animation-delay:.1s}
+.grid .card:nth-child(4){animation-delay:.15s}.grid .card:nth-child(5){animation-delay:.2s}
+.grid .card:nth-child(6){animation-delay:.25s}
+@media (prefers-reduced-motion:reduce){.card{animation:none;opacity:1;transform:none;transition:none}}
+
+footer{padding:24px 0 48px;color:var(--ml-mid);font-size:.85rem;border-top:1px solid rgba(var(--ml-ink-rgb),.08);margin-top:12px}
+footer a{color:var(--ml-muted);text-decoration:none}
+footer a:hover{color:var(--ml-accent)}
+@media (max-width:560px){.wrap{padding:0 18px}.card{padding:18px 16px 16px;gap:14px}.card.big{padding:22px 18px 20px}
+  .ic{width:40px;height:40px}.arrow{display:none}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%230e0f0f%27 stroke=%27%238fbf9f%27 stroke-width=%272%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%238fbf9f%27/%3E%3C/svg%3E">
+<meta property="og:site_name" content="MarginLab">
+<meta property="og:image" content="https://margindatalab.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:title" content="All sites — MarginLab">
+<meta property="og:description" content="Every MarginLab site and side project in one place.">
+<meta property="og:url" content="https://margindatalab.com/hub">
+<meta property="og:type" content="website">
+<script>(function(){var l;try{l=localStorage.getItem("ml_lang")}catch(e){}if(!l){l=(navigator.languages||[navigator.language||""]).some(function(x){return/^(id|in)\b/i.test(x)})?"id":"en"}if(l==="id"){var d=document.documentElement;d.classList.add("ml-pending");setTimeout(function(){d.classList.remove("ml-pending")},1500)}})()</script><style>.ml-pending body{opacity:0}</style>
+<style>:root{--ml-bg:#f3f5f2;--ml-bg-rgb:243,245,242;--ml-bg2:#ecefeb;--ml-bg2-rgb:236,239,235;--ml-surface:#ffffff;--ml-surface-rgb:255,255,255;--ml-surface2:#f8faf7;--ml-surface2-rgb:248,250,247;--ml-surface3:#dde3de;--ml-surface3-rgb:221,227,222;--ml-on-accent:#ffffff;--ml-on-accent-rgb:255,255,255;--ml-ink:#151917;--ml-ink-rgb:21,25,23;--ml-ink-dim:#2e3531;--ml-ink-dim-rgb:46,53,49;--ml-muted:#58615c;--ml-muted-rgb:88,97,92;--ml-muted2:#6f7873;--ml-muted2-rgb:111,120,115;--ml-muted3:#bcc4bf;--ml-muted3-rgb:188,196,191;--ml-mid:#89928c;--ml-mid-rgb:137,146,140;--ml-accent:#3d7553;--ml-accent-rgb:61,117,83;--ml-accent-bright:#4a8a63;--ml-accent-bright-rgb:74,138,99;--ml-accent-deep:#2c5a3f;--ml-accent-deep-rgb:44,90,63;--ml-terra:#a85a33;--ml-terra-rgb:168,90,51;--ml-sage:#8a7632;--ml-sage-rgb:138,118,50;--ml-teal:#3a6f82;--ml-teal-rgb:58,111,130;color-scheme:light}:root[data-theme=dark]{--ml-bg:#0e0f0f;--ml-bg-rgb:14,15,15;--ml-bg2:#111312;--ml-bg2-rgb:17,19,18;--ml-surface:#171a19;--ml-surface-rgb:23,26,25;--ml-surface2:#1d2120;--ml-surface2-rgb:29,33,32;--ml-surface3:#252a28;--ml-surface3-rgb:37,42,40;--ml-on-accent:#0b1a10;--ml-on-accent-rgb:11,26,16;--ml-ink:#eef1ee;--ml-ink-rgb:238,241,238;--ml-ink-dim:#cfd6d1;--ml-ink-dim-rgb:207,214,209;--ml-muted:#9aa39e;--ml-muted-rgb:154,163,158;--ml-muted2:#838c87;--ml-muted2-rgb:131,140,135;--ml-muted3:#414845;--ml-muted3-rgb:65,72,69;--ml-mid:#67706b;--ml-mid-rgb:103,112,107;--ml-accent:#8fbf9f;--ml-accent-rgb:143,191,159;--ml-accent-bright:#aed6bb;--ml-accent-bright-rgb:174,214,187;--ml-accent-deep:#5f9474;--ml-accent-deep-rgb:95,148,116;--ml-terra:#d08a5b;--ml-terra-rgb:208,138,91;--ml-sage:#c9b87a;--ml-sage-rgb:201,184,122;--ml-teal:#6fa3b8;--ml-teal-rgb:111,163,184;color-scheme:dark}.theme-btn{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(var(--ml-ink-rgb),.18);background:none;color:var(--ml-muted);cursor:pointer;transition:color .3s,border-color .3s;vertical-align:middle;flex:none}.theme-btn:hover{color:var(--ml-accent);border-color:var(--ml-accent)}.theme-btn svg{width:15px;height:15px}.lang-li{display:flex;align-items:center;gap:10px}</style><script>(function(){var d=document.documentElement,C={light:"#f3f5f2",dark:"#0e0f0f"};function bar(t){var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content",C[t])}try{var t=localStorage.getItem("ml_theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}document.addEventListener("DOMContentLoaded",function(){bar(d.getAttribute("data-theme")||"light")});document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-theme-toggle]");if(!b)return;var c=d.getAttribute("data-theme")||"light",n=c==="light"?"dark":"light";d.setAttribute("data-theme",n);bar(n);try{localStorage.setItem("ml_theme",n)}catch(_){}})})()</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/">
+    <svg width="26" height="26" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="26" stroke-width="2.6" style="stroke:var(--ml-accent)"/><circle cx="30" cy="30" r="8" style="fill:var(--ml-accent)"/></svg>
+    <span data-no-t>Margin<b>Lab</b></span>
+  </a>
+  <div class="top-r"><div class="lang-sw" data-no-t><button data-set-lang="en">EN</button><button data-set-lang="id">ID</button></div><button class="theme-btn" type="button" data-theme-toggle aria-label="Light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">All sites</div>
+    <h1>Everything, <em>in one place.</em></h1>
+    <p class="lede">Every MarginLab site and side project, one tap away.</p>
+  </section>
+
+  <section class="group">
+    <h2>The business</h2>
+    <div class="grid">
+      <a class="card big" href="/">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>
+        <div class="body"><div class="t">MarginLab</div><div class="d">The main site: menu pricing for cafés and restaurants.</div><div class="host" data-no-t>margindatalab.com</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="/software">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <div class="body"><div class="t">Software</div><div class="d">The audit on screen, with an example café.</div><div class="host" data-no-t>margindatalab.com/software</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="/sample-audit">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+        <div class="body"><div class="t">Sample audit</div><div class="d">A full audit for a made-up café, start to finish.</div><div class="host" data-no-t>margindatalab.com/sample-audit</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="https://tool.margindatalab.com/">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <div class="body"><div class="t">Audit tool</div><div class="d">The menu audit tool itself. Needs the password.</div><div class="host" data-no-t>tool.margindatalab.com</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="https://contact.margindatalab.com/">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <div class="body"><div class="t">Contact</div><div class="d">The contact form for cafés and restaurants.</div><div class="host" data-no-t>contact.margindatalab.com</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="/colours">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span>
+        <div class="body"><div class="t">Colour schemes</div><div class="d">The site in every colourway.</div><div class="host" data-no-t>margindatalab.com/colours</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Side projects</h2>
+    <div class="grid">
+      <a class="card" href="https://chess.margindatalab.com/">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2.5"/><path d="M9.5 9.5h5l-1 6h-3zM7 21h10l-1-3H8z"/></svg></span>
+        <div class="body"><div class="t">Chess Coach</div><div class="d">Play the bot, analyse games and drill openings.</div><div class="host" data-no-t>chess.margindatalab.com</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="/trip/">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+        <div class="body"><div class="t">China trip</div><div class="d">Hangzhou and Shanghai, 20 Dec – 2 Jan: days, walks and food.</div><div class="host" data-no-t>margindatalab.com/trip</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="/intlecon-quiz">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/></svg></span>
+        <div class="body"><div class="t">Economics quiz</div><div class="d">International Economics practice questions.</div><div class="host" data-no-t>margindatalab.com/intlecon-quiz</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>MarginLab · Jakarta · Almere · <a href="/">margindatalab.com</a></footer>
+</div>
+<script src="/id.js"></script><script src="/lang.js"></script>
+</body>
+</html>
