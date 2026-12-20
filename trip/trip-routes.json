@@ -1,5 +1,5 @@
 {
-  "_readme": "Walking-route spec for the Hangzhou + Shanghai trip map. Coordinates are deliberately NOT included: resolve every stop with the geocoding steps in the prompt, never from memory. cat: local = Chinese/local brand store, luxury = LV/Hermes/Chanel only, food = restaurant/snack, cafe = cafe/drinks/bakery, anchor = sight or start/end point (small grey marker), transit = station/pier. role: route = on the main walking line, detour = optional spur off the line (draw dashed), option = one of the evening dinner choices (no line, list + pin). verify = true means the exact branch or address is uncertain: confirm it exists at this spot or drop it and list it in the report. Every stop now has its city from the day it sits in unless it carries its own 'city' field (dinner options that are in a different city than the day's walks do). Each day has breakfast_options, lunch_options and dinner_options (about 3 each, all role=option). Options with an empty q are advice only and get no pin.",
+  "_readme": "Walking-route spec for the Hangzhou + Shanghai trip map. Coordinates are deliberately NOT included: resolve every stop with the geocoding steps in the prompt, never from memory. cat: local = Chinese/local brand store, luxury = LV/Hermes/Chanel only, food = restaurant/snack, cafe = cafe/drinks/bakery, anchor = sight or start/end point (small grey marker), transit = station/pier. role: route = on the main walking line, detour = optional spur off the line (draw dashed), option = one of the evening dinner choices (no line, list + pin). verify = true means the exact branch or address is uncertain: confirm it exists at this spot or drop it and list it in the report. Every stop now has its city from the day it sits in unless it carries its own 'city' field (dinner options that are in a different city than the day's walks do). Each day has breakfast_options, lunch_options and dinner_options (about 3 each, all role=option). Options with an empty q are advice only and get no pin. desc = how to tell it's the right place in Amap (exact branch, address, what it looks like). fam = on the family's list: must (must-go), second (second must-go) or list.",
   "trip": "Hangzhou + Shanghai, 20 Dec 2026 - 2 Jan 2027",
   "hotels": [
     {
@@ -101,7 +101,9 @@
               "q": "新白鹿 湖滨银泰in77",
               "cat": "food",
               "role": "route",
-              "note": "Cheap Hangzhou classics, about ¥60-80 pp; queue often 1.5-2h, take a number early"
+              "note": "Cheap Hangzhou classics, about ¥60-80 pp; queue often 1.5-2h, take a number early",
+              "desc": "Search 新白鹿 西湖银泰. It's in the Xihu Yintai / In77 malls at Hubin: check the floor in Amap. Dinner waits are long, so take a number in Dianping first. Ignore 新白鹿酒店, a hotel. Quieter backup: 西湖文化广场店.",
+              "fam": "list"
             },
             {
               "id": "hz-pier1",
@@ -132,7 +134,9 @@
           "addr": "延安路205号",
           "cat": "food",
           "role": "option",
-          "note": "The old brand locals pick over the lakeside tourist spots: West Lake vinegar fish, Longjing shrimp, Dongpo pork"
+          "note": "The old brand locals pick over the lakeside tourist spots: West Lake vinegar fish, Longjing shrimp, Dongpo pork",
+          "desc": "Search 杭州酒家. Right one: 延安路205号, on Yan'an Rd by Hubin. West Lake vinegar fish and Longjing shrimp.",
+          "fam": "list"
         },
         {
           "id": "hz-newwhitedeer-opt",
@@ -147,7 +151,8 @@
           "cat": "food",
           "role": "option",
           "verify": true,
-          "note": "Viral Hunan chilli-fried pork chain"
+          "note": "Viral Hunan chilli-fried pork chain",
+          "desc": "Search 费大厨辣椒炒肉 湖滨银泰in77. Its first Hangzhou shop is in In77 Zone E, 3F. The dish is 辣椒炒肉 (chilli-fried pork); every branch is company-run, so any branch is the same."
         }
       ],
       "breakfast_options": [
@@ -163,13 +168,26 @@
       ],
       "lunch_options": [
         {
+          "id": "hz-zhiweiguan",
+          "en": "Zhiweiguan flagship (Hubin)",
+          "zh": "知味观 湖滨总店",
+          "q": "知味观 湖滨总店",
+          "cat": "food",
+          "role": "option",
+          "addr": "仁和路83号",
+          "note": "Hangzhou's best-known old brand (since 1913), 2 min from the lake: wontons and dumplings downstairs from 07:00, Hangzhou dishes upstairs, ¥70–100 a head.",
+          "desc": "Search 知味观 湖滨总店. Right one: 仁和路83号, two minutes from the lake. Other 知味观 branches (e.g. 吴山广场店 at Hefang) are the same brand, not the flagship.",
+          "fam": "list"
+        },
+        {
           "id": "hz-xinfeng-qingchun",
           "en": "Xinfeng Xiaochi (Qingchun Rd)",
           "zh": "新丰小吃 庆春路分店",
           "q": "新丰小吃 庆春路",
           "cat": "food",
           "role": "option",
-          "note": "Hangzhou breakfast institution since 1958: xiaolongbao, shrimp wontons, ~¥20 pp; this branch is the closest to West Lake"
+          "note": "Hangzhou breakfast institution since 1958: xiaolongbao, shrimp wontons, ~¥20 pp; this branch is the closest to West Lake",
+          "desc": "Search 新丰小吃 庆春路. Xinfeng has several branches: pick the one named 庆春路分店. A plain old-school canteen: xiaolongbao, shrimp wontons, about ¥20 a head."
         },
         {
           "id": "hz-juying",
@@ -178,7 +196,8 @@
           "q": "菊英面店 中山南路",
           "cat": "food",
           "role": "option",
-          "note": "Ctrip must-eat local noodle shop; pian'erchuan, opens 08:00"
+          "note": "Ctrip must-eat local noodle shop; pian'erchuan, opens 08:00",
+          "desc": "Search 菊英面店. Right one: on 中山南路 near the Drum Tower (鼓楼); since its 2017 move it's reported at No. 368 or 408. The old shop on 中河南路 is gone. Order pian'erchuan."
         },
         {
           "ref": "hz-hzjiujia",
@@ -274,6 +293,18 @@
               "q": "%Arabica 天目里",
               "cat": "cafe",
               "role": "route"
+            },
+            {
+              "id": "hz-byartmatters",
+              "en": "By Art Matters (Tianmuli art museum)",
+              "zh": "天目里美术馆 BY ART MATTERS",
+              "q": "天目里美术馆",
+              "cat": "anchor",
+              "role": "route",
+              "addr": "天目山路398号",
+              "note": "Contemporary art museum in Tianmuli's Building 1. Open Tue–Sun 10:30–18:00, closed Mon (22 Dec is a Tuesday).",
+              "desc": "Search 天目里美术馆. Right one: 天目山路398号, Building 1 of the Tianmuli campus. Not 天目里桥 (a bridge).",
+              "fam": "list"
             }
           ]
         },
@@ -363,7 +394,9 @@
           "cat": "food",
           "role": "option",
           "verify": true,
-          "note": "Hangzhou's own chain: tea-scented chicken, Dongpo pork"
+          "note": "Hangzhou's own chain: tea-scented chicken, Dongpo pork",
+          "desc": "Search 外婆家 西湖银泰. Nearest the lake: 延安路98号, Xihu Yintai (西湖银泰城) Building A, 5F, about ¥77 a head. Look for tea-scented chicken (茶香鸡) on the menu.",
+          "fam": "list"
         },
         {
           "id": "hz-newwhitedeer-opt2",
@@ -398,7 +431,8 @@
           "cat": "food",
           "role": "option",
           "note": "140-year-old bun shop, ¥3 Jinhua-pork buns made from 3 am",
-          "verify": true
+          "verify": true,
+          "desc": "Search 王日顺号. Right one: 中山南路418号 (Michelin Bib Gourmand), an old-style front with paper lanterns. Scallion-pork buns and shaobing with Jinhua pork; try the ginger salty soy milk."
         }
       ],
       "lunch_options": [
@@ -418,7 +452,8 @@
           "q": "新丰小吃 解放路",
           "cat": "food",
           "role": "option",
-          "note": "The old branch with the most local regulars"
+          "note": "The old branch with the most local regulars",
+          "desc": "Search 新丰小吃 解放路. Pick the branch named 解放路分店 and check the address in Amap says 解放路; I couldn't confirm the door number online."
         },
         {
           "ref": "hz-hzjiujia",
@@ -455,6 +490,18 @@
               "note": "Old-school Shanghai department store"
             },
             {
+              "id": "sh-adidas-nje",
+              "en": "adidas Brand Center (No.1 Department Store)",
+              "zh": "阿迪达斯品牌中心 第一百货",
+              "q": "adidas 第一百货 南京东路",
+              "cat": "local",
+              "role": "route",
+              "addr": "南京东路800号",
+              "note": "adidas's big three-floor brand centre, inside the No.1 Department Store building.",
+              "desc": "Search adidas 南京东路 第一百货. Right one: 南京东路800号, inside 上海市第一百货商店 (near 六合路). Three floors.",
+              "fam": "list"
+            },
+            {
               "id": "sh-longtimeago",
               "en": "Long Time Ago lamb skewers (No.1 Dept Store branch)",
               "zh": "很久以前羊肉串 第一百货店",
@@ -462,7 +509,9 @@
               "cat": "food",
               "role": "route",
               "verify": true,
-              "note": "Famous cumin lamb skewer chain; dinner option tonight"
+              "note": "Famous cumin lamb skewer chain; dinner option tonight",
+              "desc": "Search 很久以前羊肉串 第一百货. Right one: 南京东路830号, No.1 Department Store, Building B, 6F; open late. Take a queue number in WeChat (search henjiu).",
+              "fam": "list"
             },
             {
               "id": "sh-popmart-shimao",
@@ -482,6 +531,30 @@
               "cat": "local",
               "role": "route",
               "note": "Where locals buy snack gifts: White Rabbit tins, butterfly pastries, mooncakes"
+            },
+            {
+              "id": "sh-minisoland",
+              "en": "MINISO LAND (global No.1 store)",
+              "zh": "名创优品 MINISO LAND 全球壹号店",
+              "q": "MINISO LAND 南京东路",
+              "cat": "local",
+              "role": "route",
+              "addr": "南京东路670号",
+              "note": "Three floors of character plush and toys, open 09:00–23:30.",
+              "desc": "Search MINISO LAND 南京东路. Right one: 南京东路670号, you see the front from East Nanjing Road metro exit 1. Ordinary MINISO shops are not it.",
+              "fam": "list"
+            },
+            {
+              "id": "sh-lining-nje",
+              "en": "Li-Ning Dragon Store (Nanjing East Rd)",
+              "zh": "李宁龙店 南京东路",
+              "q": "李宁 南京东路",
+              "cat": "local",
+              "role": "route",
+              "verify": true,
+              "note": "Li-Ning's first global 'Dragon Store', two floors, opened 21 Sept 2026.",
+              "desc": "Search 李宁 南京东路. Right one: the two-floor 龙店 (Dragon Store) on the pedestrian street, opened Sept 2026. I couldn't find its door number: pick the Nanjing East Rd Li-Ning with the newest reviews.",
+              "fam": "list"
             },
             {
               "id": "sh-shendacheng",
@@ -521,7 +594,8 @@
               "addr": "天津路506号",
               "cat": "food",
               "role": "detour",
-              "note": "One street north. Pork xiaolongbao and pork chop; crab version if you want it. Late lunch"
+              "note": "One street north. Pork xiaolongbao and pork chop; crab version if you want it. Late lunch",
+              "desc": "Search 莱莱小笼 天津路. Right one: 天津路506号, one street north of East Nanjing Rd (Bib Gourmand). The other 莱莱小笼 Amap shows, 3 km away, is not it."
             },
             {
               "id": "sh-peacebird",
@@ -561,7 +635,8 @@
               "addr": "南京东路228号",
               "cat": "food",
               "role": "route",
-              "note": "Locals queue for crab-roe noodles and crab xiaolongbao in the basement"
+              "note": "Locals queue for crab-roe noodles and crab xiaolongbao in the basement",
+              "desc": "Search 庄氏隆兴 新世界大丸. The noodle bar is in the basement (B2) of New World Daimaru, 南京东路228号. Crab-roe noodles and crab xiaolongbao."
             },
             {
               "id": "sh-bund-nj",
@@ -588,7 +663,8 @@
               "q": "大壶春 四川中路",
               "cat": "food",
               "role": "detour",
-              "note": "Old-brand shengjian; open about 07:00-19:30"
+              "note": "Old-brand shengjian; open about 07:00-19:30",
+              "desc": "Search 大壶春 四川中路. Right one: 四川中路136号 (since 1932, Michelin-listed), self-service. Bready buns, seam on top, no soup gush: that's the style."
             },
             {
               "id": "sh-yuyuan-bazaar",
@@ -613,7 +689,9 @@
               "q": "南翔馒头店 豫园路",
               "cat": "food",
               "role": "route",
-              "note": "Skip the 1F takeaway queue; eat upstairs"
+              "note": "Skip the 1F takeaway queue; eat upstairs",
+              "desc": "Search 南翔馒头店 豫园. Right one: inside Yuyuan Bazaar by the zigzag-bridge pond. Skip the 1F takeaway queue and sit upstairs.",
+              "fam": "list"
             },
             {
               "id": "sh-ningbotangtuan",
@@ -622,7 +700,8 @@
               "q": "宁波汤团店 豫园",
               "cat": "food",
               "role": "route",
-              "note": "Black-sesame tangyuan"
+              "note": "Black-sesame tangyuan",
+              "desc": "Search 宁波汤团店 豫园. Right one: inside Yuyuan Bazaar. Black-sesame tangyuan."
             },
             {
               "id": "sh-songyuelou",
@@ -717,7 +796,9 @@
           "q": "小杨生煎 黄河路",
           "cat": "food",
           "role": "option",
-          "note": "Everyday shengjian, original 4 for ¥12"
+          "note": "Everyday shengjian, original 4 for ¥12",
+          "desc": "Search 小杨生煎 黄河路. A chain with 30+ branches: pick the one on 黄河路, the food street by People's Square. 4 for about ¥12.",
+          "fam": "list"
         }
       ]
     },
@@ -758,7 +839,32 @@
               "cat": "local",
               "role": "route",
               "note": "Amap now lists HARMAY at Wukang Rd 55 (corner of Anfu Rd), not on Anfu Rd itself. Felice and mum",
-              "addr": "武康路55号"
+              "addr": "武康路55号",
+              "fam": "must"
+            },
+            {
+              "id": "sh-tosummer",
+              "en": "To Summer (Hunan Rd house)",
+              "zh": "观夏闲庭",
+              "q": "观夏 湖南路111号",
+              "cat": "local",
+              "role": "detour",
+              "addr": "湖南路111号",
+              "note": "Chinese fragrance brand (osmanthus, triple tea, rambler rose, nude). Its Shanghai house is at the Hunan Rd corner of Wukang Rd, about 10 min north.",
+              "desc": "Search 观夏 湖南路. Right one: 湖南路111号, a garden house at the Wukang Rd corner, open since 2022. Its other Shanghai shop is at West Bund, far away.",
+              "fam": "must"
+            },
+            {
+              "id": "sh-teenie",
+              "en": "Teenie Weenie / bearnova (Wukang Rd)",
+              "zh": "Teenie Weenie 武康路",
+              "q": "Teenie Weenie 武康路",
+              "cat": "local",
+              "role": "route",
+              "verify": true,
+              "note": "Bear-logo clothes; bearnova is its girls' line. The list puts it on Wukang Rd, which I couldn't confirm online.",
+              "desc": "Search Teenie Weenie 武康路. If Amap shows no Wukang Rd shop, it isn't here: the brand has 900+ stores, so most big malls have one.",
+              "fam": "list"
             },
             {
               "id": "sh-rac",
@@ -788,7 +894,32 @@
               "cat": "local",
               "role": "route",
               "verify": true,
-              "note": "Chinese bear brand: clothes plus cafe with teddy latte art. On Felix's list"
+              "note": "Chinese bear brand: clothes plus cafe with teddy latte art.",
+              "fam": "list"
+            },
+            {
+              "id": "sh-rockfish",
+              "en": "Rockfish Weatherwear (Anfu Rd)",
+              "zh": "Rockfish Weatherwear 安福路",
+              "q": "Rockfish Weatherwear 安福路",
+              "cat": "local",
+              "role": "route",
+              "verify": true,
+              "note": "British rain boots and ballet flats. Also at iapm (this afternoon) and Fengshengli (26 Dec).",
+              "desc": "Search Rockfish 安福路. I couldn't find the door number: if Amap shows nothing on Anfu Rd, use the iapm shop (淮海中路999号) this afternoon or Fengshengli (茂名北路241号) on 26 Dec.",
+              "fam": "second"
+            },
+            {
+              "id": "sh-brandy",
+              "en": "Brandy Melville (Anfu Rd)",
+              "zh": "Brandy Melville 安福路",
+              "q": "Brandy Melville 安福路",
+              "cat": "local",
+              "role": "route",
+              "verify": true,
+              "note": "Its first mainland shop (2019): a plain front, usually the busiest door on the street.",
+              "desc": "Search Brandy Melville 安福路. One source says 安福路308号 but gives the same number for HARMAY, so trust Amap's pin and look for the queue.",
+              "fam": "second"
             },
             {
               "id": "sh-duozhuayu",
@@ -817,7 +948,8 @@
               "cat": "local",
               "role": "route",
               "verify": true,
-              "note": "Colourful cute goods store (Korean brand) that locals call the 'dopamine shop'; Felice"
+              "note": "Colourful cute goods store (Korean brand) that locals call the 'dopamine shop'; Felice",
+              "fam": "second"
             },
             {
               "id": "sh-shortsentence",
@@ -827,7 +959,21 @@
               "cat": "local",
               "role": "route",
               "verify": true,
-              "note": "Chinese designer label's own shop"
+              "note": "Chinese designer label's own shop",
+              "fam": "list"
+            },
+            {
+              "id": "sh-tagi",
+              "en": "TAGI. (bags)",
+              "zh": "TAGI.",
+              "q": "TAGI 乌鲁木齐中路",
+              "cat": "local",
+              "role": "detour",
+              "addr": "乌鲁木齐中路247号",
+              "verify": true,
+              "note": "Shanghai brand: colourful bags, phone cases, laptop sleeves. Not on Wukang Rd itself but on Wulumuqi Middle Rd, just north of Anfu Rd.",
+              "desc": "Search TAGI 乌鲁木齐中路. Right one: 乌鲁木齐中路247-5号, near 五原路, 10:00–21:00. The listing is older: check it's open.",
+              "fam": "must"
             },
             {
               "id": "sh-looknow",
@@ -837,7 +983,21 @@
               "addr": "安福路161号",
               "cat": "local",
               "role": "route",
-              "note": "Concept store for top Chinese designer brands: the best one-stop for local fashion"
+              "note": "Concept store for top Chinese designer brands: the best one-stop for local fashion. The family list also comes here for Jellycat.",
+              "fam": "must"
+            },
+            {
+              "id": "sh-msc",
+              "en": "Monday Sleeping Club",
+              "zh": "周一睡觉俱乐部 MSC",
+              "q": "Monday Sleeping Club 延庆路",
+              "cat": "local",
+              "role": "detour",
+              "addr": "延庆路122号",
+              "verify": true,
+              "note": "Chinese streetwear label's Shanghai flagship.",
+              "desc": "Search Monday Sleeping Club or 周一睡觉俱乐部. Right one: 延庆路122号, the newer flagship (its first shop was 延庆路72号).",
+              "fam": "list"
             },
             {
               "id": "sh-changshu-stn",
@@ -864,6 +1024,19 @@
               "role": "route"
             },
             {
+              "id": "sh-basementfg",
+              "en": "Basement FG (Xinle Rd)",
+              "zh": "Basement FG 新乐路",
+              "q": "Basement FG 新乐路",
+              "cat": "local",
+              "role": "detour",
+              "addr": "新乐路82号",
+              "verify": true,
+              "note": "Beijing-born fashion label in a 1932 house on Xinle Rd, the boutique lane the list mentions.",
+              "desc": "Search Basement FG 新乐路. Right one: 新乐路82号, near 襄阳北路. The listing is older: check it's open.",
+              "fam": "list"
+            },
+            {
               "id": "sh-iapm",
               "en": "iapm mall",
               "zh": "环贸iapm",
@@ -871,7 +1044,55 @@
               "addr": "淮海中路999号",
               "cat": "anchor",
               "role": "route",
-              "note": "Luxury and contemporary brands, open late"
+              "note": "Luxury and contemporary brands, open late. Rockfish Weatherwear has a shop inside."
+            },
+            {
+              "id": "sh-musinsa",
+              "en": "MUSINSA STANDARD (Huaihai Parkson)",
+              "zh": "MUSINSA STANDARD 上海淮海百盛店",
+              "q": "MUSINSA STANDARD 淮海",
+              "cat": "local",
+              "role": "route",
+              "verify": true,
+              "note": "Korean basics brand's first mainland store (Dec 2025), two floors in the Parkson building.",
+              "desc": "Search MUSINSA STANDARD 淮海. Right one: inside 百盛 (Parkson) on Huaihai Middle Rd. Another one is in New World on Nanjing East Rd (23 Dec).",
+              "fam": "list"
+            },
+            {
+              "id": "sh-hausnowhere",
+              "en": "HAUS NOWHERE (Gentle Monster)",
+              "zh": "HAUS NOWHERE 上海",
+              "q": "HAUS NOWHERE 淮海中路",
+              "cat": "local",
+              "role": "route",
+              "addr": "淮海中路798号",
+              "note": "Gentle Monster's art-installation flagship. Tamburins (its hand cream and perfume brand) is on the list too: ask if it's inside.",
+              "desc": "Search HAUS NOWHERE. Right one: 淮海中路798–812号, near 茂名南路, a huge sculptural shop front.",
+              "fam": "must"
+            },
+            {
+              "id": "sh-nikoand",
+              "en": "niko and ... flagship",
+              "zh": "niko and ... 上海旗舰店",
+              "q": "niko and 淮海中路",
+              "cat": "local",
+              "role": "route",
+              "addr": "淮海中路775号",
+              "verify": true,
+              "note": "Japanese lifestyle store: clothes, homeware and cute goods, 2,600 m².",
+              "desc": "Search niko and 淮海. Listed at 淮海中路775号 near 瑞金二路; that listing is from 2020, so check it's still there.",
+              "fam": "list"
+            },
+            {
+              "id": "sh-huaihai755",
+              "en": "Huaihai 755 (Uniqlo global flagship)",
+              "zh": "淮海755购物中心",
+              "q": "淮海755购物中心",
+              "cat": "anchor",
+              "role": "route",
+              "note": "Uniqlo's global flagship moved here on 30 Oct 2026 (floors 1–3). The Muji here has been closing: don't count on it. Address: 淮海中路755号.",
+              "desc": "Search 淮海755. Right one: 淮海中路755号. The old Uniqlo address, 淮海中路887号, is not it any more.",
+              "fam": "list"
             },
             {
               "id": "sh-amazingsong",
@@ -924,6 +1145,30 @@
               "note": "Chinese menswear brand on Felix's list"
             },
             {
+              "id": "sh-tx",
+              "en": "TX Huaihai",
+              "zh": "TX淮海 年轻力中心",
+              "q": "TX淮海",
+              "cat": "anchor",
+              "role": "route",
+              "addr": "淮海中路523号",
+              "note": "Five floors of trendy pop-ups, buyer shops and shows, about 11:00–22:00.",
+              "desc": "Search TX淮海. Right one: 淮海中路523号, at 雁荡路 (the lane with Weixiangzhai).",
+              "fam": "list"
+            },
+            {
+              "id": "sh-flowerknows",
+              "en": "Flower Knows global flagship",
+              "zh": "花知晓十周年全球旗舰店",
+              "q": "花知晓 淮海中路520号",
+              "cat": "local",
+              "role": "route",
+              "addr": "淮海中路520号",
+              "note": "Flower Knows' own 10th-anniversary flagship, run with WOW BEAUTY; floor 3 has store-only items.",
+              "desc": "Search 花知晓 淮海中路. Right one: 淮海中路520号, a few doors from TX Huaihai. Elsewhere Flower Knows is only a counter in beauty shops.",
+              "fam": "list"
+            },
+            {
               "id": "sh-weixiangzhai",
               "en": "Weixiangzhai",
               "zh": "味香斋",
@@ -931,7 +1176,8 @@
               "addr": "雁荡路14号",
               "cat": "food",
               "role": "detour",
-              "note": "Sesame-sauce noodles with spicy pork, ~¥15"
+              "note": "Sesame-sauce noodles with spicy pork, ~¥15",
+              "desc": "Search 味香斋 雁荡路. Right one: 雁荡路14号, a small canteen just off Huaihai Middle Rd (Michelin-listed). Sesame-sauce noodles, about ¥15."
             },
             {
               "id": "sh-k11",
@@ -968,7 +1214,8 @@
           "q": "东北四季饺子王 淮海中路",
           "cat": "food",
           "role": "option",
-          "note": "25-year-old place; on Dianping's 2026 Must-Eat list purely by word of mouth"
+          "note": "25-year-old place; on Dianping's 2026 Must-Eat list purely by word of mouth",
+          "desc": "Search 东北四季饺子王 淮海中路店. Right one: 淮海中路1791号 near 宛平路, at the Wukang Rd end (about 10 min from Jiaotong University station, exit 1), not the busy east part of Huaihai Rd."
         },
         {
           "id": "sh-loushang",
@@ -978,7 +1225,8 @@
           "cat": "food",
           "role": "option",
           "verify": true,
-          "note": "On Felix's list; open very late"
+          "note": "On Felix's list; open very late",
+          "desc": "Search 楼上火锅 茂名南路. Right one: 茂名南路46号, 2F (楼上 means upstairs). Live-seafood Cantonese hotpot, open till about 04:00."
         },
         {
           "id": "sh-renheguan",
@@ -988,7 +1236,9 @@
           "cat": "food",
           "role": "option",
           "verify": true,
-          "note": "Shanghainese benbang classics"
+          "note": "Order the crab-roe rice (蟹粉捞饭); expect a queue. Shanghainese benbang classics",
+          "desc": "Search 人和馆 愚园路. Jing'an branch: 愚园路142–146号, 3F, about ¥160 a head. Order the crab-roe rice (蟹粉捞饭). The Michelin-listed one is 肇嘉浜路407号 (Xuhui). I couldn't find a Wanda branch.",
+          "fam": "list"
         }
       ],
       "breakfast_options": [
@@ -1029,7 +1279,8 @@
           "cat": "food",
           "role": "option",
           "note": "Local noodle shop in the Huaihai/Xintiandi area, opens 06:30",
-          "verify": true
+          "verify": true,
+          "desc": "Search 逸桂禾面馆. Known for yangchun noodles and its own soy sauce. One blog places it in the old town (老城厢) near Yu Garden: check Amap's address before going."
         }
       ]
     },
@@ -1118,7 +1369,8 @@
               "q": "朱鸿兴 观前街",
               "cat": "food",
               "role": "route",
-              "note": "Since 1938, locals' breakfast pick; braised-pork noodles ~¥18"
+              "note": "Since 1938, locals' breakfast pick; braised-pork noodles ~¥18",
+              "desc": "Search 朱鸿兴 观前街. Pick the 观前街店 branch (there are others around Suzhou). Braised-pork noodles (焖肉面), about ¥18."
             },
             {
               "id": "sz-songhelou",
@@ -1127,7 +1379,8 @@
               "q": "松鹤楼 观前街",
               "cat": "food",
               "role": "route",
-              "note": "Squirrel-shaped mandarin fish; lunch 11:00-13:30"
+              "note": "Squirrel-shaped mandarin fish; lunch 11:00-13:30",
+              "desc": "Search 松鹤楼 观前街. Right one: 观前街141号, the 250-year-old original. Order squirrel fish (松鼠鳜鱼). Lunch 11:00–13:30."
             },
             {
               "id": "sz-deyuelou",
@@ -1137,7 +1390,8 @@
               "addr": "太监弄43号",
               "cat": "food",
               "role": "route",
-              "note": "The other classic; #2 on Ctrip's Suzhou must-eat list"
+              "note": "The other classic; #2 on Ctrip's Suzhou must-eat list",
+              "desc": "Search 得月楼 太监弄. Right one: 太监弄43号, on the food alley off Guanqian Street."
             },
             {
               "id": "sz-wuji",
@@ -1205,7 +1459,8 @@
           "cat": "food",
           "role": "option",
           "note": "Open all day",
-          "city": "上海"
+          "city": "上海",
+          "desc": "Search 东泰祥生煎 重庆北路. Pick the branch named 重庆北路店; open all day."
         },
         {
           "id": "sh-longtimeago-opt2",
@@ -1281,7 +1536,8 @@
               "zh": "丰盛里",
               "q": "丰盛里 南京西路",
               "cat": "anchor",
-              "role": "route"
+              "role": "route",
+              "note": "Rockfish Weatherwear's first mainland shop is here (茂名北路241号)."
             },
             {
               "id": "sh-wujiang",
@@ -1289,7 +1545,8 @@
               "zh": "吴江路 / 小杨生煎",
               "q": "小杨生煎 吴江路",
               "cat": "food",
-              "role": "route"
+              "role": "route",
+              "desc": "The snack street beside West Nanjing Rd station: Xiaoyang Shengjian, AMAM's flagship (吴江路269号) and Butterful & Creamorous (吴江路289号)."
             },
             {
               "id": "sh-amam-wujiang",
@@ -1309,7 +1566,8 @@
               "addr": "南京西路805号",
               "cat": "food",
               "role": "route",
-              "note": "Old-brand dumplings, wontons, shrimp noodles; lunch option"
+              "note": "Old-brand dumplings, wontons, shrimp noodles; lunch option",
+              "desc": "Search 王家沙 南京西路. Right one: 南京西路805号. Shrimp noodles, wontons, dumplings."
             },
             {
               "id": "sh-yuxingji",
@@ -1319,7 +1577,8 @@
               "cat": "food",
               "role": "detour",
               "verify": true,
-              "note": "Suzhou-style noodles; lunch option"
+              "note": "Suzhou-style noodles; lunch option",
+              "desc": "Search 裕兴记 威海路. Right one: 威海路830号. Suzhou-style noodles; the crab-roe noodles are the splurge."
             },
             {
               "id": "sh-roastery",
@@ -1423,23 +1682,27 @@
         },
         {
           "id": "sh-sijiminfu-citic",
-          "en": "Siji Minfu (CITIC Square)",
+          "en": "Peking Chamber / Siji Minfu (CITIC Square)",
           "zh": "四季民福烤鸭店 中信泰富",
           "q": "四季民福 中信泰富",
           "cat": "food",
           "role": "option",
           "verify": true,
-          "note": "Viral Peking duck chain"
+          "note": "Viral Peking duck chain",
+          "desc": "Peking Chamber is Siji Minfu's English name. Search 四季民福烤鸭店 中信泰富. Right one: 南京西路1168号, CITIC Square (中信泰富广场), 4F.",
+          "addr": "南京西路1168号"
         },
         {
-          "id": "sh-pekingchamber",
-          "en": "Peking Chamber",
-          "zh": "Peking Chamber",
-          "q": "Peking Chamber 上海",
+          "id": "sh-daybyday",
+          "en": "Day By Day (Korean, Réel mall)",
+          "zh": "Day By Day创意韩料 静安芮欧店",
+          "q": "Day By Day 芮欧",
           "cat": "food",
           "role": "option",
           "verify": true,
-          "note": "On Felix's list; confirm location"
+          "note": "Creative Jeju-style Korean cooking; the desserts and drinks are the highlight.",
+          "desc": "Search Day By Day 芮欧. Right one: 芮欧百货 (Réel mall) 4F, unit L425, West Nanjing Rd near 华山路. The listing is older: check it's open.",
+          "fam": "list"
         }
       ],
       "breakfast_options": [
@@ -1569,6 +1832,18 @@
               "note": "Pass through only (done on the 24th)"
             },
             {
+              "id": "sh-butterful",
+              "en": "Butterful & Creamorous (Xintiandi)",
+              "zh": "黄油与面包 Butterful & Creamorous",
+              "q": "Butterful Creamorous 新天地",
+              "cat": "cafe",
+              "role": "route",
+              "addr": "兴业路123弄6号楼",
+              "note": "The cult butter bakery, its first Shanghai shop, 10:00–22:00.",
+              "desc": "Search 黄油与面包 or Butterful 新天地. Right one: 兴业路123弄6号楼, 1F unit L1-18 (Xintiandi North block). Its flagship is at 吴江路289号 (26 Dec).",
+              "fam": "list"
+            },
+            {
               "id": "sh-amam-xtd",
               "en": "AMAM flagship (Xintiandi)",
               "zh": "AMAM 新天地旗舰店",
@@ -1576,7 +1851,8 @@
               "cat": "cafe",
               "role": "route",
               "verify": true,
-              "note": "Bakery flagship on Felix's list"
+              "note": "Bakery flagship on Felix's list",
+              "desc": "Search AMAM 新天地 or 伦敦烘焙小镇 新天地. The Xintiandi shop is across the road from the Xintiandi metro exit. The flagship is 吴江路269号, 1F unit 105 (26 Dec)."
             },
             {
               "id": "sh-warehouse3",
@@ -1586,7 +1862,8 @@
               "cat": "food",
               "role": "route",
               "verify": true,
-              "note": "On Felix's list; lunch. Confirm the address before pinning"
+              "note": "On Felix's list; lunch. Confirm the address before pinning",
+              "desc": "Search Warehouse No.3 淮海中路138号. On Felix's list as 淮海中路138号, 3F; I couldn't confirm it online, so check Amap first."
             },
             {
               "id": "sh-dongtaili",
@@ -1657,7 +1934,8 @@
               "cat": "food",
               "role": "route",
               "verify": true,
-              "note": "Roast duck on Felix's list; dinner option"
+              "note": "Roast duck on Felix's list; dinner option",
+              "desc": "Search 大董 国金中心. Right one: inside Shanghai IFC mall (上海国金中心), Lujiazui. The other 大董 Amap shows, 1.6 km away, is another branch."
             },
             {
               "id": "sh-ljz-bridge",
@@ -1674,7 +1952,8 @@
               "q": "正大广场",
               "addr": "陆家嘴西路168号",
               "cat": "anchor",
-              "role": "route"
+              "role": "route",
+              "desc": "Search 正大广场. Super Brand Mall, by Lujiazui station; use its restaurant floors."
             },
             {
               "id": "sh-binjiang",
@@ -1700,7 +1979,8 @@
           "q": "费大厨辣椒炒肉 陆家嘴",
           "cat": "food",
           "role": "option",
-          "verify": true
+          "verify": true,
+          "desc": "Search 费大厨辣椒炒肉 陆家嘴 and pick a branch inside a Lujiazui mall; every branch is company-run, same menu."
         },
         {
           "id": "sh-superbrand-opt",
@@ -1762,7 +2042,8 @@
               "role": "route",
               "verify": false,
               "note": "Century-old shengjian brand, back since Jan 2026: ¥9 for 4, limited daily batch. Opens ~10:00, closes 14:00",
-              "addr": "浙江中路425号"
+              "addr": "浙江中路425号",
+              "desc": "Search 萝春阁 浙江中路. Right one: 浙江中路425号, back since Jan 2026. ¥9 for 4, opens about 10:00 and sells out; dine in only."
             },
             {
               "id": "sh-huanghe",
@@ -1779,7 +2060,8 @@
               "q": "佳家汤包 黄河路",
               "cat": "food",
               "role": "route",
-              "note": "Opens 07:30"
+              "note": "Opens 07:30",
+              "desc": "Search 佳家汤包 黄河路. Right one: 黄河路127号. 佳乐汤包, at its old address on the same street, is a different shop. Opens 07:30."
             },
             {
               "id": "sh-jiale",
@@ -1825,13 +2107,15 @@
             },
             {
               "id": "sh-sijiminfu-bund",
-              "en": "Siji Minfu (by Waibaidu Bridge)",
+              "en": "Peking Chamber / Siji Minfu (Waibaidu Bridge)",
               "zh": "四季民福烤鸭店 外白渡桥店",
               "q": "四季民福 外白渡桥",
               "cat": "food",
               "role": "route",
               "verify": true,
-              "note": "Dinner option before the cruise"
+              "note": "Dinner option before the cruise",
+              "desc": "Peking Chamber is Siji Minfu's English name. Search 四季民福烤鸭店 外白渡桥. Right one: 吴淞路130号, 3F of the 城投控股大厦 annex, North Bund. Weekend evenings queue about 1 h: take a number early.",
+              "addr": "吴淞路130号"
             },
             {
               "id": "sh-bund-mid",
@@ -1849,7 +2133,8 @@
               "cat": "food",
               "role": "detour",
               "verify": true,
-              "note": "Benbang restaurant locals name for oil-fried shrimp"
+              "note": "Benbang restaurant locals name for oil-fried shrimp",
+              "desc": "Search 老正兴菜馆 福州路. Right one: 福州路556号 near 浙江中路 (Michelin-listed). Oil-fried shrimp (油爆虾), about ¥100–150 a head."
             },
             {
               "id": "sh-zhuang-bund",
@@ -1858,7 +2143,8 @@
               "q": "庄氏隆兴 外滩店",
               "cat": "food",
               "role": "detour",
-              "note": "Quick old-Shanghai noodles"
+              "note": "Quick old-Shanghai noodles",
+              "desc": "Search 庄氏隆兴 外滩店. Pick the branch named 外滩店: the other 庄氏隆兴 Amap shows is 1.4 km from the walk."
             },
             {
               "id": "sh-shiliupu",
@@ -1923,7 +2209,8 @@
           "q": "小杨生煎 黄河路",
           "cat": "food",
           "role": "option",
-          "note": "Everyday shengjian, original 4 for ¥12"
+          "note": "Everyday shengjian, original 4 for ¥12",
+          "desc": "Search 小杨生煎 黄河路. A chain with 30+ branches: pick the one on 黄河路, the food street by People's Square. 4 for about ¥12."
         },
         {
           "id": "sh-niushi",
@@ -1933,7 +2220,8 @@
           "cat": "food",
           "role": "option",
           "note": "Beef dishes in Shanghai and Cantonese styles, unit 1-203; lunch right where you already are",
-          "verify": true
+          "verify": true,
+          "desc": "Search 牛市 1933. Right one: inside 1933 Laochangfang (沙泾路10号), unit 1-203. Beef dishes."
         }
       ]
     },
@@ -1969,7 +2257,8 @@
           "role": "option",
           "verify": true,
           "note": "Local favourite: crispy intestines, shrimp-oil dishes",
-          "city": "杭州"
+          "city": "杭州",
+          "desc": "Search 福缘居. The original is 河坊街35号 (Michelin-listed), with queues and shared tables at meal times; a newer branch is at Hubin. Order the crispy intestines (脆皮大肠)."
         }
       ],
       "breakfast_options": [
@@ -2054,7 +2343,8 @@
           "cat": "food",
           "role": "option",
           "verify": true,
-          "note": "Lunch option on the way back from Lingyin; old brand locals pick"
+          "note": "Lunch option on the way back from Lingyin; old brand locals pick",
+          "desc": "Search 山外山菜馆. Right one: 玉泉路8号, inside the Botanical Garden's north gate. Lunch 10:30–13:30."
         },
         {
           "id": "hz-deming",
@@ -2064,7 +2354,8 @@
           "cat": "food",
           "role": "option",
           "verify": true,
-          "note": "Crispy intestines; 500+ queue numbers a day, take one early. Lunch or NYE option"
+          "note": "Crispy intestines; 500+ queue numbers a day, take one early. Lunch or NYE option",
+          "desc": "Search 德明饭店 八卦新村. Right one: 虎玉路36号, south of the lake. Not 明德明理府. Take a queue number in Dianping early."
         },
         {
           "id": "hz-pier1-31",
@@ -2113,6 +2404,18 @@
         }
       ],
       "lunch_options": [
+        {
+          "id": "hz-greentea",
+          "en": "Green Tea, Longjing flagship",
+          "zh": "绿茶餐厅 龙井船宴·品牌总店",
+          "q": "绿茶餐厅 龙井路83号",
+          "cat": "food",
+          "role": "option",
+          "addr": "龙井路83号",
+          "note": "About 10 min from Lingyin; tables on painted boats by a stream, about ¥88 a head. Order bread temptation (面包诱惑), Longjing shrimp and green-tea roast chicken.",
+          "desc": "Search 绿茶餐厅 龙井. Right one: 龙井路83号, the brand's flagship (总店) with the boat tables. Green Tea has dozens of mall branches: those are not this one.",
+          "fam": "list"
+        },
         {
           "ref": "hz-shanwaishan",
           "role": "option"
@@ -2234,7 +2537,8 @@
           "q": "新丰小吃 高银街",
           "cat": "food",
           "role": "option",
-          "note": "Same old brand, right next to Hefang Street"
+          "note": "Same old brand, right next to Hefang Street",
+          "desc": "Search 新丰小吃 高银街. Right one: 高银街22–30号, on the food street next to Hefang Street."
         },
         {
           "ref": "hz-juying",
@@ -2253,13 +2557,28 @@
           "q": "慧娟面馆 望江路",
           "cat": "food",
           "role": "option",
-          "note": "Popular local noodle shop near Hefang Street, opens 08:00"
+          "note": "Popular local noodle shop near Hefang Street, opens 08:00",
+          "desc": "Search 慧娟面馆 望江路. Right one: 望江路132号, about 15 min walk south-east of Hefang; 08:00–14:30 and 16:30–late. Pian'erchuan and fried-eel noodles (虾爆鳝面)."
         },
         {
           "ref": "hz-hzjiujia",
           "role": "option"
         }
-      ]
+      ],
+      "pins_only": [
+        {
+          "id": "hz-qingshanlake",
+          "en": "Qingshan Lake water forest (half day)",
+          "zh": "青山湖水上森林",
+          "q": "青山湖水上森林",
+          "cat": "anchor",
+          "role": "pin",
+          "note": "Trees standing in the lake, seen from a boat or the boardwalk. About 38 km west in Lin'an: about 1 h by Didi, or Metro Line 16 to Babaili (八百里站), the nearest stop to the main gate. Swap it in for the Hefang morning if the holiday crowds are too much.",
+          "desc": "Search 青山湖水上森林 (in 临安区). Not 青山湖 in other cities: it must say 临安.",
+          "fam": "list"
+        }
+      ],
+      "morning": "Option for the morning: Qingshan Lake water forest instead of Hefang Street (half day, 38 km west)."
     }
   ]
 }

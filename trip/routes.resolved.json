@@ -293,6 +293,16 @@
    "confidence": "high",
    "why": "nearest of 2, 46 m from the walk"
   },
+  "sh-minisoland": {
+   "lat": 31.237428,
+   "lng": 121.472915,
+   "crs": "WGS-84",
+   "source": "OSM Overpass node/6147390985",
+   "matched_name": "名创优品",
+   "matched_addr": "",
+   "confidence": "high",
+   "why": "nearest of 3, 17 m from the walk"
+  },
   "sh-laomiao": {
    "lat": 31.22895,
    "lng": 121.486785,
@@ -382,6 +392,26 @@
    "matched_addr": "",
    "confidence": "high",
    "why": "only match in the city, 216 m from the walk"
+  },
+  "sh-hausnowhere": {
+   "lat": 31.220092,
+   "lng": 121.457503,
+   "crs": "WGS-84",
+   "source": "OSM Overpass node/14301435101",
+   "matched_name": "HAUS NOWHERE",
+   "matched_addr": "",
+   "confidence": "high",
+   "why": "branch word"
+  },
+  "sh-nikoand": {
+   "lat": 31.220397,
+   "lng": 121.459134,
+   "crs": "WGS-84",
+   "source": "OSM Overpass node/7106704286",
+   "matched_name": "niko and ...",
+   "matched_addr": "",
+   "confidence": "high",
+   "why": "branch word"
   },
   "sh-hai550": {
    "lat": 31.222744,
@@ -773,6 +803,16 @@
    "confidence": "high",
    "why": "address"
   },
+  "hz-zhiweiguan": {
+   "lat": 30.254974,
+   "lng": 120.158833,
+   "crs": "WGS-84",
+   "source": "OSM Overpass node/5559409121",
+   "matched_name": "知味观",
+   "matched_addr": "",
+   "confidence": "high",
+   "why": "branch word"
+  },
   "hz-xinfeng-qingchun": {
    "lat": 30.26038,
    "lng": 120.159664,
@@ -828,13 +868,16 @@
   "hz-nongzili": "no match for 弄子里",
   "hz-houshenglin": "no match for 厚生林",
   "hz-arabica-tml": "only match (% Arabica) is 6.1 km from the walk: another branch or place",
+  "hz-byartmatters": "no match for 天目里美术馆 / BY ART MATTERS",
   "hz-waipojia": "8 branch(es), nearest (外婆家) 0.7 km from the day's walks; none on 湖滨",
   "hotel-bf-hz": "no search words (deliberately unpinned)",
   "hz-wangrishun": "no match",
   "hz-xiaohe-noodles": "no search words (deliberately unpinned)",
   "hz-xinfeng-jiefang": "4 branch(es), none on 解放路",
+  "sh-adidas-nje": "no match for 阿迪达斯品牌中心",
   "sh-longtimeago": "nearest branch (很久以前羊肉串) is 2.3 km from the walk",
   "sh-popmart-shimao": "no match (rejected: 泡泡玛特: 10849 m from 南京东路, the street in its address)",
+  "sh-lining-nje": "no match for 李宁龙",
   "sh-ahma": "no match for 阿嬷手作",
   "sh-drunkbaker": "nearest branch (Drunk Baker) is 2.3 km from the walk",
   "sh-lailai": "no match (rejected: 莱莱小笼: 3367 m from 天津路, the street in its address)",
@@ -847,15 +890,26 @@
   "sh-oldstreet": "no match (rejected: 方浜中路: name lacks 上海老街)",
   "sh-xiaoyang-huanghe": "30 branch(es), none on 黄河路",
   "sh-apoli": "no match for Apoli Itabakery",
+  "sh-tosummer": "no match for 观夏闲庭",
+  "sh-teenie": "only match (Teenie Weenie) is 5.2 km from the walk: another branch or place",
   "sh-adidas-orig": "no match for 阿迪达斯三叶草",
+  "sh-rockfish": "no match for Rockfish Weatherwear",
+  "sh-brandy": "no match for Brandy Melville",
   "sh-duozhuayu": "no match for 多抓鱼循环商店",
   "sh-wiggle": "no match for wiggle wiggle",
   "sh-shortsentence": "no match for Short Sentence",
+  "sh-tagi": "no match (rejected: Le Café des Stagiaires: name lacks TAGI)",
   "sh-looknow": "no match for LOOKNOW",
+  "sh-msc": "no match for 周一睡觉俱乐部",
+  "sh-basementfg": "no match for Basement FG",
+  "sh-musinsa": "no match for MUSINSA STANDARD",
+  "sh-huaihai755": "same place as sh-tx (TX淮海): at most one is right",
   "sh-amazingsong": "no match for 乙颂 / Amazing Song",
   "sh-songmont": "no match for 山下有松",
   "sh-pane": "only match (Pane e Vino) is 0.6 km from the walk: another branch or place",
   "sh-masonprince": "no match for 马登 / MASONPRINCE",
+  "sh-tx": "same place as sh-huaihai755 (TX淮海): at most one is right",
+  "sh-flowerknows": "no match for 花知晓十周年",
   "sh-maison-hermes": "no match for 爱马仕之家",
   "sh-dongbei-siji": "1 branch(es), none on 淮海中路",
   "sh-loushang": "no match",
@@ -878,9 +932,10 @@
   "sh-plaza66-hermes": "only match (爱马仕电动车) is 24.4 km from the walk: another branch or place",
   "sh-plaza66-chanel": "no match for 香奈儿",
   "sh-sijiminfu-citic": "no match",
-  "sh-pekingchamber": "no match",
+  "sh-daybyday": "no match",
   "sh-disney-inpark": "no search words (deliberately unpinned)",
   "sh-pongciao": "no match for Pongciao",
+  "sh-butterful": "no match for 黄油与面包 / Butterful & Creamorous",
   "sh-amam-xtd": "no match (rejected: Пекарня Амам: name lacks AMAM)",
   "sh-warehouse3": "no match (rejected: 宜家仓库: name lacks Warehouse No.3)",
   "sh-dongtaili": "no match for 新天地东台里",
@@ -901,9 +956,11 @@
   "hz-shanwaishan": "1 branch(es), none on 玉泉路",
   "hz-deming": "verify: only medium (明德明理府, only match in the city)",
   "hz-hotpot": "no search words (deliberately unpinned)",
+  "hz-greentea": "1 branch(es), none on 龙井路",
   "hz-hztower-lv": "no match for 路易威登",
   "hz-hztower-hermes": "no match for 爱马仕",
   "hz-hztower-chanel": "no match for 香奈儿",
+  "hz-qingshanlake": "no match",
   "hz-xinfeng-gaoyin": "4 branch(es), none on 高银街"
  },
  "walks": {
@@ -1051,11 +1108,19 @@
     },
     {
      "from": "sh-no1-food",
+     "to": "sh-minisoland",
+     "mode": "walk",
+     "km": 0.14,
+     "min": 2,
+     "poly": "gat}Dc~kdVz@Q?GBIQyAIEAE?EBIM}@"
+    },
+    {
+     "from": "sh-minisoland",
      "to": "sh-shendacheng",
      "mode": "walk",
-     "km": 0.23,
-     "min": 3,
-     "poly": "gat}Dc~kdVz@Q?GBIQyAIEAE?EBIk@aEQI@Q?S?A"
+     "km": 0.1,
+     "min": 1,
+     "poly": "o`t}D{dldV]cCQI@Q?S?A"
     },
     {
      "from": "sh-shendacheng",
@@ -1185,11 +1250,27 @@
     },
     {
      "from": "sh-iapm",
+     "to": "sh-hausnowhere",
+     "mode": "walk",
+     "km": 0.46,
+     "min": 6,
+     "poly": "khp}DwihdVGSY_As@}BGOIWM_@i@gBIU}@oCs@{BIUCMaA{C"
+    },
+    {
+     "from": "sh-hausnowhere",
+     "to": "sh-nikoand",
+     "mode": "walk",
+     "km": 0.15,
+     "min": 2,
+     "poly": "wsp}D{didVEMWs@}@qCa@kA"
+    },
+    {
+     "from": "sh-nikoand",
      "to": "sh-hai550",
      "mode": "walk",
-     "km": 1.13,
-     "min": 15,
-     "poly": "khp}DwihdVGSY_As@}BGOIWM_@i@gBIU}@oCs@{BIUCMgAiDWs@}@qCaAwCq@oBw@iCUu@a@yAWs@yAsEkAwDGSQi@"
+     "km": 0.52,
+     "min": 7,
+     "poly": "uwp}D{midV_@kAq@oBw@iCUu@a@yAWs@yAsEkAwDGSQi@"
     },
     {
      "from": "sh-hai550",

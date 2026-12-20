@@ -46,7 +46,8 @@
     "Local stores": "Toko lokal", "Cafés": "Kafe", "Detours": "Mampir", "Detour": "Mampir", "Show on the map": "Tampilkan di peta",
     "Taxi or metro from {a}, ~{d}": "Taksi atau metro dari {a}, ~{d}", "the last stop": "titik sebelumnya",
     "Detour: ": "Mampir: ", "{d} · {m} min from {a}": "{d} · {m} menit dari {a}",
-    "Not on map yet": "Belum ada di peta", "Find in Amap": "Cari di Amap", "Open in Amap": "Buka di Amap",
+    "Family must-go": "Wajib (daftar keluarga)", "Family: second must-go": "Wajib kedua (daftar keluarga)", "Family list": "Daftar keluarga",
+    "How to find the right one": "Cara memastikan tempatnya benar", "Not on map yet": "Belum ada di peta", "Find in Amap": "Cari di Amap", "Open in Amap": "Buka di Amap",
     "Pin not confirmed: may be another branch": "Pin belum pasti: mungkin cabang lain",
     "1 walk": "1 rute jalan", "{n} walks": "{n} rute jalan", "about {k} km on foot": "sekitar {k} km jalan kaki", "Today": "Hari ini",
     "Walk {n}": "Rute {n}", " · again": " · diulang", " · {k} km · {m} min on foot": " · {k} km · {m} menit jalan kaki",
@@ -187,6 +188,11 @@
       pin: pin, off: RS.off_line ? RS.off_line[entry.id] || "" : "",
       city: PREFIX[b.id.split("-")[0]] || b.city || ""
     };
+  }
+  // the family's own list: a small tag wherever the stop shows
+  function famTag(st) {
+    var f = st.e.fam;
+    return f ? ' <span class="tag fam">' + t(f === "must" ? "Family must-go" : f === "second" ? "Family: second must-go" : "Family list") + "</span>" : "";
   }
   // a pin we trust: geocoded, not low confidence, and on the walk
   function sure(st) { return !!st.pin && st.pin.confidence !== "low" && !st.off; }
@@ -451,7 +457,7 @@
       st.leg ? '<span class="lg">' + svg("walk") + legText(st) + "</span>" : "";
     var note = tx(st.e.note);
     return '<li class="st' + (st.pin ? "" : " nopin") + '" data-cat="' + esc(st.cat) + '" data-role="' + esc(st.role) + '"><button type="button" data-stop="' + st.k + '">' + badge(st) +
-      '<span class="ptx"><b>' + esc(tx(st.e.en)) + (st.role === "detour" ? ' <span class="tag">' + t("Detour") + "</span>" : "") + "</b>" +
+      '<span class="ptx"><b>' + esc(tx(st.e.en)) + (st.role === "detour" ? ' <span class="tag">' + t("Detour") + "</span>" : "") + famTag(st) + "</b>" +
       (st.e.zh && hasZh(st.e.zh) ? '<span class="zh" lang="zh-CN">' + esc(st.e.zh) + "</span>" : "") +
       (note ? '<span class="ds">' + codes(esc(note)) + "</span>" : "") + sub + "</span></button>" +
       (st.pin ? "" : amapA(st, "findamap", t("Find in Amap"))) + "</li>";
@@ -487,7 +493,7 @@
       h += '<h2 class="sh">' + t(m[1]) + '</h2><div class="dinner">' + list.map(function (st) {
         var note = tx(st.e.note), tag = st.tip ? t("Tip") : st.pin ? (sure(st) ? t("On the map") : t("Pin not confirmed")) : t("Not on map yet");
         var inner = '<span class="dn-t">' + svg("food") + tag + "</span>" +
-          "<b>" + esc(tx(st.e.en)) + "</b>" + (st.e.zh && hasZh(st.e.zh) ? '<span class="zh" lang="zh-CN">' + esc(st.e.zh) + "</span>" : "") +
+          "<b>" + esc(tx(st.e.en)) + famTag(st) + "</b>" + (st.e.zh && hasZh(st.e.zh) ? '<span class="zh" lang="zh-CN">' + esc(st.e.zh) + "</span>" : "") +
           (note ? '<span class="ds">' + esc(note) + "</span>" : "");
         return st.tip ? '<div class="dn tip">' + inner + "</div>" :
           '<button type="button" class="dn' + (st.pin ? "" : " nopin") + '" data-stop="' + st.k + '" data-cat="' + esc(st.cat) + '">' + inner + "</button>";
@@ -589,10 +595,11 @@
     var kind = st.role === "option" ? t(st.meal === "breakfast" ? "Breakfast option" : st.meal === "lunch" ? "Lunch option" : "Dinner option") : st.role === "hotel" ? t("Hotel") : st.role === "detour" ? t(c.t) + t(" · detour") : t(c.t);
     var where = w ? t("Walk {w}, stop {n}", { w: st.walk + 1, n: st.n }) : "";
     var h = '<p class="sc-k"><i style="background:' + c.c + '"></i>' + esc(kind) + (where ? " · " + esc(where) : "") + "</p>" +
-      "<h2>" + esc(tx(st.e.en)) + "</h2>" + (st.e.zh && hasZh(st.e.zh) ? '<p class="sc-zh" lang="zh-CN">' + esc(st.e.zh) + "</p>" : "");
+      "<h2>" + esc(tx(st.e.en)) + "</h2>" + (st.e.fam ? '<p class="sc-fam">' + famTag(st) + "</p>" : "") + (st.e.zh && hasZh(st.e.zh) ? '<p class="sc-zh" lang="zh-CN">' + esc(st.e.zh) + "</p>" : "");
     var ad = addrOf(st);
     if (ad) h += '<p class="sc-addr" lang="zh-CN">' + esc(ad) + "</p>";
     if (tx(st.e.note)) h += '<p class="sc-note">' + codes(esc(tx(st.e.note))) + "</p>";
+    if (tx(st.e.desc)) h += '<div class="sc-find"><b>' + t("How to find the right one") + "</b><p>" + codes(esc(tx(st.e.desc))) + "</p></div>";
     if (st.leg) h += '<p class="sc-leg">' + svg(st.leg.mode === "ride" ? "car" : "walk") + legText(st) + "</p>";
     if (!st.pin) h += '<p class="sc-warn">' + t("Not on the map yet: OpenStreetMap doesn't list it, and a guessed pin could send you to the wrong branch. Find it in Amap below.") + "</p>";
     else if (!sure(st)) h += '<p class="sc-warn">' + t("Pin not confirmed ({w}): it may be another branch. Find the right one in Amap below.", { w: esc(st.off || st.pin.confidence) }) + "</p>";
@@ -647,7 +654,7 @@
         var tag = st.role === "option" ? t(st.meal === "breakfast" ? "Breakfast" : st.meal === "lunch" ? "Lunch" : "Dinner") : st.role === "detour" ? t("Detour") : st.walk != null ? t("Walk {n}", { n: st.walk + 1 }) : "";
         var note = tx(st.e.note);
         return '<button class="frow' + (st.pin ? "" : " nopin") + '" type="button" data-food="' + d.i + ":" + st.k + '">' + badge(st) + '<span class="ptx"><b>' + esc(tx(st.e.en)) +
-          (tag ? ' <span class="tag">' + tag + "</span>" : "") + "</b>" + (st.e.zh && hasZh(st.e.zh) ? '<span class="zh" lang="zh-CN">' + esc(st.e.zh) + "</span>" : "") +
+          (tag ? ' <span class="tag">' + tag + "</span>" : "") + famTag(st) + "</b>" + (st.e.zh && hasZh(st.e.zh) ? '<span class="zh" lang="zh-CN">' + esc(st.e.zh) + "</span>" : "") +
           (note ? '<span class="ds">' + esc(note) + "</span>" : "") + "</span></button>";
       }).join("") + "</div>";
     });
@@ -696,7 +703,7 @@
     }).join("");
     var tp = D.to_place || [];
     $("toPlace").innerHTML = tp.length ? '<h2 class="sh">' + t("Still to fit in") + '</h2><div class="card"><ul class="plain">' +
-      tp.map(function (x) { return "<li><b>" + esc(x.name) + "</b>" + (x.note ? " <span>" + esc(tx(x.note)) + "</span>" : "") + "</li>"; }).join("") + "</ul></div>" : "";
+      tp.map(function (x) { return "<li><b>" + esc(tx(x.name)) + "</b>" + (x.note ? " <span>" + esc(tx(x.note)) + "</span>" : "") + "</li>"; }).join("") + "</ul></div>" : "";
     var used = {};
     D.hotels.forEach(function (h) { var pid = h.place && photoOf(h.place); if (pid) used[pid] = 1; });
     $("creditList").innerHTML = Object.keys(used).map(function (k) {

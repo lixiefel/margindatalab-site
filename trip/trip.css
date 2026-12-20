@@ -324,3 +324,8 @@ p{margin:0}
 
 /* a meal tip with no place to pin (hotel breakfast, "any noodle shop") */
 .dn.tip{cursor:default;opacity:.85}
+/* how to tell it's the right branch in Amap */
+.sc-find{margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--ml-bg2);font-size:var(--fs-sm);line-height:1.5}
+.sc-find b{display:block;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--ml-muted);margin-bottom:3px}
+.tag.fam{color:#8a4b8f;background:rgba(138,75,143,.11)}
+.sc-fam{margin-top:4px}

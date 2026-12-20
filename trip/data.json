@@ -215,7 +215,17 @@
 
   "to_place": [
     {"name": "Serene Hill hotpot", "note": "Not placed yet."},
-    {"name": "Hu Residence", "note": "Not placed yet."}
+    {"name": "Hu Residence", "note": "Not placed yet."},
+    {"name": "Beauty to buy (family list)", "note": "Red Chamber blush (C401 peach, RC302 nude mocha), Girlcult concealer, Pechoin, Olay body lotion, hand cream, Mr.Wish lashes, shampoo. No own shops found: look in HARMAY (24 Dec, Anfu Rd), the Flower Knows flagship (24 Dec, 淮海中路520号) and Watsons."},
+    {"name": "Perfume (family list)", "note": "To Summer is placed (24 Dec, 湖南路111号). The Beast and Arome Manpo: no Shanghai shop found; ask at HARMAY."},
+    {"name": "Sweet Chilling", "note": "The family list puts it on Xinle Rd; I couldn't confirm a Shanghai shop. Xinle Rd is on the 24 Dec Huaihai walk (Basement FG): look there."},
+    {"name": "Subdued", "note": "Its first shop in Asia opened in Shanghai in 2024, but I couldn't find the address. Check Amap before 24 Dec."},
+    {"name": "MLB", "note": "Its biggest shop in Greater China is in 上海悦荟广场 on the Nanjing Road strip; I couldn't pin the exact spot. Another is at 美罗城 (Xujiahui)."},
+    {"name": "Anta, Muva, MINISO Pink", "note": "No Shanghai shop confirmed. MINISO LAND on Nanjing East Rd (23 Dec) is MINISO's biggest."},
+    {"name": "W Management, Danxie, Graf & Wu, More Things, Pickpic", "note": "Couldn't find these in Shanghai under these names. Send the Chinese names and I'll place them."},
+    {"name": "Classic Jiangnan vintage photo (Suzhou)", "note": "No studio found under this name. Pingjiang Road (25 Dec) has several qipao photo studios: search 平江路 旗袍写真 on Dianping."},
+    {"name": "Qiacun 28 Dao (Hangzhou)", "note": "Not found. Dianping has a 乔村二十八道 (private rooms, zen style) that may be it: confirm the Chinese name."},
+    {"name": "Letai Cuisine, Nature Better (juice)", "note": "Not found in Shanghai under these names: send the Chinese names."}
   ],
 
   "flights": [
